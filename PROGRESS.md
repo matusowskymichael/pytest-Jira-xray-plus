@@ -1,3 +1,14 @@
+# December 4 — authorized per-case 1.0.0 implementation
+
+Main is a49206c06a50b9bd83b94bf4928180ab3f6f3439. Public PyPI is 0.1.13;
+1.0.0 is unused as checked December 4. PR47 remains draft and paused at
+96b23fc1e160d8aef7cf1171663e94ae04966411, preserving its verified dependency
+candidate. PR42 is untouched. Completed comment acceptance is archived with
+main provenance; new feature acceptance has no passing evidence yet.
+
+Next: synthetic two-case create/reuse/import fixture. No implementation or live
+compatibility claim yet. Independent code and separate docs reviews remain gates.
+
 ## November 27 bounded source verification complete
 
 Source `094184a2456bbaade09c44804ee868e14079c055`, digest

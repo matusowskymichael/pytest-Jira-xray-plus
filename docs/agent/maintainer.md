@@ -1,3 +1,12 @@
+# Current authorization — breaking per-case 1.0.0
+
+Follow [the approved case task](task-case-tests.md). PR47 is checkpointed and paused.
+Code/harness review and parent confirmation of separate docs review/recheck are
+mandatory before protected PR merge and existing trusted release/Pages flows.
+No migration guide, shared-key fallback, live Jira access or security changes.
+
+## Historical authorizations (superseded)
+
 # Current authorization — bounded PR46 continuation, no publication
 
 Continue [the comment task](task-comment-buffer.md) with one bounded test-workflow
