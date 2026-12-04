@@ -1,7 +1,7 @@
 {
-  "verified_utc": "2026-12-04T07:46:57.499998+00:00",
-  "pypi_source": "https://pypi.org/pypi/pytest-jira-xray-plus/json",
-  "published_version": "0.1.13",
+  "verified_utc": "2026-12-04T09:48:41.444759+00:00",
+  "pypi_source": "https://pypi.org/pypi/pytest-jira-xray-plus/1.0.0/json",
+  "published_version": "1.0.0",
   "tested_python": [
     "3.12",
     "3.13",

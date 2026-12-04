@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Integrate pytest with Jira and Xray. Publish aggregate Test Run results with case audit records.">
+        <meta name="description" content="Integrate pytest with Jira and Xray. Create independent Generic Tests per pytest case.">
       
       
       
@@ -719,7 +719,7 @@
   <span class="md-ellipsis">
     
   
-    Archive Xray comments
+    Mapping and recovery
   
 
     
@@ -1065,7 +1065,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting and migration
+    Troubleshooting
   
 
     
@@ -1273,130 +1273,46 @@
 <div class="step-context">
 <p>Continue from <a href="../cases/">2. Run two input cases</a>. Use the same <code>xray-demo</code> folder and activated environment.</p>
 </div>
-<p>Before importing results, review the Xray payload. Keep the passing test and
-its Jira Test marker; here is the complete file:</p>
-<!-- tutorial:xray -->
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">xray</span><span class="p">(</span><span class="s2">"DEMO-1"</span><span class="p">)</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="s2">"value, expected"</span><span class="p">,</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)],</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">ids</span><span class="o">=</span><span class="p">[</span><span class="s2">"one-plus-one"</span><span class="p">,</span> <span class="s2">"two-plus-one"</span><span class="p">],</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_add_one</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="k">assert</span> <span class="n">value</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">==</span> <span class="n">expected</span>
+<p>Save this synthetic configuration as <code>case-config.json</code>. Replace the placeholder
+IDs with administrator-confirmed values before uploading. <code>namespace</code> identifies
+this suite within the Jira project; keep it stable and unique across repositories.</p>
+<!-- config:cases -->
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">"project"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DEMO"</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">"namespace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"example-suite"</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">"test_issue_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"100"</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">"execution_issue_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"101"</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="nt">"test_type_field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"customfield_10"</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="nt">"definition_field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"customfield_11"</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="nt">"extra_fields"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">}</span>
 </code></pre></div>
-<p>The marker, <code>@pytest.mark.xray("DEMO-1")</code>, associates both cases with one Jira
-<strong>Test</strong> issue. <code>DEMO-1</code> is just a placeholder here; offline export does not look
-it up. A <strong>Test Execution</strong> is the Jira issue that holds a set of test results.
-A <strong>Test Run</strong> is the result of one Test inside that execution.</p>
-<p>To preview just one input case with <strong>0.1.11+</strong>, filter by its pytest ID:</p>
-<!-- run:selection -->
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>test_example.py<span class="w"> </span>-k<span class="w"> </span>one-plus-one<span class="w"> </span>--jira-xray<span class="w"> </span>--xraypath<span class="o">=</span>selected.json
+<!-- run:plan -->
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>--xray-case-config<span class="o">=</span>case-config.json<span class="w"> </span>--xray-case-plan<span class="o">=</span>plan.json
 </code></pre></div>
-<p>Expect <code>1 passed, 1 deselected</code> and one <code>DEMO-1</code> result with status <code>PASS</code>.
-No duplicate override is needed: only one case runs. Version 0.1.10 and earlier
-incorrectly check the deselected case too and report a duplicate-key error.
-The same selection works with the optional pytest-xdist package installed
-(<code>python -m pip install pytest-xdist</code>):</p>
-<!-- run:selection_parallel -->
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>test_example.py<span class="w"> </span>-k<span class="w"> </span>one-plus-one<span class="w"> </span>-n<span class="w"> </span><span class="m">2</span><span class="w"> </span>--jira-xray<span class="w"> </span>--xraypath<span class="o">=</span>selected-workers.json
+<!-- run:inspect_plan -->
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span>plan.json
 </code></pre></div>
-<p>Expect one passed case (xdist need not print a deselected count). Standard <code>-m</code>
-marker selection also runs before Xray validation. Deselected cases contribute
-no Xray results. Selected cases still need valid markers and unique keys unless
-you intentionally enable grouping with <code>--allow-duplicate-ids</code>.</p>
-<p>Generate the Xray preview and a case audit report:</p>
-<!-- run:xray -->
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>test_example.py<span class="w"> </span>--xray-case-report<span class="o">=</span>cases.json<span class="w"> </span>--jira-xray<span class="w"> </span>--xraypath<span class="o">=</span>xray.json<span class="w"> </span>--allow-duplicate-ids
+<p>The plan contains two different SHA-256 identities, two proposed Generic Test
+creation documents and independent PASS results. It is <strong>not an Xray import file</strong>:
+no Jira keys exist yet. Summaries and definitions use opaque identities, not raw
+parameter values, node IDs or case IDs. Hashing is not encryption; predictable
+inputs can be guessed. <code>extra_fields</code> is copied as supplied and may be sensitive.</p>
+<!-- run:collect_plan -->
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>--collect-only<span class="w"> </span>-q<span class="w"> </span>--xray-case-config<span class="o">=</span>case-config.json<span class="w"> </span>--xray-case-plan<span class="o">=</span>collection.json
 </code></pre></div>
-<table>
-<thead>
-<tr>
-<th>Addition</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>--jira-xray</code></td>
-<td>Enables export of tests carrying the Xray marker.</td>
-</tr>
-<tr>
-<td><code>--xraypath=xray.json</code></td>
-<td>Writes the export to this file <strong>instead of sending it</strong>.</td>
-</tr>
-<tr>
-<td><code>--allow-duplicate-ids</code></td>
-<td>Allows the two cases to share <code>DEMO-1</code>; their Xray results are combined.</td>
-</tr>
-</tbody>
-</table>
-<p>Use <code>--allow-duplicate-ids</code> only when separate pytest cases intentionally map to
-one existing Jira Test. Without it, collection stops at the first test item that
-reuses a key; the diagnostic lists that item's duplicates in marker order.
-Repeating a key within one marker is deduplicated and does not create another
-Xray result. Even with the flag, malformed markers are still rejected.</p>
-<p>The 0.1.7 collection optimization replaces growing-list scans with set
-membership. These commands and grouping rules are unchanged; it does not add
-native iterations or change Jira/Xray configuration. For a deterministic developer
-benchmark from a checkout with development dependencies installed, run
-<code>python tools/benchmark_collection.py</code>. It compares key-operation counts against
-the 0.1.6 list algorithm, not total pytest time or live server performance.</p>
-<p>Expected: <code>2 passed</code>, plus a message showing the generated Xray report file.
-You now have two reports with different purposes:</p>
-<table>
-<thead>
-<tr>
-<th>File</th>
-<th>What you will find</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>cases.json</code></td>
-<td>Two separate pytest cases, each passed.</td>
-</tr>
-<tr>
-<td><code>xray.json</code></td>
-<td>One Xray result for <code>DEMO-1</code>, with <code>status: "PASS"</code>.</td>
-</tr>
-</tbody>
-</table>
-<p>Why one Xray result? Both cases refer to the same Jira Test. This exporter combines
-them under that key. It does not create native Xray iteration rows.</p>
-<p>To keep readable input details in that combined result, add one more option:</p>
-<!-- run:comments -->
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>test_example.py<span class="w"> </span>--xray-case-report<span class="o">=</span>cases.json<span class="w"> </span>--jira-xray<span class="w"> </span>--xraypath<span class="o">=</span>xray.json<span class="w"> </span>--allow-duplicate-ids<span class="w"> </span>--xray-parameter-details
+<p>To identify just one case before looking up its eventual Jira key:</p>
+<!-- run:singleton -->
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>-k<span class="w"> </span>one-plus-one<span class="w"> </span>--xray-case-config<span class="o">=</span>case-config.json<span class="w"> </span>--xray-case-plan<span class="o">=</span>singleton.json
 </code></pre></div>
-<p>Open <code>xray.json</code>. Its <code>comment</code> now contains both case names, scalar input
-values, the reported phase and its outcome. Open <code>cases.json</code>: it still has two
-separate records and still excludes input values by default.</p>
-<p><code>--xray-parameter-details</code> is an explicit opt-in because its comments can contain
-sensitive values. It adds details only for parametrized tests. Without it,
-passing cases usually have no comment text; failure details can still appear.</p>
-<p><strong>Keep <code>--xraypath</code> in every offline export command.</strong> Without it, <code>--jira-xray</code>
-selects uploading. This also applies when options are inherited from <code>pytest.ini</code>
-or <code>PYTEST_ADDOPTS</code>.</p>
-<p>If a local export cannot be written, inspect the file error and destination:
-provide a filename, not an existing directory, and ensure its parent is writable.
-An otherwise passing run exits 3; a test-failure exit remains 1. In published
-0.1.11, this can misleadingly say <code>Could not publish results to Jira XRAY!</code> even
-though <code>--xraypath</code> selected offline output and no upload was attempted. Version
-0.1.12 labels it <code>Xray file export</code> and
-<code>Could not export Xray results to file!</code>. It retains the detailed file error,
-preserves existing content and cleans up its temporary report on write failure.
-Do not remove <code>--xraypath</code> or add credentials to fix a local filesystem problem.</p>
-<p><strong>Give every report option a nonempty filename.</strong> In published 0.1.9,
-<code>--jira-xray --xraypath=""</code> selects upload, and empty case/full-report arguments
-silently disable those outputs. For offline work, use a literal value such as
-<code>--xraypath=xray.json</code>; check any shell variable before using it as a path.
-Version 0.1.10 rejects explicitly empty values for <code>--xraypath</code>,
-<code>--xray-case-report</code> and <code>--xray-full-report</code> with exit 4 before tests run.
-Omitting an option retains its existing behavior; <code>--collect-only</code> still skips
-report configuration and creates no report. Nonempty filenames are not trimmed.</p>
+<!-- run:inspect_singleton -->
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span>singleton.json
+</code></pre></div>
+<p>Record the sole <code>cases[0].identity</code>. After the authorized online run below, find
+that exact identity in <code>case-map.json</code> under <code>cases</code>; its confirmed <code>key</code> is the
+separate Generic Test issue for this case. The plan itself contains no Jira key.</p>
+<p>Collect-only records NOT_RUN without executing tests or using the network. Plans
+are local output files; use access controls appropriate to their contents.</p>
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Integrate pytest with Jira and Xray. Publish aggregate Test Run results with case audit records.">
+        <meta name="description" content="Integrate pytest with Jira and Xray. Create independent Generic Tests per pytest case.">
       
       
       
@@ -706,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-    Archive Xray comments
+    Mapping and recovery
   
 
     
@@ -1065,7 +1065,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting and migration
+    Troubleshooting
   
 
     
@@ -1270,50 +1270,12 @@
 
 
 <h1 id="advanced-customize-the-export-with-hooks">Advanced: customize the export with hooks<a class="headerlink" href="#advanced-customize-the-export-with-hooks" title="Permanent link">&para;</a></h1>
-<p>A hook is a Python function pytest calls at a particular point in a run. You do
-not need one for the tutorial. If you need custom execution metadata or evidence,
-create <strong><code>conftest.py</code></strong> beside <code>test_example.py</code>:</p>
-<!-- tutorial:hooks -->
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pytest_xray</span><span class="w"> </span><span class="kn">import</span> <span class="n">evidence</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">pytest_xray_results</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">session</span><span class="p">):</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">results</span><span class="p">[</span><span class="s2">"info"</span><span class="p">][</span><span class="s2">"revision"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"tutorial-revision"</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">hookimpl</span><span class="p">(</span><span class="n">hookwrapper</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">def</span><span class="w"> </span><span class="nf">pytest_runtest_makereport</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">call</span><span class="p">):</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">outcome</span> <span class="o">=</span> <span class="k">yield</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">report</span> <span class="o">=</span> <span class="n">outcome</span><span class="o">.</span><span class="n">get_result</span><span class="p">()</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="k">if</span> <span class="n">report</span><span class="o">.</span><span class="n">when</span> <span class="o">==</span> <span class="s2">"call"</span><span class="p">:</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="n">report</span><span class="o">.</span><span class="n">evidences</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">report</span><span class="p">,</span> <span class="s2">"evidences"</span><span class="p">,</span> <span class="p">[])</span> <span class="o">+</span> <span class="p">[</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>            <span class="n">evidence</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s2">"synthetic evidence"</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="s2">"example.txt"</span><span class="p">)</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="p">]</span>
-</code></pre></div>
-<!-- run:hooks -->
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>test_example.py<span class="w"> </span>--jira-xray<span class="w"> </span>--xraypath<span class="o">=</span>xray.json<span class="w"> </span>--allow-duplicate-ids<span class="w"> </span>--xray-parameter-details
-</code></pre></div>
-<p>Expected: <code>2 passed</code>. <code>xray.json</code> contains <code>info.revision: "tutorial-revision"</code>
-and two evidence entries, one per case, on the combined Test result. The evidence
-text is encoded in the payload. These are Test Run attachments, not per-iteration
-attachments. <code>cases.json</code> is not written by this command.</p>
-<p>When a case maps to multiple Jira Test keys, each key keeps its own evidence and
-defect lists. For example, case 1 mapped to <code>SYN-1</code> and <code>SYN-2</code> with <code>BUG-1</code>, followed
-by case 2 mapped only to <code>SYN-1</code> with <code>BUG-2</code>, gives <code>SYN-1</code> both cases' attachments
-and defects; <code>SYN-2</code> receives only case 1's. Two parameter cases both mapped to both
-keys produce two attachment occurrences per key, even when their filenames and
-contents are identical. Defect identifiers are still de-duplicated per key.</p>
-<p>Version 0.1.4 fixes list sharing that could leak later attachments/defects into an
-unrelated key or inflate attachment counts. It changes neither status precedence
-nor comments, and needs no new flags. Use <code>--allow-duplicate-ids</code> when multiple
-cases reuse a key. The fix applies to serial and xdist file exports and the same
-payload used for upload; live server behavior has not been revalidated.</p>
-<p><code>pytest_xray_results</code> edits the final legacy payload before archival and comment
-bounds are applied. The report hook attaches evidence after pytest creates each
-call report. Hooks execute trusted local Python and can change correctness or
-expose data; use only the fields and content you intend to export. Delete this
-optional <code>conftest.py</code> when finished with the example.</p>
+<p><code>pytest_xray_results(results, session)</code> runs before import. In automatic mode it
+may add comments, defects or evidence, but must preserve the execution, ordered
+Test keys and supported statuses and must not inject <code>testInfo</code>. Comment byte
+limits still apply. Hooks are trusted local code and can expose sensitive data;
+no raw failure text is added automatically in this mode. Manual-mode report
+attachments use the existing <code>report.evidences</code> list of evidence dictionaries.</p>
 
 
 

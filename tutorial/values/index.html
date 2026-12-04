@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Integrate pytest with Jira and Xray. Publish aggregate Test Run results with case audit records.">
+        <meta name="description" content="Integrate pytest with Jira and Xray. Create independent Generic Tests per pytest case.">
       
       
       
@@ -719,7 +719,7 @@
   <span class="md-ellipsis">
     
   
-    Archive Xray comments
+    Mapping and recovery
   
 
     
@@ -1065,7 +1065,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting and migration
+    Troubleshooting
   
 
     
@@ -1271,28 +1271,16 @@
 
 <h1 id="6-choose-audit-report-contents">6. Choose audit report contents<a class="headerlink" href="#6-choose-audit-report-contents" title="Permanent link">&para;</a></h1>
 <div class="step-context">
-<p>Continue from <a href="../local-report/">5. Audit cases behind a Jira Test Run</a>. Use the same <code>xray-demo</code> folder and activated environment.</p>
+<p>Continue from <a href="../local-report/">5. Audit independent cases locally</a>. Use the same <code>xray-demo</code> folder and activated environment.</p>
 </div>
-<p>By default, the report includes readable case IDs but excludes input values and
-failure text. Keep that default unless your integration audit requires more detail. The next two commands
-show <strong>alternative choices</strong>, not options to combine.</p>
-<p>To include scalar input values:</p>
+<p>Raw audit reports expose node IDs, which may contain parameter data. Value capture
+is separate, explicit and potentially sensitive:</p>
 <!-- run:values -->
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>test_example.py<span class="w"> </span>--xray-case-report<span class="o">=</span>cases.json<span class="w"> </span>--xray-case-values
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>--xray-case-report<span class="o">=</span>values.json<span class="w"> </span>--xray-case-values
 </code></pre></div>
-<p>Expected: <code>2 passed</code>. Each attempt now has <code>parameter_values</code>, such as
-<code>{"value": 1, "expected": 2}</code> for the first case. This is useful when the values are
-safe to store; leave the option off otherwise.</p>
-<p>To hide the function and parameter identities instead:</p>
-<!-- run:redact -->
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>test_example.py<span class="w"> </span>--xray-case-report<span class="o">=</span>cases.json<span class="w"> </span>--xray-case-redact-identities
-</code></pre></div>
-<p>Expected: <code>2 passed</code>. The case names become aliases such as <code>case-1</code>, and input
-values remain absent. Aliases are assigned in arrival order and cannot be matched
-across separate runs. This affects only the local JSON, not console output or
-future Xray comments. It cannot be combined with <code>--xray-case-values</code>.</p>
-<p>The following steps return to the default reporting command, so readable case IDs
-will be present and values will be absent again.</p>
+<p>Do not use raw values with private input data. Generation plans never contain raw
+parameter values automatically. Hook-added evidence and custom fields are your
+responsibility; they are not automatically redacted.</p>
 
 
 

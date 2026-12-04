@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Integrate pytest with Jira and Xray. Publish aggregate Test Run results with case audit records.">
+        <meta name="description" content="Integrate pytest with Jira and Xray. Create independent Generic Tests per pytest case.">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>Archive Xray comments - pytest Xray Plus</title>
+        <title>Mapping and recovery - pytest Xray Plus</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#8-archive-complete-xray-comments" class="md-skip">
+        <a href="#8-preserve-mapping-and-recovery-evidence" class="md-skip">
           Skip to content
         </a>
       
@@ -107,7 +107,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Archive Xray comments
+              Mapping and recovery
             
           </span>
         </div>
@@ -718,7 +718,7 @@
   <span class="md-ellipsis">
     
   
-    Archive Xray comments
+    Mapping and recovery
   
 
     
@@ -1065,7 +1065,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting and migration
+    Troubleshooting
   
 
     
@@ -1269,70 +1269,16 @@
   
 
 
-<h1 id="8-archive-complete-xray-comments">8. Archive complete Xray comments<a class="headerlink" href="#8-archive-complete-xray-comments" title="Permanent link">&para;</a></h1>
+<h1 id="8-preserve-mapping-and-recovery-evidence">8. Preserve mapping and recovery evidence<a class="headerlink" href="#8-preserve-mapping-and-recovery-evidence" title="Permanent link">&para;</a></h1>
 <div class="step-context">
 <p>Continue from <a href="../failure/">7. Diagnose a failing case</a>. Use the same <code>xray-demo</code> folder and activated environment.</p>
 </div>
-<p>Restore the passing, marked test before trying this archive recipe:</p>
-<!-- tutorial:restore -->
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">xray</span><span class="p">(</span><span class="s2">"DEMO-1"</span><span class="p">)</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="s2">"value, expected"</span><span class="p">,</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)],</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">ids</span><span class="o">=</span><span class="p">[</span><span class="s2">"one-plus-one"</span><span class="p">,</span> <span class="s2">"two-plus-one"</span><span class="p">],</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_add_one</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="k">assert</span> <span class="n">value</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">==</span> <span class="n">expected</span>
-</code></pre></div>
-<p>Large parametrized suites can produce long comments. The default client policy
-limits each exported comment to <strong>32,000 UTF-8 bytes</strong>. This is a configurable
-client choice, not a universal Jira/Xray server limit.</p>
-<p>To see the behavior with our small example, deliberately choose a tiny limit:</p>
-<!-- run:archive -->
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>test_example.py<span class="w"> </span>--xray-case-report<span class="o">=</span>cases.json<span class="w"> </span>--jira-xray<span class="w"> </span>--xraypath<span class="o">=</span>xray.json<span class="w"> </span>--allow-duplicate-ids<span class="w"> </span>--xray-parameter-details<span class="w"> </span>--xray-comment-limit<span class="o">=</span><span class="m">256</span><span class="w"> </span>--xray-full-report<span class="o">=</span>full-xray.json
-</code></pre></div>
-<p>Two new options work together:</p>
-<ul>
-<li><code>--xray-comment-limit=256</code> bounds each final exported comment to 256 UTF-8
-  bytes, including the truncation notice. It does not limit the entire request
-  or attached evidence. The minimum is 256.</li>
-<li><code>--xray-full-report=full-xray.json</code> saves the <strong>complete original Xray
-  payload</strong> before any comment is shortened.</li>
-</ul>
-<p>Expected: <code>2 passed</code> and a message containing <code>truncated 1 comment(s)</code>.</p>
-<table>
-<thead>
-<tr>
-<th>File</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>cases.json</code></td>
-<td>Both structured cases, unaffected by the comment limit.</td>
-</tr>
-<tr>
-<td><code>full-xray.json</code></td>
-<td>Full original comment containing both case identities and values.</td>
-</tr>
-<tr>
-<td><code>xray.json</code></td>
-<td>Shortened comment with an explicit <code>TRUNCATED</code> notice.</td>
-</tr>
-</tbody>
-</table>
-<p>If an oversized comment has no full-report path, export stops instead of silently
-losing text. If the archive cannot be written, export also stops. An otherwise
-passing pytest session then exits with code 3. Statuses and evidence are not
-truncated. Use the default limit for ordinary evaluation, then validate the
-appropriate size with your server administrator.</p>
-<p>The full archive can contain values, failure text and evidence. Protect it like
-test data. All three report paths must differ. Files are replaced on each run;
-choose unique paths to retain history.</p>
+<p>Back up the authoritative case map securely. Each record is <code>pending</code> or
+<code>confirmed</code>; it is bound to the configured server and fields. Do not copy maps
+between unrelated servers, change their binding, or assign one Test key to two
+identities. A crash can leave a <code>.lock</code> file: confirm the owning process stopped
+and reconcile pending outcomes before manually removing a stale lock. The plugin
+never breaks locks automatically. Plans are not substitutes for the durable map.</p>
 
 
 

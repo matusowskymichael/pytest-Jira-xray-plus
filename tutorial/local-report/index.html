@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Integrate pytest with Jira and Xray. Publish aggregate Test Run results with case audit records.">
+        <meta name="description" content="Integrate pytest with Jira and Xray. Create independent Generic Tests per pytest case.">
       
       
       
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#5-audit-cases-behind-a-jira-test-run" class="md-skip">
+        <a href="#5-audit-independent-cases-locally" class="md-skip">
           Skip to content
         </a>
       
@@ -719,7 +719,7 @@
   <span class="md-ellipsis">
     
   
-    Archive Xray comments
+    Mapping and recovery
   
 
     
@@ -1065,7 +1065,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting and migration
+    Troubleshooting
   
 
     
@@ -1269,83 +1269,21 @@
   
 
 
-<h1 id="5-audit-cases-behind-a-jira-test-run">5. Audit cases behind a Jira Test Run<a class="headerlink" href="#5-audit-cases-behind-a-jira-test-run" title="Permanent link">&para;</a></h1>
+<h1 id="5-audit-independent-cases-locally">5. Audit independent cases locally<a class="headerlink" href="#5-audit-independent-cases-locally" title="Permanent link">&para;</a></h1>
 <div class="step-context">
 <p>Continue from <a href="../upload/">4. Authenticate and publish to Jira/Xray</a>. Use the same <code>xray-demo</code> folder and activated environment.</p>
 </div>
-<p>Use <code>cases.json</code> to investigate the pytest cases behind an aggregate Jira Test
-Run. Keep the same marked test file. To reproduce only the local observations
-while debugging an integration result, run:</p>
-<!-- run:local -->
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>test_example.py<span class="w"> </span>--xray-case-report<span class="o">=</span>cases.json
+<p>The plan shows one record per selected case without using Jira. For detailed local
+pytest phases, use the separate audit report and redact identities:</p>
+<!-- run:audit -->
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>--xray-case-report<span class="o">=</span>cases.json<span class="w"> </span>--xray-case-redact-identities
 </code></pre></div>
-<p>You still get <code>2 passed</code>. You also get <strong><code>cases.json</code></strong> in <code>xray-demo</code>.
-The new option tells this plugin where to write its local report. It does not
-enable Jira uploading.</p>
-<p>Open the file in your editor, or pretty-print it:</p>
-<!-- run:inspect -->
+<!-- run:inspect_audit -->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span>cases.json
 </code></pre></div>
-<p>Here is an excerpt from the report. It shows the actual case names and summaries;
-we have left out each case's <code>attempts</code> list to keep this first view short:</p>
-<!-- json:local -->
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">"pytest_exit_status"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">"cases"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">      </span><span class="nt">"nodeid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test_example.py::test_add_one[one-plus-one]"</span><span class="p">,</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"passed"</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="p">},</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">      </span><span class="nt">"nodeid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test_example.py::test_add_one[two-plus-one]"</span><span class="p">,</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">      </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"passed"</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span><span class="p">]</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="p">}</span>
-</code></pre></div>
-<p><code>pytest_exit_status: 0</code> means the test session succeeded. A <code>nodeid</code> identifies the
-file, function and input case. Each full case record also has an <code>attempts</code> list,
-with observed phases:</p>
-<table>
-<thead>
-<tr>
-<th>Phase</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>setup</code></td>
-<td>Prepare the test and any fixtures.</td>
-</tr>
-<tr>
-<td><code>call</code></td>
-<td>Run the test function.</td>
-</tr>
-<tr>
-<td><code>teardown</code></td>
-<td>Clean up after the test.</td>
-</tr>
-</tbody>
-</table>
-<p>A <strong>fixture</strong> is pytest code that prepares or cleans up a test resource. Our
-example has no custom fixtures, but pytest still reports these phases.</p>
-<p><code>cases.json</code> is replaced on each run. Use a different filename to keep an older
-run. This file is the plugin's own format; <strong>it is not an Xray import file</strong>.</p>
-<p><strong>Version 0.1.9:</strong> local case reports create missing parent folders at
-write time, like Xray previews and full archives. For a clean CI workspace,
-version 0.1.9 can run this without a preceding directory-creation command:</p>
-<!-- run:nested -->
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>test_example.py<span class="w"> </span>--xray-case-report<span class="o">=</span>artifacts/reports/cases.json
-</code></pre></div>
-<p>Expected with 0.1.9: <code>2 passed</code>, with both cases saved in
-<code>artifacts/reports/cases.json</code>. Version <strong>0.1.8 requires these parent folders to
-exist first</strong>; the command above requires 0.1.9 for automatic folder creation. Directory
-creation uses normal filesystem permissions. A file blocking the parent path or
-a denied write still produces a warning and exit 3. New folders may remain if a
-later write fails; they are not removed automatically. <code>--collect-only</code> creates
-no report folders.</p>
+<p>This records phase outcomes, retries and worker IDs. Its per-run aliases are not
+the stable mapping identities. Do not combine this separate audit mode with case
+creation in the same command; use the plan for the automatic workflow.</p>
 
 
 

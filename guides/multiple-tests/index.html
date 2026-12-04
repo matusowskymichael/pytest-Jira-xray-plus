@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Integrate pytest with Jira and Xray. Publish aggregate Test Run results with case audit records.">
+        <meta name="description" content="Integrate pytest with Jira and Xray. Create independent Generic Tests per pytest case.">
       
       
       
@@ -706,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-    Archive Xray comments
+    Mapping and recovery
   
 
     
@@ -1065,7 +1065,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting and migration
+    Troubleshooting
   
 
     
@@ -1271,9 +1271,26 @@
 
 <h1 id="associate-one-function-with-multiple-tests">Associate one function with multiple Tests<a class="headerlink" href="#associate-one-function-with-multiple-tests" title="Permanent link">&para;</a></h1>
 <p>Use the passing example from <a href="../../tutorial/xray/">the tutorial</a>.</p>
-<p>Replace the marker in step 3 with <code>@pytest.mark.xray("DEMO-1", "DEMO-2")</code>.
-Each marked Test receives the combined result. Use this only when those Test
-issues are genuinely intended to share the result.</p>
+<p>Automatic case generation assigns exactly one Test per combination and rejects
+manual <code>xray</code> markers. Ordinary manual mapping remains available for existing
+one-to-one cases: <code>@pytest.mark.xray('DEMO-101')</code> with <code>--jira-xray --execution=DEMO-1</code>
+(or the complete command <code>python -m pytest --jira-xray --xraypath=results.json</code>
+for offline export). Never share a key between cases.
+Multiple distinct manual keys can represent the same ordinary test where intended;
+this does not enable parameter aggregation. Manual mode does not create Tests.</p>
+<p>For a complete offline manual example, temporarily replace <code>test_example.py</code>:</p>
+<!-- tutorial:manual -->
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">xray</span><span class="p">(</span><span class="s1">'DEMO-101'</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_manual</span><span class="p">():</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">assert</span> <span class="kc">True</span>
+</code></pre></div>
+<!-- run:manual_export -->
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>--jira-xray<span class="w"> </span>--xraypath<span class="o">=</span>results.json
+</code></pre></div>
+<p>This writes manual Xray JSON without contacting Jira. <code>--xraypath</code> alone does
+not enable the publisher. Restore the two-case example for automatic mapping.</p>
 
 
 

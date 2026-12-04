@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Integrate pytest with Jira and Xray. Publish aggregate Test Run results with case audit records.">
+        <meta name="description" content="Integrate pytest with Jira and Xray. Create independent Generic Tests per pytest case.">
       
       
       
@@ -706,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-    Archive Xray comments
+    Mapping and recovery
   
 
     
@@ -1065,7 +1065,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting and migration
+    Troubleshooting
   
 
     
@@ -1270,86 +1270,11 @@
 
 
 <h1 id="authentication-and-execution-settings">Authentication and execution settings<a class="headerlink" href="#authentication-and-execution-settings" title="Permanent link">&para;</a></h1>
-<p>Choose one authentication method:</p>
-<table>
-<thead>
-<tr>
-<th>Method</th>
-<th>CLI option</th>
-<th>Required environment variables</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Jira personal access token</td>
-<td><code>--api-key-auth</code></td>
-<td><code>XRAY_API_BASE_URL</code>, <code>XRAY_API_KEY</code></td>
-</tr>
-<tr>
-<td>Basic authentication, if enabled by your administrator</td>
-<td>Neither auth flag</td>
-<td><code>XRAY_API_BASE_URL</code>, <code>XRAY_API_USER</code>, <code>XRAY_API_PASSWORD</code></td>
-</tr>
-<tr>
-<td>Xray Cloud client credentials</td>
-<td><code>--cloud --client-secret-auth</code></td>
-<td><code>XRAY_API_BASE_URL</code>, <code>XRAY_CLIENT_ID</code>, <code>XRAY_CLIENT_SECRET</code></td>
-</tr>
-</tbody>
-</table>
-<p>Cloud is a different service. It uses the Xray API base URL, <code>/api/v2/authenticate</code>
-and <code>/api/v2/import/execution</code>, with <code>PASSED</code>/<code>FAILED</code> status spelling. Server/DC
-uses <code>PASS</code>/<code>FAIL</code>. <code>--cloud</code> does not enable native iterations or change Test types.
-Cloud has synthetic test coverage, not live target validation.</p>
-<p>TLS certificate verification is enabled by default. Set <code>XRAY_API_VERIFY_SSL</code>
-to <code>True</code> or to a trusted CA bundle path for an internal CA. <code>False</code> disables
-verification and should not be used with real credentials.</p>
-<p>Version 0.1.8 reports missing required authentication variables
-and a nonexistent CA bundle path as <code>ERROR</code> with pytest exit code 4. Correct the
-named setting and rerun. These checks happen before test collection or HTTP
-requests; they do not prove credentials are accepted by Jira/Xray. Version
-0.1.7 reports these same setup failures as <code>INTERNALERROR</code> with exit code 3.
-Offline previews, local-only reports and <code>--collect-only</code> do not require credentials.</p>
-<p><strong>Version 0.1.9:</strong> an empty or whitespace-only <code>XRAY_API_BASE_URL</code> in
-upload mode is also a setup error (exit 4), before collection or fixtures. Set a
-nonblank base URL in the same shell/CI job. Version 0.1.8 instead runs tests and
-then fails while preparing the upload (exit 3). This guard does not validate URL
-format, server reachability or credentials, and does not trim nonblank values.
-Local reports, offline previews and <code>--collect-only</code> still need no base URL.</p>
-<p>Optional execution metadata:</p>
-<table>
-<thead>
-<tr>
-<th>Environment variable</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>XRAY_EXECUTION_SUMMARY</code></td>
-<td>Execution title. A new execution defaults to <code>Execution of automated tests</code>.</td>
-</tr>
-<tr>
-<td><code>XRAY_EXECUTION_DESC</code></td>
-<td>Execution description.</td>
-</tr>
-<tr>
-<td><code>XRAY_EXECUTION_REVISION</code></td>
-<td>Revision, such as a commit ID.</td>
-</tr>
-<tr>
-<td><code>XRAY_EXECUTION_TEST_ENVIRONMENTS</code></td>
-<td>Environment names separated by whitespace.</td>
-</tr>
-<tr>
-<td><code>XRAY_EXECUTION_FIX_VERSION</code></td>
-<td>Fix version; the first nonempty parsed value is used.</td>
-</tr>
-</tbody>
-</table>
-<p>These variables configure the legacy exporter; local case reporting does not
-need them. Secrets belong in your shell environment or protected CI settings,
-not test files or command-line arguments.</p>
+<p><code>XRAY_API_BASE_URL</code> includes any Jira context path. Existing PAT authentication
+uses <code>XRAY_API_KEY</code>; Basic uses <code>XRAY_API_USER</code> and <code>XRAY_API_PASSWORD</code>.
+Automatic creation requires verified TLS; redirects are not followed and HTTP
+is allowed only for local loopback fixtures. No credentials are needed for plans.
+No credentials, response bodies or raw case IDs belong in diagnostics.</p>
 
 
 

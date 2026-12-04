@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Integrate pytest with Jira and Xray. Publish aggregate Test Run results with case audit records.">
+        <meta name="description" content="Integrate pytest with Jira and Xray. Create independent Generic Tests per pytest case.">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>Troubleshooting and migration - pytest Xray Plus</title>
+        <title>Troubleshooting - pytest Xray Plus</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#troubleshooting-and-migration" class="md-skip">
+        <a href="#troubleshooting" class="md-skip">
           Skip to content
         </a>
       
@@ -107,7 +107,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Troubleshooting and migration
+              Troubleshooting
             
           </span>
         </div>
@@ -706,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-    Archive Xray comments
+    Mapping and recovery
   
 
     
@@ -1064,7 +1064,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting and migration
+    Troubleshooting
   
 
     
@@ -1269,197 +1269,20 @@
   
 
 
-<h1 id="troubleshooting-and-migration">Troubleshooting and migration<a class="headerlink" href="#troubleshooting-and-migration" title="Permanent link">&para;</a></h1>
-<p><strong>Selecting a subset (0.1.11+):</strong> standard <code>-k</code> and <code>-m</code> filters now run before
-Xray marker validation, in serial and xdist. Upgrade if selecting one case still
-reports duplicate keys or invalid markers from excluded tests. Validation still
-blocks invalid selected markers and selected duplicates before fixtures run.
-Custom selection hooks that run later than this plugin are outside this guarantee.
-Collect-only and runs without <code>--jira-xray</code> retain their behavior.</p>
-<p><strong>Duplicate Test keys (0.1.7+):</strong> if separate pytest cases intentionally
-map to one existing Jira Test, add <code>--allow-duplicate-ids</code> to the same preview or
-upload command. Otherwise give the cases their correct distinct Test keys.
-Do not add the flag just to hide an accidental mapping mistake. Repeating a key
-within one marker remains harmless and is deduplicated.</p>
-<p>Without that flag, the diagnostic still lists duplicates from the first offending
-item in marker order. Version 0.1.7 reports this as a collection error,
-not <code>INTERNALERROR</code>, in serial and xdist. No test fixtures run, and no upload is
-attempted, including with <code>--continue-on-collection-errors</code>. An offline preview
-can contain an empty <code>tests</code> list. Fix the mapping or intentionally enable grouping,
-then rerun the tutorial's offline preview before uploading.</p>
-<p>CI scripts should treat every nonzero pytest exit as a failed run: duplicate-policy
-violations now use pytest's collection-failure classification (typically exit 2
-in serial, or exit 1 with xdist/continue-on-collection-errors), rather than the old
-internal-error exit 3. Normal pytest/local-case-only runs and <code>--collect-only</code> keep
-their existing behavior. Version 0.1.6 and earlier do not contain this fix.</p>
-<p><strong>Invalid Test-key marker (0.1.7+):</strong> use nonempty strings, for example
-<code>@pytest.mark.xray("DEMO-1")</code>, <code>@pytest.mark.xray("DEMO-1", "DEMO-2")</code>, or
-<code>@pytest.mark.xray(["DEMO-1", "DEMO-2"])</code>. Do not omit the arguments or pass
-empty/whitespace-only strings, an empty list, <code>None</code>, numbers, or other objects.
-Keys retain their supplied spelling and order; there is no new Jira-key regex.
-Repeating a key in one marker is still deduplicated. Separate cases sharing a key
-still require <code>--allow-duplicate-ids</code>.</p>
-<p>With this fix, malformed Test keys produce a normal collection error before any
-test fixtures run when <code>--jira-xray</code> is enabled. This also works with xdist and
-<code>--continue-on-collection-errors</code>: no tests execute and uploads are withheld;
-an offline <code>--xraypath</code> preview can contain an empty <code>tests</code> list. Correct the
-marker, then rerun the same offline preview command from the tutorial before
-uploading. Without <code>--jira-xray</code>, ordinary pytest and local-case reports keep
-working without validating Xray markers. <code>--collect-only</code> still only lists tests.
-Version 0.1.6 and earlier can instead show <code>INTERNALERROR</code> for these malformed
-markers. It does not check whether Jira keys exist
-or validate credentials, and it does not change the duplicate-key diagnostic text.</p>
-<p><strong>Invalid <code>defects</code> marker (0.1.5+):</strong> when <code>--jira-xray</code> is enabled, <code>defects</code>
-must be a list of nonempty strings. For example, change the marker on your test to:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">xray</span><span class="p">(</span><span class="s2">"DEMO-1"</span><span class="p">,</span> <span class="n">defects</span><span class="o">=</span><span class="p">[</span><span class="s2">"BUG-1"</span><span class="p">,</span> <span class="s2">"BUG-2"</span><span class="p">])</span>
-</code></pre></div>
-<p>Use <code>defects=[]</code> or omit it when there are no defects. Do not pass a bare string
-(<code>defects="BUG-1"</code>), tuple, <code>None</code>, numbers, empty strings or whitespace-only
-strings. Values are not trimmed or checked against a Jira-key regex; Jira/Xray
-still determines whether a supplied key exists and is usable.</p>
-<p>Run the same offline preview command from the tutorial. Malformed defects now
-produce a collection error before <strong>any test fixtures run</strong>, in serial and xdist.
-Uploads are withheld, even with <code>--continue-on-collection-errors</code>; a local preview
-may contain an empty <code>tests</code> list for diagnosis. The error describes the required
-shape without displaying defect values. Fix the marker and rerun. Ordinary pytest
-runs and local-case reporting without <code>--jira-xray</code> do not apply this validation.
-<code>--collect-only</code> retains its existing behavior of not configuring Xray reporting;
-it lists tests but does not validate these markers, run fixtures or upload.
-This validates marker configuration only; it does not contact Jira or validate
-credentials. Earlier versions could fail later inside report hooks or retain
-invalid values in export payloads.</p>
-<table>
-<thead>
-<tr>
-<th>What happened</th>
-<th>What to do</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>unrecognized arguments</code></td>
-<td>Activate the intended environment and use <code>python -m pytest</code>. Check <code>python -m pip show pytest-jira-xray-plus</code>. If plugin autoload is disabled, add <code>-p pytest_xray.plugin</code>.</td>
-</tr>
-<tr>
-<td>Integer string conversion limit error</td>
-<td>Use explicit descriptive pytest IDs. Version 0.1.9 substitutes the unsupported-value placeholder when opt-in value capture cannot format an integer. It does not change Python's limit or fix earlier collection errors.</td>
-</tr>
-<tr>
-<td>Passing parallel tests hit the comment limit</td>
-<td>Version 0.1.8 may fill comments with worker headers alone. Version 0.1.9 omits headers when diagnostic text is absent. Real diagnostics and opted-in details still count toward the configured limit; use the full-report archive when needed.</td>
-</tr>
-<tr>
-<td>Large suites spend time grouping many Test keys</td>
-<td>Version 0.1.9 avoids repeated key scans. No flag or mapping change is needed. Large comments/attachments still consume memory; use the existing comment/archive controls and opt-ins deliberately.</td>
-</tr>
-<tr>
-<td>Duplicate plugin/import errors</td>
-<td>Create a fresh environment with this fork only, not upstream <code>pytest-jira-xray</code>.</td>
-</tr>
-<tr>
-<td>Duplicate Jira IDs</td>
-<td>Add <code>--allow-duplicate-ids</code> only when the cases intentionally share one Test.</td>
-</tr>
-<tr>
-<td>Empty report filename (0.1.10)</td>
-<td>Supply a nonempty filename for the named option; execution stops with exit 4. In published 0.1.9, an empty <code>--xraypath</code> can select upload. Use a literal offline filename and check shell variables before running.</td>
-</tr>
-<tr>
-<td>No <code>xray.json</code></td>
-<td>Use both <code>--jira-xray</code> and <code>--xraypath=xray.json</code>. Case reporting is separate.</td>
-</tr>
-<tr>
-<td>Offline file-export failure</td>
-<td>Inspect the detailed file error; use a writable filename rather than a directory. Published 0.1.11 labels this as a Jira publishing failure; 0.1.12 identifies file export. Exit codes and cleanup are unchanged.</td>
-</tr>
-<tr>
-<td><code>Cannot resolve</code> a report option</td>
-<td>Correct the named path, home-directory spelling or filesystem access and rerun. Version 0.1.8 uses exit 4 for raised expansion/resolution errors; it does not guarantee a later write will succeed.</td>
-</tr>
-<tr>
-<td>Cannot write a report</td>
-<td>Check permissions and distinct paths. With version 0.1.8, create the case-report parent folder. Version 0.1.9 creates missing folders but still requires write permission and an unobstructed path. A previous file retained after failure is not a new result. With 0.1.8, inspect the named temporary file if removal also failed; it may contain report data. Remove only that file after the run when permissions allow.</td>
-</tr>
-<tr>
-<td>Comment exceeds the limit</td>
-<td>Add <code>--xray-full-report=PATH</code> to retain full text before truncation; inspect the resulting export.</td>
-</tr>
-<tr>
-<td>Blank upload base URL (0.1.9)</td>
-<td>Set a nonblank <code>XRAY_API_BASE_URL</code>. Version 0.1.9 stops before tests with exit 4; 0.1.8 fails later at upload with exit 3. Nonblank URL format and server reachability are not preflighted.</td>
-</tr>
-<tr>
-<td>Missing authentication variable</td>
-<td>Set the named variables for your selected auth method in the same shell/CI job. Version 0.1.8 uses exit 4 instead of the internal-error exit 3 in 0.1.7. Offline file exports do not need credentials.</td>
-</tr>
-<tr>
-<td>HTTP 401/403</td>
-<td>Check existing credentials and permissions with the sandbox administrator. Do not paste secrets into issue reports.</td>
-</tr>
-<tr>
-<td>HTTP 404 or redirect</td>
-<td>Check the base URL, context path and Server/DC versus Cloud mode.</td>
-</tr>
-<tr>
-<td>Certificate error</td>
-<td>Configure the trusted CA bundle; do not bypass verification. A nonexistent bundle path is a setup error (exit 4 in 0.1.8). A server TLS failure happens later and retains existing publishing-failure handling.</td>
-</tr>
-<tr>
-<td>Timeout, invalid JSON or missing execution ID</td>
-<td>Inspect local server/proxy information and check whether the import already succeeded before retrying.</td>
-</tr>
-<tr>
-<td>No native parameter rows</td>
-<td>Expected: this exporter provides aggregate status and optional comment detail, not native iterations.</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Empty-path migration (0.1.10):</strong> replace empty report values with nonempty
-filenames. If you intend to omit an output, omit its option; do not pass an empty
-string from a shell variable. With <code>--jira-xray</code>, omitting <code>--xraypath</code> intentionally
-selects upload. Normal valid commands and report schemas are unchanged. Exit 4
-happens before test execution; correct the path and rerun. <code>--collect-only</code> still
-skips report configuration.</p>
-<p><strong>Parallel-comment migration (0.1.9):</strong> no new flag is required. Reports
-without diagnostic text no longer create worker-header-only comments. Custom
-non-<code>None</code> representations, real diagnostics and opt-in captures/details remain;
-comment limits and archival requirements are unchanged. Inspect real diagnostic
-content before sharing it.</p>
-<p><strong>Integer-value migration (0.1.9):</strong> oversized integers rejected by Python
-during opt-in value capture now use the existing placeholder. Valid integers
-remain numbers; no privacy flag or interpreter setting changes. Use explicit
-pytest IDs for these inputs.</p>
-<p><strong>Directory migration (0.1.9):</strong> local reports now create missing parents
-when writing. No extra option is needed. Existing files still require an atomic
-replacement to succeed; check exit status before using the report. Permission
-errors remain errors, and newly created folders may remain after later failure.</p>
-<p><strong>Aggregation migration (0.1.9):</strong> no flags or output-schema changes. The
-public <code>TestExecution.tests</code> list and <code>find_test_case</code> behavior are unchanged.
-Customize exported results with <code>pytest_xray_results</code>; the plugin owns its live
-accumulators while reports arrive. Direct mutation of internal accumulation is
-not a supported hook contract.</p>
-<p><strong>Base-URL migration from 0.1.8 to 0.1.9:</strong> upload jobs with an empty/whitespace base
-URL now stop before collection with exit 4. Fix the environment setting; do not
-rely on fixtures running before this configuration error. Nonblank inputs and
-offline/collect-only behavior are unchanged.</p>
-<p><strong>From 0.1.7 to 0.1.8:</strong> update any CI checks that expect
-exit 3 for missing authentication variables or nonexistent CA files to expect
-exit 4. Post-run HTTP/upload failures keep their existing exit behavior. The
-change does not add credential validation or alter authentication/TLS settings.</p>
-<p>Errors raised during report-path
-expansion/resolution use exit 4 rather than internal-error exit 3. Existing
-write-time failures keep their current handling. Home expansion stays enabled for
-all report options; environment-variable expansion applies to <code>--xraypath</code> and
-<code>--xray-full-report</code>, while <code>--xray-case-report</code> treats <code>$NAME</code> literally when the
-shell has not already expanded it. Report paths must still be distinct.</p>
-<p><strong>From upstream:</strong> create a fresh environment and install <code>pytest-jira-xray-plus</code>.
-The Python imports, marker and <code>xray</code> plugin name are retained. Check the dependency
-requirements, add local reporting as needed, and compare an offline export before
-uploading. Do not install both distributions together.</p>
-<p><strong>From 0.1.0–0.1.2:</strong> 0.1.3 confirms Generic as the target Test type in the
-documentation; runtime behavior is unchanged.
-<strong>From 0.1.0a1:</strong> later releases add bounded comments, meaningful publishing failures,
-atomic file export and failure-preserving rerun summaries; update CI expectations.</p>
+<h1 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Missing option: check installed version, active interpreter and fork conflict.</li>
+<li>Metadata rejected: confirm configured numeric issue/field IDs, Generic option,
+  required fields and create screen. Custom Automatic is not assumed Generic.</li>
+<li>Pending map: reconcile uncertain creation; do not delete the record to retry.</li>
+<li>Lock exists: stop competing writers and verify ownership before recovery.</li>
+<li>HTTP/auth/permission/TLS errors: correct the authorized configuration; never
+  disable verification or blindly replay a write.</li>
+<li>Offline export error: diagnose the destination path. No Jira connection occurs.</li>
+<li>Test failure: pytest returns 1 even when its result was successfully imported.</li>
+<li>Partial import or lost response: the execution may have changed. Verify it before
+  deciding whether to rerun; no automatic retry or rollback is implemented.</li>
+</ul>
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Integrate pytest with Jira and Xray. Publish aggregate Test Run results with case audit records.">
+        <meta name="description" content="Integrate pytest with Jira and Xray. Create independent Generic Tests per pytest case.">
       
       
       
@@ -706,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-    Archive Xray comments
+    Mapping and recovery
   
 
     
@@ -1080,6 +1080,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#separate-phase-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Separate phase audit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#parameter-privacy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1102,10 +1113,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#aggregation-rules" class="md-nav__link">
+  <a href="#phase-audit-summary-rules" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Aggregation rules
+        Phase audit summary rules
       
     </span>
   </a>
@@ -1146,7 +1157,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting and migration
+    Troubleshooting
   
 
     
@@ -1339,6 +1350,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#separate-phase-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Separate phase audit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#parameter-privacy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1361,10 +1383,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#aggregation-rules" class="md-nav__link">
+  <a href="#phase-audit-summary-rules" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Aggregation rules
+        Phase audit summary rules
       
     </span>
   </a>
@@ -1403,7 +1425,18 @@
 
 
 <h1 id="local-json-report-schema">Local JSON report schema<a class="headerlink" href="#local-json-report-schema" title="Permanent link">&para;</a></h1>
-<p>This report helps investigate the individual pytest cases behind aggregate Jira
+<p><code>--xray-case-plan</code> writes schema version 1 with project and a cases array. Each case
+has an opaque deterministic identity, a status (PASS, FAIL, ABORTED or NOT_RUN) and
+proposed create_fields. It contains no Test key and is not an Xray import payload.
+No authentication, mapping writes or network requests occur. User-supplied extra
+fields may contain sensitive information; hashing identities is not encryption.</p>
+<p>The online map is schema version 1 with a server/configuration binding digest and
+a cases object keyed by identity. Each record has state pending or confirmed and
+an optional key (required for confirmed). Pending creation is durable before POST.
+Do not edit, delete or copy uncertain records to force retries. One Test key cannot
+belong to multiple case identities. See the README recovery instructions.</p>
+<h2 id="separate-phase-audit">Separate phase audit<a class="headerlink" href="#separate-phase-audit" title="Permanent link">&para;</a></h2>
+<p>This separate offline report records pytest phases and retries independently of Jira
 Test Run results. It is an audit/debugging facility within the integration.</p>
 <p><code>pytest --xray-case-report=cases.json</code> writes a local JSON report without
 requiring Jira markers, credentials, <code>--jira-xray</code>, or duplicate-ID overrides.
@@ -1423,17 +1456,17 @@ with <code>pytest_outcome: rerun</code>, rather than replacing it with the event
 <p>Parameter values are <strong>absent by default</strong>. <code>--xray-case-values</code> separately opts
 into scalar values: string, boolean, integer, finite float and null. Other
 values get a placeholder; objects are not repr'd and containers are not traversed.
-Version 0.1.9 also uses that placeholder for exact builtin integers
+The same placeholder is used for exact builtin integers
 whose decimal conversion raises <code>ValueError</code> under Python's active digit limit
 at capture time. Representable integers stay integers; the plugin never changes
-the limit. Version 0.1.8 can instead fail to write the report. Use descriptive
+the limit. Use descriptive
 explicit pytest IDs to avoid formatting huge values during collection. Later
 interpreter-policy changes or custom-hook data are outside this capture guard.
 No assertion text, traceback, capture, skip reason or xfail reason is stored.
 However, pytest node IDs/parameter IDs may themselves contain values; choose
-safe explicit IDs. This report is not a redaction guarantee. The older
-<code>--xray-parameter-details</code> comment fallback is a separate opt-in that includes
-scalar values; enabling a case report does not enable that fallback.</p>
+safe explicit IDs. This report is not a redaction guarantee.
+For ordinary manual one-to-one mappings, <code>--xray-parameter-details</code> is a separate opt-in that includes
+scalar values; enabling a case report does not enable that separate option.</p>
 <h2 id="optional-redacted-identities">Optional redacted identities<a class="headerlink" href="#optional-redacted-identities" title="Permanent link">&para;</a></h2>
 <p><code>--xray-case-redact-identities</code> replaces node IDs with <code>case-1</code>, <code>case-2</code>, etc.,
 and parameter IDs with corresponding opaque aliases in this offline file.
@@ -1445,7 +1478,7 @@ values. Original identities still exist inside pytest, worker communication,
 console output, other reporters and any separately enabled Xray comment output.
 This option redacts only the offline case report, not the entire test process.
 Two-worker and local failed-then-passed reruns exercise this mode in tests.</p>
-<h2 id="aggregation-rules">Aggregation rules<a class="headerlink" href="#aggregation-rules" title="Permanent link">&para;</a></h2>
+<h2 id="phase-audit-summary-rules">Phase audit summary rules<a class="headerlink" href="#phase-audit-summary-rules" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Every received phase is appended. A setup phase starts an attempt; teardown
   closes it. A phase without a current attempt starts an incomplete observation.
@@ -1468,8 +1501,7 @@ Two-worker and local failed-then-passed reruns exercise this mode in tests.</p>
 </ul>
 <p>Cases are sorted by node ID. Attempts/phases retain arrival order. With xdist,
 arrival order across workers may vary. Output uses a temporary file and atomic
-replacement; an unwritable destination is reported and exits nonzero. Version
-0.1.8 requires parent directories to exist. Version 0.1.9 creates
+replacement; an unwritable destination is reported and exits nonzero. It creates
 missing parents after successful serialization, on the controller at write time.
 Normal permissions still apply; a file blocking a parent path is not replaced.
 New directories may remain after a later write failure. Collect-only and workers
@@ -1482,14 +1514,14 @@ pytest-rerunfailures 16.7: ordinary execution, two-worker load scheduling,
 <code>--dist=each</code> with the same node on both workers, failed-call reruns locally and
 with two workers, and a setup-failure rerun locally. Tests cover phase errors,
 skip/XFAIL/XPASS, duplicate parameter IDs, sensitive-value exclusion, write
-errors and simultaneous legacy Xray JSON output.</p>
+errors and simultaneous manual Xray JSON output.</p>
 <p>This is not a claim of compatibility with every plugin/version or scheduler.
 Worker crashes/restarts, teardown-failure reruns, pytest-repeat, subtests,
 arbitrary third-party retry plugins, and hard process kills are not exercised.
 Only received test reports are represented: deselected/unexecuted cases,
 collection errors and worker crashes do not gain fabricated case results.
 Session exit status remains essential when interpreting partial output.
-The adapter does not change the inherited legacy Xray publisher's rerun or
+The adapter does not change the manual Xray publisher's rerun or
 status semantics. No native Xray reporting is implied by these offline tests.</p>
 
 
@@ -1543,13 +1575,13 @@ status semantics. No native Xray reporting is implied by these offline tests.</p
         
         
           
-          <a href="../troubleshooting/" class="md-footer__link md-footer__link--next" aria-label="Next: Troubleshooting and migration">
+          <a href="../troubleshooting/" class="md-footer__link md-footer__link--next" aria-label="Next: Troubleshooting">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Troubleshooting and migration
+                Troubleshooting
               </div>
             </div>
             <div class="md-footer__button md-icon">

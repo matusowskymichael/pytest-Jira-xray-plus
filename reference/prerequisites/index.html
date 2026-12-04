@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Integrate pytest with Jira and Xray. Publish aggregate Test Run results with case audit records.">
+        <meta name="description" content="Integrate pytest with Jira and Xray. Create independent Generic Tests per pytest case.">
       
       
       
@@ -719,7 +719,7 @@
   <span class="md-ellipsis">
     
   
-    Archive Xray comments
+    Mapping and recovery
   
 
     
@@ -1065,7 +1065,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting and migration
+    Troubleshooting
   
 
     
@@ -1271,27 +1271,26 @@
 
 <h1 id="jiraxray-prerequisites">Jira/Xray prerequisites<a class="headerlink" href="#jiraxray-prerequisites" title="Permanent link">&para;</a></h1>
 <ul>
-<li>A Jira Server/Data Center instance with the Xray app and permission to import
-  test results. The requested target is <strong>Xray 8.5.3-j10</strong>; this exact server/version
-  has not been independently validated. The implemented transport uses Xray's
-  Server/DC <code>/rest/raven/2.0/import/execution</code> API. Keep <code>--cloud</code> off for this target.</li>
-<li>An existing <strong>Generic Test</strong> issue and <strong>Test Execution</strong> in an authorized project.
-  This guide uses <code>DEMO-1</code> and <code>DEMO-100</code> as placeholders; replace them with your
-  own keys before uploading. A Test identifies what is tested; the Execution
-  holds its result. Both input cases share the Test key and produce one Test Run.</li>
-<li><strong>Generic</strong> is the confirmed target Xray Test type. Use an existing Generic
-  Test; the plugin imports results by issue key and does not create, select or
-  change the Test type. This confirmation does not establish native iteration support.</li>
-<li>An existing Jira personal access token (or administrator-enabled Basic auth),
-  the Jira base URL including any context path, and a trusted TLS certificate/CA.
-  Step 4 configures these through environment variables; never put secrets in tests.</li>
-<li>Python 3.12+ and pytest 9.1.1–9.x. Use a fresh environment containing this fork
-  only; upstream <code>pytest-jira-xray</code> installs the same module and plugin name.</li>
+<li>Python 3.12+ and pytest 9.1.1–9.x. Use a clean environment; upstream
+  <code>pytest-jira-xray</code> installs the same <code>pytest_xray</code> module and plugin entry point.</li>
+<li>Jira Server/DC with Xray. Target: Generic Tests on <strong>Xray 8.5.3-j10</strong>. This exact
+  installed version has not been tested against a live server. Cloud creation,
+  custom Automatic type mapping, native iterations and datasets are unsupported.</li>
+<li>An authorized project and existing Test Execution. An administrator supplies
+  the Test and Test Execution issue type IDs, Xray Test Type custom field ID,
+  Generic Test Definition field ID, and required creation fields. IDs vary per site.</li>
+<li>Existing credentials with Browse Projects, Create Issues (only for creation),
+  Edit Issues and Xray import permissions. Project permission checks cannot prove
+  all Xray-specific authorization; an import failure remains a failure.</li>
+<li>One authoritative durable case map, shared by every creator of this suite.
+  Serialize creators across machines. A local exclusive lock cannot enforce
+  uniqueness across independent map copies or server nodes. Never run independent
+  writers under the same identity namespace.</li>
 </ul>
-<p>Use an authorized disposable Test Execution for first validation. Confirm its
-aggregate result and comments in Jira before using this configuration in production.
-The preview commands deliberately perform no network requests and do not validate
-credentials, issue existence, permissions or server-side import behavior.</p>
+<p>The offline plan needs no credentials or server and validates no server settings.
+Only explicit <code>--xray-create-tests</code> permits creating Tests. <code>--jira-xray</code> requests
+upload; selecting <code>--xray-case-config</code> alone does not grant creation permission.
+Existing Jira Test specifications are never edited or deleted by this workflow.</p>
 
 
 

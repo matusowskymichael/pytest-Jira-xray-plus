@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Integrate pytest with Jira and Xray. Publish aggregate Test Run results with case audit records.">
+        <meta name="description" content="Integrate pytest with Jira and Xray. Create independent Generic Tests per pytest case.">
       
       
       
@@ -719,7 +719,7 @@
   <span class="md-ellipsis">
     
   
-    Archive Xray comments
+    Mapping and recovery
   
 
     
@@ -1065,7 +1065,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting and migration
+    Troubleshooting
   
 
     
@@ -1271,22 +1271,22 @@
 
 <h1 id="integrate-pytest-with-jira-and-xray">Integrate pytest with Jira and Xray<a class="headerlink" href="#integrate-pytest-with-jira-and-xray" title="Permanent link">&para;</a></h1>
 <p>Begin with the <a href="../reference/prerequisites/">Jira/Xray prerequisites</a>: your server,
-existing Generic Test and Test Execution issues, and existing credentials.
-Install the plugin, map your test, preview the payload, then authenticate and import
+configured Generic Test fields, an existing Test Execution, and existing credentials.
+Install the plugin, plan independent cases offline, then explicitly create/reuse Tests and import
 results. Debugging and audit recipes follow the core integration workflow.</p>
 <ul>
 <li><a href="install/">1. Create a project</a></li>
 <li><a href="cases/">2. Run two input cases</a></li>
 <li><a href="xray/">3. Preview the Jira/Xray import</a></li>
 <li><a href="upload/">4. Authenticate and publish to Jira/Xray</a></li>
-<li><a href="local-report/">5. Audit cases behind a Jira Test Run</a></li>
+<li><a href="local-report/">5. Audit independent cases locally</a></li>
 <li><a href="values/">6. Choose audit report contents</a></li>
 <li><a href="failure/">7. Diagnose a failing case</a></li>
-<li><a href="archive/">8. Archive complete Xray comments</a></li>
+<li><a href="archive/">8. Preserve mapping and recovery evidence</a></li>
 </ul>
 <p>Preview commands do not contact Jira. CI executes these commands against an installed
-package with HTTP blocked; live imports require your authorized Jira/Xray environment.
-Generic is the confirmed Test type. Live import behavior on Xray 8.5.3-j10 remains
+package with blocked transport or a loopback synthetic server; live imports require your authorized Jira/Xray environment.
+Generic is the required Test type. Live import behavior on Xray 8.5.3-j10 remains
 unverified; native iteration rows and datasets are not implemented.</p>
 
 

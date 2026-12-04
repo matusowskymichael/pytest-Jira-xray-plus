@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Integrate pytest with Jira and Xray. Publish aggregate Test Run results with case audit records.">
+        <meta name="description" content="Integrate pytest with Jira and Xray. Create independent Generic Tests per pytest case.">
       
       
       
@@ -706,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-    Archive Xray comments
+    Mapping and recovery
   
 
     
@@ -1065,7 +1065,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting and migration
+    Troubleshooting
   
 
     
@@ -1270,110 +1270,37 @@
 
 
 <h1 id="result-rules-and-compatibility">Result rules and compatibility<a class="headerlink" href="#result-rules-and-compatibility" title="Permanent link">&para;</a></h1>
-<table>
-<thead>
-<tr>
-<th>Event</th>
-<th>Local case summary</th>
-<th>Legacy Xray summary</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Passing call</td>
-<td>passed</td>
-<td>PASS</td>
-</tr>
-<tr>
-<td>Failed call or fixture setup/teardown</td>
-<td>failed</td>
-<td>FAIL</td>
-</tr>
-<tr>
-<td>Skip</td>
-<td>skipped</td>
-<td>ABORTED</td>
-</tr>
-<tr>
-<td>Expected failure (<code>xfail</code>)</td>
-<td>skipped; xfail recorded</td>
-<td>FAIL</td>
-</tr>
-<tr>
-<td>Unexpected pass (<code>xpass</code>)</td>
-<td>passed; xpass recorded</td>
-<td>PASS</td>
-</tr>
-<tr>
-<td>Strict unexpected pass</td>
-<td>failed</td>
-<td>FAIL</td>
-</tr>
-<tr>
-<td>Failed attempt then successful retry</td>
-<td>failed; both attempts retained</td>
-<td>FAIL</td>
-</tr>
-</tbody>
-</table>
-<p>The local report preserves any earlier failure. Legacy grouping retains upstream's
-priority: <strong>ABORTED outranks FAIL</strong>. A group containing a skip and failure therefore
-has ABORTED status, with failure information in comments. This differs from local
-failure-first grouping. Statuses are not interchangeable with pytest's exit code.</p>
-<p>Publishing failure changes an otherwise successful pytest exit to 3; an existing
-nonzero exit is preserved. Remote imports are withheld after worker crashes,
-fail-fast/maxfail stops, collection failures (including continue-on-error),
-interruptions, or when there are no marked results. Local files can still contain
-partial observations. Reports list observed results, not an inventory of tests
-that never ran. Hard process termination can prevent any final file from being written.</p>
-<p>Requests use a 10-second connect timeout and a 60-second read-inactivity timeout,
-not a total deadline. Redirects are rejected. Authentication and response shapes
-are checked. The plugin does not dump raw server responses to shared temporary files.
-Version 0.1.8 reports errors raised while expanding or
-resolving report paths as <code>Cannot resolve &lt;option&gt;</code> with pytest exit code 4,
-before tests run. Check the named option, home-directory spelling and filesystem
-access. Version 0.1.7 can report these failures as <code>INTERNALERROR</code>/exit 3.
-This is not a filesystem preflight: a path accepted during configuration may still
-fail when written. Python 3.12 raises on symlink loops during non-strict resolution;
-Python 3.13+ can leave those loops unresolved, so they fail later through the
-existing report-writing error handling. No guarantee against filesystem changes
-between configuration and writing is provided.</p>
-<p>Local file replacement is atomic; failed writes retain any prior report.
-Version 0.1.8 preserves the original write error if removing its
-temporary file also fails. That diagnostic includes the temporary path and cleanup
-error; the file may contain report data. After the run, inspect that specific path
-and remove it when permissions allow. Do not treat an older retained report as a
-new result. Version 0.1.7 can instead surface the secondary cleanup exception.</p>
-<p>Python metadata requires <code>&gt;=3.12</code>, pytest <code>&gt;=9.1.1,&lt;10</code> and requests <code>&gt;=2.34.2,&lt;3</code>.
-CI checks Linux on Python 3.12, 3.13 and 3.14; the tested baseline uses pytest 9.1.1,
-requests 2.34.2, xdist 3.8.0 and rerunfailures 16.7. Windows/macOS instructions
-are provided but those platforms have not been executed in this validation.
-Future dependency versions are not automatically certified.</p>
-<p>Subtests and repeat plugins are not supported as distinct case models. Reliable
-case identity across worker crashes/restarts, cross-session aggregation and
-per-iteration evidence are outside this release. Crashed-worker reports can lack
-parameter metadata or Jira keys. Native rows and datasets are unsupported
-for the confirmed Generic target.</p>
-<p><strong>Comment aggregation (0.1.13):</strong> when many pytest cases share one
-Generic Test key, comment fragments are buffered and joined when the final comment
-is read. Existing preview/upload commands need no changes. <code>--add-captures</code> and
-<code>--xray-parameter-details</code> remain opt-in; the comment limit and full-report archive
-policy are unchanged. Fragment separators and observed arrival order are preserved;
-xdist arrival order can differ between runs. Reading <code>TestCase.comment</code> returns the
-complete string, and assigning it replaces the prior comment. Subclass overrides
-retain the existing merge behavior. Repeated reads between merges can still incur
-repeated materialization; the optimization benefits aggregation before reading.
-This does not stream JSON or reduce the final payload size. Small/no-capture
-workloads are checked separately with warmed interleaved controls; the isolated
-large-comment result is not a promise of improvement for every suite. The isolated benchmark
-is not an end-to-end pytest or Jira speed claim; see
-<a href="https://github.com/matusowskymichael/pytest-Jira-xray-plus/blob/main/docs/COMMENT-PERFORMANCE.md">measurement and compatibility evidence</a>.</p>
-<p><strong>Aggregation performance (0.1.9):</strong> large suites with many distinct Jira Test
-keys avoid repeated scans of earlier keys while results are grouped. The plugin
-keeps an extra lookup entry per unique key. First-observed output order, status
-precedence, comments, defects and attachment occurrences are unchanged, including
-xdist and retries. This reduces key-lookup work; it does not speed up test bodies
-or bound comment/attachment memory. Version 0.1.8 still uses scans.</p>
+<p>Automatic identity hashes a versioned tuple of project, suite namespace, relative
+logical test path/name and structured parameter identity. For parametrized tests,
+that structure contains parameter names in pytest insertion order, sorted groups
+of axis names (names within each group are also sorted), and pytest's ordered
+per-axis ID components (<code>callspec._idlist</code>). Non-parametrized tests use null.
+It is not just the displayed joined case ID. Renaming parameters, changing their
+order within a parametrization, or reordering stacked axes can create new
+identities and therefore new Tests when creation is authorized. Changing project,
+namespace, logical test path/name or IDs also changes identity. Keep these inputs
+stable for the same logical case, with unique IDs for distinct cases.</p>
+<p>For example, this test has ordered parameters <code>['y', 'x']</code>, sorted axes
+<code>[['x'], ['y']]</code> and ordered ID components <code>['why', 'ex']</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s1">'x'</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ids</span><span class="o">=</span><span class="p">[</span><span class="s1">'ex'</span><span class="p">])</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s1">'y'</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">ids</span><span class="o">=</span><span class="p">[</span><span class="s1">'why'</span><span class="p">])</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_pair</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">assert</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="n">y</span>
+</code></pre></div>
+<p>Swapping the two decorators changes the ordered parameters to <code>['x', 'y']</code> and
+ID components to <code>['ex', 'why']</code>, producing a different identity even though the
+values and assertion are unchanged. Likewise, changing <code>'x,y'</code> to <code>'y,x'</code> in one
+axis changes identity; reordering rows together with their stable IDs does not.
+The initial supported automatic subset is static <code>pytest.mark.parametrize</code> with
+explicit unique string IDs on every axis (including <code>pytest.param(..., id=...)</code>
+and parametrized fixtures with explicit IDs).
+Default positional IDs, callable ID generators, dynamic <code>metafunc.parametrize</code>
+are currently rejected rather than guessed.</p>
+<p>Search requires exactly one matching identity label and verifies project, issue
+type, Generic type and full definition. Missing/moved/modified mapped issues fail;
+no replacement or overwrite is automatic. Jira search visibility is not a uniqueness
+constraint. Cross-host concurrency and Xray-specific permissions cannot be proven
+by this plugin. No live compatibility claim is made for Xray 8.5.3-j10.</p>
 
 
 

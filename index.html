@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Integrate pytest with Jira and Xray. Publish aggregate Test Run results with case audit records.">
+        <meta name="description" content="Integrate pytest with Jira and Xray. Create independent Generic Tests per pytest case.">
       
       
       
@@ -784,7 +784,7 @@
   <span class="md-ellipsis">
     
   
-    Archive Xray comments
+    Mapping and recovery
   
 
     
@@ -1130,7 +1130,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting and migration
+    Troubleshooting
   
 
     
@@ -1378,27 +1378,29 @@
 <div class="hero">
 <div class="eyebrow">pytest Xray Plus · Jira/Xray integration</div>
 <h1 id="publish-pytest-results-to-jira-and-xray">Publish pytest results to Jira and Xray.<a class="headerlink" href="#publish-pytest-results-to-jira-and-xray" title="Permanent link">&para;</a></h1>
-<p>Map pytest tests to Jira Test issues. Run your parametrized suite and import
-aggregate results into an Xray Test Execution, with case details in comments
-when you enable them.</p>
+<p>Create or reuse one Generic Test per pytest parameter case and import independent
+results into an existing Test Execution. Plan offline before explicitly creating Tests.</p>
 <p><a class="md-button md-button--primary" href="reference/prerequisites/">Start the integration guide</a>
 <a class="md-button" href="reference/settings/">Configure authentication</a></p>
 <p>Jira with Xray required · Python 3.12+ · pytest 9.1.1–9.x</p>
 </div>
 <h2 id="connect-your-tests-to-your-jira-workflow">Connect your tests to your Jira workflow<a class="headerlink" href="#connect-your-tests-to-your-jira-workflow" title="Permanent link">&para;</a></h2>
-<p>You need Jira with the Xray app, existing Test and Test Execution issues, and
+<p>You need Jira with the Xray app, configured Generic Test fields and an existing Test Execution, and
 credentials with permission to import results. The requested target is on-premises
-<strong>Xray 8.5.3-j10</strong>, targeting existing <strong>Generic Tests</strong>. Generic is the confirmed
+<strong>Xray 8.5.3-j10</strong>, targeting independent <strong>Generic Tests</strong>. Generic is the required
 Test type; live import behavior on this exact server/version still requires
 validation. Native iteration rows and datasets are not implemented.</p>
-<p>The guide takes you through installation, a marked parametrized test, an Xray
-payload preview, authentication and import. You then inspect the Test Run in Jira.</p>
+<p>The guide takes you through installation, a parametrized test with explicit stable case IDs, an offline
+creation/result plan, authentication and controller-owned import. The plan has no
+Test keys and cannot be uploaded. The controller resolves separate Test issues,
+then imports their results as Test Runs in the chosen Test Execution.</p>
 <div class="grid cards">
 <ul>
 <li>
 <p><strong>Map and publish results</strong></p>
-<p>Associate cases with an existing Jira Test and target an existing Test Execution.
-Preview the payload, then send it using protected environment variables.</p>
+<p>Create and reuse a separate Jira Test for each case and target an existing Test Execution.
+Review the offline creation/result plan, then explicitly authorize the controller
+to resolve Test keys and import results using protected environment variables.</p>
 <p><a href="tutorial/">Follow the integration tutorial →</a></p>
 </li>
 <li>
@@ -1409,14 +1411,14 @@ exact compatibility limits before applying the exporter to your project.</p>
 </li>
 <li>
 <p><strong>Debug and audit an import</strong></p>
-<p>Inspect Xray JSON before sending, retain structured pytest cases and archive
-full comments. These facilities support the Jira/Xray integration.</p>
-<p><a href="tutorial/xray/">Inspect the import preview →</a></p>
+<p>Inspect offline plans, preserve durable mappings and retain local phase audits. These facilities support the Jira/Xray integration.</p>
+<p><a href="tutorial/xray/">Inspect the offline plan →</a></p>
 </li>
 </ul>
 </div>
 <h2 id="what-reaches-jiraxray">What reaches Jira/Xray?<a class="headerlink" href="#what-reaches-jiraxray" title="Permanent link">&para;</a></h2>
-<p>One aggregate Test Run per Jira Test key, with opt-in case details in its comment.
+<p>Each case has its own Generic Test issue. Its independent result belongs to that
+Test’s Test Run within the chosen Test Execution.
 <strong>Native Xray iteration rows and datasets are not supported.</strong> The local audit
 report preserves individual pytest cases, but it is not an Xray import format.</p>
 <p>Offline previews deliberately make no network request. They help review data;

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Integrate pytest with Jira and Xray. Publish aggregate Test Run results with case audit records.">
+        <meta name="description" content="Integrate pytest with Jira and Xray. Create independent Generic Tests per pytest case.">
       
       
       
@@ -719,7 +719,7 @@
   <span class="md-ellipsis">
     
   
-    Archive Xray comments
+    Mapping and recovery
   
 
     
@@ -1065,7 +1065,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting and migration
+    Troubleshooting
   
 
     
@@ -1270,30 +1270,16 @@
 
 
 <h1 id="1-create-a-project">1. Create a project<a class="headerlink" href="#1-create-a-project" title="Permanent link">&para;</a></h1>
-<p>First confirm the <a href="../../reference/prerequisites/">Jira/Xray prerequisites</a>. In a terminal, start in a folder
-where you keep small Python projects. These commands use Bash on Linux or macOS:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mkdir<span class="w"> </span>xray-demo
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>xray-demo
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python3.12<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>.<span class="w"> </span>.venv/bin/activate
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pytest-jira-xray-plus
+<p>Create <code>xray-demo</code>, open a terminal there, then create a virtual environment:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 </code></pre></div>
-<p>Here is what each command does:</p>
-<ul>
-<li><code>mkdir</code> creates the project folder; <code>cd</code> enters it.</li>
-<li><code>python3.12 -m venv .venv</code> creates an isolated Python environment in <code>.venv</code>.</li>
-<li>Activating it makes <code>python</code> use that environment.</li>
-<li><code>pip install</code> installs this package and its required dependencies, including pytest.</li>
-</ul>
-<p>On Windows, create the environment with <code>py -3.12 -m venv .venv</code>. Activate it
-with <code>.venv\Scripts\Activate.ps1</code> in PowerShell or
-<code>.venv\Scripts\activate.bat</code> in Command Prompt. Use the same <code>python -m ...</code>
-commands for the rest of the integration tutorial.</p>
-<p><strong>Use a fresh environment.</strong> Do not also install <code>pytest-jira-xray</code>: that upstream
-package and this fork share the <code>pytest_xray</code> module and <code>xray</code> plugin name.
-Installing both can overwrite files. If that happened, recreate the environment.</p>
-<p>No repository clone or configuration file is needed. Package installation needs
-internet access; the local test commands below do not contact Jira.</p>
+<p>Activate it with <code>source .venv/bin/activate</code> on Linux/macOS or
+<code>.venv\Scripts\Activate.ps1</code> in PowerShell. After 1.0.0 is published:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pytest-jira-xray-plus<span class="o">==</span><span class="m">1</span>.0.0<span class="w"> </span>pytest-xdist<span class="w"> </span>pytest-rerunfailures
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>--help
+</code></pre></div>
+<p>During candidate validation install the reviewed wheel instead. Never install
+both forks in one environment. If both were installed, create a fresh environment.</p>
 
 
 

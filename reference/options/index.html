@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Integrate pytest with Jira and Xray. Publish aggregate Test Run results with case audit records.">
+        <meta name="description" content="Integrate pytest with Jira and Xray. Create independent Generic Tests per pytest case.">
       
       
       
@@ -706,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-    Archive Xray comments
+    Mapping and recovery
   
 
     
@@ -1065,7 +1065,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting and migration
+    Troubleshooting
   
 
     
@@ -1270,81 +1270,82 @@
 
 
 <h1 id="all-package-options">All package options<a class="headerlink" href="#all-package-options" title="Permanent link">&para;</a></h1>
-<p>All on/off switches below default to off. Paths and issue keys are text values
-and default to unset; <code>--xray-comment-limit</code> is an integer defaulting to 32000.
-The table describes the combinations required to make each option useful.</p>
 <table>
 <thead>
 <tr>
 <th>Option</th>
-<th>Effect</th>
+<th>Purpose and network behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>--xray-case-report=PATH</code></td>
-<td>Write observed cases locally. 0.1.9 creates missing parents; 0.1.8 requires them to exist. Audit/debug output; does not upload.</td>
+<td><code>--xray-case-config=PATH</code></td>
+<td>Select independent automatic Generic Test mapping</td>
 </tr>
 <tr>
-<td><code>--xray-case-values</code></td>
-<td>Include scalar input values in the case report; requires its path.</td>
+<td><code>--xray-case-plan=PATH</code></td>
+<td>Offline plan, mutually exclusive with upload/creation</td>
 </tr>
 <tr>
-<td><code>--xray-case-redact-identities</code></td>
-<td>Replace local names/IDs with per-run aliases; requires the case report and excludes case values.</td>
+<td><code>--xray-case-map=PATH</code></td>
+<td>Authoritative durable mapping for online runs</td>
+</tr>
+<tr>
+<td><code>--xray-create-tests</code></td>
+<td>Explicit permission to create missing Tests</td>
+</tr>
+<tr>
+<td><code>--xray-single-writer</code></td>
+<td>Assert serialized creation with a shared map</td>
 </tr>
 <tr>
 <td><code>--jira-xray</code></td>
-<td>Enable export of marked tests. Uploads unless <code>--xraypath</code> is set.</td>
-</tr>
-<tr>
-<td><code>--xraypath=PATH</code></td>
-<td>With <code>--jira-xray</code>, write Xray JSON instead of uploading. Creates parent folders.</td>
-</tr>
-<tr>
-<td><code>--allow-duplicate-ids</code></td>
-<td>Combine cases that share a Jira Test key.</td>
-</tr>
-<tr>
-<td><code>--xray-parameter-details</code></td>
-<td>Add parameter identities and scalar values to legacy comments.</td>
-</tr>
-<tr>
-<td><code>--xray-comment-limit=BYTES</code></td>
-<td>Maximum UTF-8 bytes per final comment; default 32000, minimum 256.</td>
-</tr>
-<tr>
-<td><code>--xray-full-report=PATH</code></td>
-<td>Archive the complete original legacy payload before shortening comments; requires <code>--jira-xray</code>.</td>
+<td>Online upload when configured; manual offline export requires <code>--xraypath</code> too</td>
 </tr>
 <tr>
 <td><code>--execution=KEY</code></td>
-<td>Update an existing Test Execution.</td>
-</tr>
-<tr>
-<td><code>--testplan=KEY</code></td>
-<td>Set a Test Plan key in execution metadata.</td>
+<td>Existing Test Execution; required in automatic mode</td>
 </tr>
 <tr>
 <td><code>--api-key-auth</code></td>
-<td>Authenticate using <code>XRAY_API_KEY</code> as a Bearer token.</td>
+<td>Existing Jira PAT from the environment</td>
 </tr>
 <tr>
-<td><code>--client-secret-auth</code></td>
-<td>Authenticate with Xray Cloud client credentials.</td>
+<td><code>--xray-case-report=PATH</code></td>
+<td>Separate offline phase audit</td>
 </tr>
 <tr>
-<td><code>--cloud</code></td>
-<td>Use the Cloud import endpoint and status spelling.</td>
+<td><code>--xray-case-redact-identities</code></td>
+<td>Per-run aliases in the audit</td>
 </tr>
 <tr>
-<td><code>--add-captures</code></td>
-<td>Add captured stdout, stderr and logs to comments; may expose secrets.</td>
+<td><code>--xray-case-values</code></td>
+<td>Explicit scalar parameter capture in the audit</td>
+</tr>
+<tr>
+<td><code>--xray-comment-limit=N</code></td>
+<td>UTF-8 comment limit, default 32000, minimum 256</td>
+</tr>
+<tr>
+<td><code>--xraypath=PATH</code></td>
+<td>Offline manual JSON export, enabled together with <code>--jira-xray</code></td>
+</tr>
+<tr>
+<td><code>--testplan</code>, <code>--add-captures</code>, <code>--xray-parameter-details</code>, <code>--xray-full-report</code></td>
+<td>Manual mapping only</td>
+</tr>
+<tr>
+<td><code>--cloud</code>, <code>--client-secret-auth</code></td>
+<td>Existing manual transport only; unsupported for automatic creation</td>
 </tr>
 </tbody>
 </table>
-<p>Use <code>python -m pytest --help</code> for pytest's own options. <code>--collect-only</code> does not
-write reports. No option enables native iteration rows.</p>
+<p><strong>Warning:</strong> <code>--jira-xray</code> without an offline output option can publish live
+results when configured. <code>--xray-case-plan</code> and standalone <code>--xray-case-report</code>
+are offline; neither grants creation permission.</p>
+<p><code>--allow-duplicate-ids</code> is not an aggregation compatibility mode in 1.0.0.
+See <code>python -m pytest --help</code> for exact syntax. Options from different workflows
+must not silently override one another.</p>
 
 
 
