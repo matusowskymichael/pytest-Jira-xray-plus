@@ -1,5 +1,8 @@
 Unreleased
 ==========
+- Revalidate development coverage 7.18.0 and documentation theme 9.8.2 after
+  explicitly reopening protected dependency acceptance. Runtime package and
+  version remain unchanged; no package release is needed for these tooling pins.
 - Bound CI artifact metadata visibility checks without retrying authorization or
   other errors; keep exact uploaded ID, run/provenance and digest verification.
   Use attempt-specific distribution names for rerun isolation. Test workflow only;

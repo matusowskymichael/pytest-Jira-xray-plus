@@ -1000,6 +1000,12 @@ optional `conftest.py` when finished with the example.
 
 ## Project and development
 
+Contributor checks use coverage 7.18.0 and Material for MkDocs 9.8.2 through the
+separate test/docs requirement files. These tooling pins do not change the plugin
+runtime, version 0.1.13 or the installation/tutorial commands above. Updating a
+protected tooling pin requires reopened acceptance, fresh verification and
+independent review; changing a stored hash alone is not acceptance.
+
 This is an independent Apache-2.0 fork of
 [pytest-jira-xray](https://github.com/fundakol/pytest-jira-xray), based on
 `6ac1117585da590001cdbc2bf261b78683c19dcb` (upstream's 0.9.4 line).

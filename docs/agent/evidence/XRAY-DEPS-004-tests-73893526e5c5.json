@@ -1,0 +1,24 @@
+{
+  "task": "XRAY-DEPS-004",
+  "profile": "tests",
+  "digest": "7e4b5bf604a3ead023d0b36cd4a7bb1ec634c6bacdb895ef7f3475c79fcb4f0b",
+  "revision": "77982fc84b3fdb370632faaf04827a8502f10490",
+  "timestamp": "2026-12-04T07:59:38.074734+00:00",
+  "commands": [
+    [
+      "{python}",
+      "-m",
+      "pytest",
+      "-q"
+    ]
+  ],
+  "results": [
+    {
+      "exit_code": 0,
+      "duration_seconds": 152.806,
+      "log": "docs/agent/evidence/XRAY-DEPS-004-tests-73893526e5c5-0.log",
+      "log_sha256": "f6a173ab12c2f0086124a7bac722fbe60228f257fe8baa8b0b8d58485639d079"
+    }
+  ],
+  "status": "passed"
+}

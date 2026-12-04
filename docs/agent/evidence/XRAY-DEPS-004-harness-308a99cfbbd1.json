@@ -1,0 +1,22 @@
+{
+  "task": "XRAY-DEPS-004",
+  "profile": "harness",
+  "digest": "7e4b5bf604a3ead023d0b36cd4a7bb1ec634c6bacdb895ef7f3475c79fcb4f0b",
+  "revision": "77982fc84b3fdb370632faaf04827a8502f10490",
+  "timestamp": "2026-12-04T07:57:04.984098+00:00",
+  "commands": [
+    [
+      "{python}",
+      "tools/check_harness_tests.py"
+    ]
+  ],
+  "results": [
+    {
+      "exit_code": 0,
+      "duration_seconds": 1.238,
+      "log": "docs/agent/evidence/XRAY-DEPS-004-harness-308a99cfbbd1-0.log",
+      "log_sha256": "08eec3342e2bba1ab43d53c0cc6e01eea326dcfab01bc2e20c74fd19e7dd7b79"
+    }
+  ],
+  "status": "passed"
+}

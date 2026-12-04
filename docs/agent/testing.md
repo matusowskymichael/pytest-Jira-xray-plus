@@ -193,3 +193,24 @@ inline workflow guard using synthetic responses. The interleaved no-capture
 benchmark uses seven warmed AB/BA pairs per workload and compares entire payloads
 after timestamp-only normalization. No publisher, tag or approval dispatch is
 allowed in this continuation; merging runs tests/docs/harness, not publication.
+
+## December 4 development/docs dependency revalidation
+
+A maintainer candidate carries the two updates separately from untouched PR #42.
+The prior accepted ledger was archived from `a49206c`, explicitly reopened before
+any pin change, and retained as history. The new task protects both updated
+requirement files and all runtime/tests/tools/workflows; fresh evidence is required.
+
+Official [coverage 7.18.0 notes](https://github.com/coveragepy/coveragepy/releases/tag/7.18.0)
+describe report-context, HTML context-refresh and branch-tracing corrections, plus
+source glob support. Run `python tools/measure_coverage.py` to exercise actual
+subprocess measurement and report generation; preserve its exact source/runner
+provenance rather than compare percentages from different revisions blindly.
+
+[Material 9.8.1](https://github.com/squidfunk/mkdocs-material/releases/tag/9.8.1)
+updates upstream build/container dependencies;
+[9.8.2](https://github.com/squidfunk/mkdocs-material/releases/tag/9.8.2) fixes a
+privacy-plugin path traversal. The repository enables only the search plugin;
+no privacy-plugin exposure or workplace compromise is claimed. Strict builds,
+links, search, theme, mobile navigation and installed tutorial commands remain
+gates. No theme migration, runtime dependency change or PyPI release is included.
