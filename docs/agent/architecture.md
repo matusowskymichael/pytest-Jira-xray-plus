@@ -1,3 +1,15 @@
+# Current 1.0.0 architecture
+
+`plugin.py` selects one workflow. `case_plugin.py` owns collection/result identity,
+privacy and controller-only planning/import. `case_mapping.py` handles stable
+hashes, configuration and the durable exclusive creation journal. `case_server.py`
+performs checked Jira metadata/search/create and Xray keyed import without write
+retries. Manual mappings remain in `xray_plugin.py`; phases of one case can merge,
+but distinct cases must not share a Test key. `case_report.py` is a separate local
+phase audit. Documentation and installed tutorial tests must exercise this model.
+
+## Historical architecture notes (0.x)
+
 # Architecture and product boundaries
 
 The existing pytest11 entry point is `xray = pytest_xray.plugin`. This harness

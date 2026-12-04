@@ -1,6 +1,21 @@
-# Case audit report for Jira/Xray integration (schema version 1)
+# Automatic case plan and map
 
-This report helps investigate the individual pytest cases behind aggregate Jira
+`--xray-case-plan` writes schema version 1 with project and a cases array. Each case
+has an opaque deterministic identity, a status (PASS, FAIL, ABORTED or NOT_RUN) and
+proposed create_fields. It contains no Test key and is not an Xray import payload.
+No authentication, mapping writes or network requests occur. User-supplied extra
+fields may contain sensitive information; hashing identities is not encryption.
+
+The online map is schema version 1 with a server/configuration binding digest and
+a cases object keyed by identity. Each record has state pending or confirmed and
+an optional key (required for confirmed). Pending creation is durable before POST.
+Do not edit, delete or copy uncertain records to force retries. One Test key cannot
+belong to multiple case identities. See the README recovery instructions.
+
+## Separate phase audit
+
+
+This separate offline report records pytest phases and retries independently of Jira
 Test Run results. It is an audit/debugging facility within the integration.
 
 `pytest --xray-case-report=cases.json` writes a local JSON report without

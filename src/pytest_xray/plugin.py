@@ -7,6 +7,7 @@ import pytest
 from requests.auth import AuthBase
 
 from pytest_xray import hooks
+from pytest_xray.case_plugin import configure_cases
 from pytest_xray.case_report import CaseReportPlugin
 from pytest_xray.comment_limits import DEFAULT_COMMENT_LIMIT
 from pytest_xray.constant import (
@@ -32,6 +33,10 @@ from pytest_xray.xray_publisher import ApiKeyAuth, ClientSecretAuth, XrayPublish
 
 def pytest_addoption(parser: pytest.Parser) -> None:
     xray = parser.getgroup('Jira Xray report')
+    for option in ('--xray-case-config', '--xray-case-plan', '--xray-case-map'):
+        xray.addoption(option, default=None, help='Independent Generic Test workflow file path')
+    for option in ('--xray-create-tests', '--xray-single-writer'):
+        xray.addoption(option, action='store_true', default=False, help='Explicit case creation safety opt-in')
     xray.addoption(
         '--xray-comment-limit',
         type=int,
@@ -113,6 +118,8 @@ def pytest_addhooks(pluginmanager):
 
 def pytest_configure(config: pytest.Config) -> None:
     config.addinivalue_line('markers', 'xray(JIRA_ID): mark test with JIRA XRAY test case ID')
+    if configure_cases(config):
+        return
     if config.option.collectonly:
         return
 

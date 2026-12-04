@@ -44,7 +44,7 @@ with tempfile.TemporaryDirectory() as directory, sync_playwright() as playwright
     page.screenshot(path=str(OUT / 'desktop-tutorial.png'), full_page=True)
     search = page.get_by_role('textbox', name='Search', exact=True)
     search.click()
-    search.press_sequentially('comment', delay=60)
+    search.press_sequentially('identity', delay=60)
     page.locator('.md-search-result a[href]').first.wait_for(state='visible', timeout=15000)
     assert page.locator('.md-search-result a[href]').count() > 0
     page.screenshot(path=str(OUT / 'desktop-search.png'), full_page=True)

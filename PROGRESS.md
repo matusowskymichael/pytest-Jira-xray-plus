@@ -1,3 +1,25 @@
+# December 4 — initial 1.0.0 implementation checkpoint
+
+The independent-case workflow now passes synthetic serial and two-worker CLI
+creation/reuse/import checks. The latest focused run has 21 tests; the earlier
+broad run passed 664 tests and 19 subtests before subsequent review fixes.
+The README checker passes 10 offline commands with HTTP blocked plus separate
+loopback create/reuse/import. This used the editable candidate, not a fresh wheel.
+Strict site generation/build passed. Current-source aggregate receipts, wheel/
+sdist validation, hosted checks and final independent reviews remain pending.
+
+Early code review found joined parameter-ID collisions, config/output aliases,
+malformed acknowledgement handling, expected-failure classification and partial
+import errors. Fixes have focused regressions; final independent recheck is still
+required. Automatic mapping currently accepts static explicit IDs only; dynamic
+and fixture parametrization coverage remains an implementation limitation.
+Legacy manual duplicate-key aggregation still needs removal/reconciliation before
+release. Do not treat this checkpoint as complete or accepted.
+
+The separate docs reviewer must review the immutable candidate and recheck all
+corrections before merge/publication. PR47 stays paused; PR42 is untouched. No
+real Jira data, credential changes, release dispatch or publication occurred.
+
 # December 4 — authorized per-case 1.0.0 implementation
 
 Main is a49206c06a50b9bd83b94bf4928180ab3f6f3439. Public PyPI is 0.1.13;

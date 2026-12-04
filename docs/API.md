@@ -1,70 +1,45 @@
-# API decision record — 2026-10-15
+# 1.0.0 API decision record
 
-Official sources reviewed:
+Automatic case mapping uses Jira Server/DC issue creation followed by Xray JSON
+import with explicit Test keys. Each selected combination gets its own Test and
+independent result; no native iteration or comment representation replaces it.
 
-- [Cloud JSON format](https://getxraydocs.atlassian.net/wiki/spaces/XRAYCLOUD/pages/44565311)
-- [Cloud import REST v2](https://getxraydocs.atlassian.net/wiki/spaces/XRAYCLOUD/pages/44577176)
-- [Server/DC JSON import](https://getxraydocs.atlassian.net/wiki/spaces/XRAY/pages/301406948)
-- [Server/DC import REST](https://getxraydocs.atlassian.net/wiki/spaces/XRAY/pages/301667997)
+## Protocol
 
-Both variants document a test-level comment and aggregate status, and support
-an iterations array. Dataset-producing iteration parameters are documented
-for Manual tests, not arbitrary Generic tests. Do not translate pytest
-callspec.params directly into API iteration parameters for a Generic test.
-Server/DC's iteration prose lists name, but its embedded IterationResult
-schema omits name and disallows additional properties. This discrepancy needs
-version-specific resolution before native serialization. The Cloud page's
-anonymous rendering was partial during this review; detailed iteration schema
-validation remains a release gate, not an assumed cross-deployment contract.
+1. Compute a versioned SHA-256 identity from project, namespace, logical test and
+   explicit stable case ID. Never send raw parameters/IDs by default.
+2. Acquire the authoritative local map lock before online reads/writes. Check Jira
+   project, selected execution type, project permissions and paginated create
+   metadata for configured Test issue/field IDs and the Generic value.
+3. Verify each mapped key by exact project/type/definition/identity label. For an
+   unmapped case, search the exact label and verify the full definition; reject
+   multiple matches or mismatches. Never match summaries or change existing Tests.
+4. Only with explicit creation permission and serialized-writer assertion, persist
+   pending intent before POST `/rest/api/2/issue`. Persist the returned key, verify
+   it, then confirm. An uncertain outcome is never automatically resubmitted.
+5. Resolve every case before POST `/rest/raven/2.0/import/execution`, using the
+   chosen `testExecutionKey` and separate `tests[].testKey/status` entries. A partial
+   creation failure retains mapping progress but withholds import. An import can
+   have side effects before failing; no automatic retry/rollback is provided.
 
-Decision: provide a transport-independent offline case report plus an opt-in
-comment fallback using the already supported comment field. No new Xray JSON fields, native iterations or remote
-requests are introduced. The word `parameters` appears inside comment text,
-not as a field in an API iteration object. The existing --cloud switch controls
-status spelling. The initial compatibility research targets Server/DC 8.5.3-j10; omit --cloud. See
-[Server compatibility](SERVER-COMPATIBILITY.md) for the unresolved
-confirmed Generic target and remaining server compatibility checks.
+## Why not create through Xray testInfo?
 
-The follow-up independent API review should verify Cloud name/log/duration
-support and Server/DC iteration replacement behavior. Any future iteration
-implementation must group a complete Test Run's results into one import;
-per-case requests risk replacing earlier iteration data. Test type selection,
-server version, custom status names, reruns and how comments/evidence map to
-iterations are unresolved. Do not claim that this prototype populates the
-Xray iteration UI or has been validated against a real instance.
+Xray documents creation/matching by Generic definition through `testInfo`, but it
+can update existing Test specifications. Explicit Jira creation plus verified-key
+import makes the no-edit boundary visible. Neither protocol establishes global
+uniqueness or replay safety. Jira labels and search are not uniqueness constraints.
+One map and externally serialized creators are required; independent map copies
+cannot be detected reliably and are unsupported.
 
-## Upstream finding
+## Official references and limits
 
-Source: https://github.com/fundakol/pytest-jira-xray/tree/6ac1117585da590001cdbc2bf261b78683c19dcb
+- [Jira create issue and metadata](https://developer.atlassian.com/server/jira/platform/jira-rest-api-example-create-issue-7897248/)
+- [Jira DC 10 metadata endpoints](https://developer.atlassian.com/server/jira/platform/rest/v10006/api-group-issue/)
+- [Xray Server/DC JSON execution import](https://getxraydocs.atlassian.net/wiki/spaces/XRAY/pages/301406948)
+- [Xray Generic definition matching](https://getxraydocs.atlassian.net/wiki/spaces/XRAY/pages/1813184538/Using%2BXray%2BJSON%2BFormat%2Bto%2BImport%2BExecution%2BResults)
 
-`XrayPlugin.pytest_runtest_logreport` merges results by Jira key.
-`TestCase.merge` preserves failure over pass, appends comments and evidences,
-and unions defects. Passing parametrized cases normally have empty comments,
-so their identities and values disappear from the merged payload.
-The offline baseline probe demonstrates this missing detail and explicitly
-checks failure-then-pass remains FAIL. No Jira-side last-write behavior has
-been reproduced. Issue [96](https://github.com/fundakol/pytest-jira-xray/issues/96)
-provides relevant historical API discussion, not proof of current API semantics.
-
-## Follow-up official documentation check (2026-10-15)
-
-Re-read the Server/DC JSON format and import REST pages linked above. The
-format still restricts parameter-bearing iterations/dataset creation to Manual
-tests and has a prose/schema discrepancy for iteration name. The REST page
-explicitly documents replacement of existing iteration and dataset information
-on Xray JSON reimport. These public pages are not a version-pinned 8.5.3-j10
-contract. Generic is now confirmed as the target Test type; named Generic
-iteration behavior remains unverified. No live request was made; no native serializer was added.
-
-
-## 0.1.9 worker-header comment correction (2026-10-17)
-
-Version 0.1.9 omits diagnostic rendering only when pytest's `longrepr` is `None`.
-Pytest's [report renderer](https://docs.pytest.org/en/stable/_modules/_pytest/reports.html)
-can otherwise emit a worker header without diagnostic content. Version 0.1.8
-can repeat these headers until an all-passing aggregate exceeds the client comment
-limit. Non-`None` representations (including custom passing text) retain existing
-rendering; real failures, skips and retries are not filtered. Captures and parameter
-details keep their separate opt-ins. Actual diagnostic text can still include
-worker information and sensitive data. No JSON schema, Xray capability, configured
-UTF-8 limit or full-archive rule changes; this is not general text redaction.
+These establish documented API intent, not validation of an installed Xray
+8.5.3-j10 instance, custom Automatic type or concurrent behavior. Synthetic fixtures
+exercise the client contract only. Cloud creation and native iteration import are
+not implemented. Historical 0.x behavior is recorded in changelog and immutable
+release/evidence history, not the current usage contract.

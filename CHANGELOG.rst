@@ -14,6 +14,14 @@ Unreleased
   its generated ignore rule; check staged deployment links before publishing.
   Repository documentation only; no package release.
 
+1.0.0 [2026-12-04]
+==================
+- Candidate: create and reuse independent Generic Test issues per selected pytest
+  case with explicit permission confirmation, offline plans, private identities,
+  durable creation intent and controller-owned import into an existing execution.
+  Reject ambiguous identity and uncertain creation rather than duplicate issues.
+  Synthetic validation only; exact Xray 8.5.3-j10 live validation remains pending.
+
 0.1.13 [2026-11-27]
 ===================
 - Buffer aggregated Xray comment fragments and join when read or serialized,
