@@ -1,3 +1,10 @@
+# December 4 — uv guide task started
+
+New owner-requested documentation-only iteration from main a9c8ba6. The 1.0.0
+release and Pages publication are complete; prior acceptance is archived with
+main provenance. PR42/47 remain paused. Public 1.0.0 will be tested through actual
+uv commands; no runtime/version change or PyPI publication is authorized here.
+
 # December 4 — independent acceptance recorded
 
 Independent reviewer /root/review_weekly1106 accepted exact 24dde76d85f5858ed94f956db85974558ad9e7a9,

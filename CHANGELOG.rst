@@ -1,5 +1,8 @@
 Unreleased
 ==========
+- Recommend uv for fresh projects with a tested standalone project guide and
+  offline independent-case examples; retain pip/venv instructions. Documentation
+  only: runtime and public 1.0.0 distributions are unchanged.
 - Bound CI artifact metadata visibility checks without retrying authorization or
   other errors; keep exact uploaded ID, run/provenance and digest verification.
   Use attempt-specific distribution names for rerun isolation. Test workflow only;

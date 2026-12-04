@@ -63,7 +63,8 @@ nav:
   - Tutorial:
       - Integration overview: tutorial/index.md
       - Jira/Xray prerequisites: reference/prerequisites.md
-      - Install: tutorial/install.md
+      - Start with uv (recommended): guides/uv.md
+      - Install with pip/venv: tutorial/install.md
       - Map and run two cases: tutorial/cases.md
       - Preview the Xray import: tutorial/xray.md
       - Authenticate and publish: tutorial/upload.md

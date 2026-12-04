@@ -7,8 +7,8 @@
 Create or reuse one Generic Test per pytest parameter case and import independent
 results into an existing Test Execution. Plan offline before explicitly creating Tests.
 
-[Start the integration guide](reference/prerequisites.md){ .md-button .md-button--primary }
-[Configure authentication](reference/settings.md){ .md-button }
+[Start with uv](guides/uv.md){ .md-button .md-button--primary }
+[Use pip/venv](tutorial/install.md){ .md-button }
 
 Jira with Xray required · Python 3.12+ · pytest 9.1.1–9.x
 

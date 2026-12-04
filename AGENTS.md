@@ -4,7 +4,7 @@ Python pytest integration with **Jira plus Xray**, targeting separate **Generic
 Tests** on on-premises Xray **8.5.3-j10**. Current task state and scope are recorded in
 [the ledger](feature_list.json); observed release and CI results are recorded in
 [progress](PROGRESS.md). Check public PyPI and remote main before new work.
-The 1.0.0 task creates/reuses one Generic Test per selected case; native iterations/datasets are not implemented.
+Published 1.0.0 creates/reuses one Generic Test per selected case; native iterations/datasets are not implemented.
 
 ## Start here
 

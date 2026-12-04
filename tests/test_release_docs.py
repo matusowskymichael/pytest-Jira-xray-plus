@@ -39,3 +39,28 @@ def test_generated_changelog_contains_current_and_unreleased_notes(tmp_path):
         < rendered.index('## 0.1.5')
         < rendered.index('## 0.1.4')
     )
+
+
+def test_uv_guide_is_generated_and_links_both_install_paths(tmp_path):
+    root = Path(__file__).parents[1]
+    for name in ['README.md', 'CHANGELOG.rst', 'docs/CASE-REPORT.md', 'tools/prepare_docs_site.py']:
+        target = tmp_path / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / name, target)
+    shutil.copytree(root / 'website', tmp_path / 'website')
+    subprocess.run([sys.executable, str(tmp_path / 'tools/prepare_docs_site.py')], check=True, capture_output=True)
+    guide = (tmp_path / '.docs-source/guides/uv.md').read_text()
+    assert guide == (root / 'website/guides/uv.md').read_text()
+    for command in [
+        'uv init --python 3.12 xray-demo',
+        'uv add --dev pytest pytest-jira-xray-plus',
+        'uv run pytest -q --xray-case-config=case-config.json --xray-case-plan=plan.json',
+    ]:
+        assert command in guide
+    assert 'uv.lock' in guide and 'no Test keys and cannot be uploaded' in guide
+    assert '../tutorial/install.md' in guide and '../tutorial/upload.md' in guide
+    overview = (tmp_path / '.docs-source/tutorial/index.md').read_text()
+    assert '../guides/uv.md' in overview and '(install.md)' in overview
+    install = (tmp_path / '.docs-source/tutorial/install.md').read_text()
+    assert 'python -m venv .venv' in install and 'uv init' in install
+    assert 'guides/uv.md' in (root / 'mkdocs.yml').read_text()

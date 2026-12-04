@@ -1,4 +1,10 @@
-# Current authorization — breaking per-case 1.0.0
+# Current authorization — uv documentation guide
+
+Follow [the uv task](task-uv-guide.md). Tested independently reviewed protected PR
+merge and existing Pages publication are authorized. No package release, version
+change or GitHub approval action. Preserve PR42/47 and all artifact restrictions.
+
+# Completed authorization — breaking per-case 1.0.0
 
 Follow [the approved case task](task-case-tests.md). PR47 is checkpointed and paused.
 Code/harness review and parent confirmation of separate docs review/recheck are

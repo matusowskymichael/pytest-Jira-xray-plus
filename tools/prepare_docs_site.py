@@ -33,6 +33,9 @@ for index, (slug, heading) in enumerate(tutorial):
         context += 'Use the same `xray-demo` folder and activated environment.\n</div>\n\n'
     write(f'tutorial/{slug}.md', heading, context + sections[heading].replace('Jira/Xray prerequisites above', '[Jira/Xray prerequisites](../reference/prerequisites.md)'))
 write('tutorial/index.md', 'Integrate pytest with Jira and Xray', """
+For new projects, start with the [uv guide](../guides/uv.md); the
+[pip/venv guide](install.md) remains supported.
+
 Begin with the [Jira/Xray prerequisites](../reference/prerequisites.md): your server,
 configured Generic Test fields, an existing Test Execution, and existing credentials.
 Install the plugin, plan independent cases offline, then explicitly create/reuse Tests and import
