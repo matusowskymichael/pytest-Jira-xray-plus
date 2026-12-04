@@ -193,3 +193,13 @@ inline workflow guard using synthetic responses. The interleaved no-capture
 benchmark uses seven warmed AB/BA pairs per workload and compares entire payloads
 after timestamp-only normalization. No publisher, tag or approval dispatch is
 allowed in this continuation; merging runs tests/docs/harness, not publication.
+
+## Verify the public uv guide
+
+Run `python tools/check_uv_usage.py` with uv and Python 3.12 available. This explicit
+maintainer check creates a temporary clean project, resolves public PyPI 1.0.0,
+and executes the guide's marked uv commands. Package resolution needs internet;
+pytest HTTP transport is blocked. It verifies the lock/environment, entry point,
+repeat identities, selection and mixed PASS/FAIL results. It does not install uv
+or require it for pip users. Regular tests check generated guide/nav contracts;
+the strict docs/browser profile checks the public site. No live Jira proof.

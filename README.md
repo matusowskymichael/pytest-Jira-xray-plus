@@ -12,12 +12,12 @@ reuse that issue on later runs, and publish each case's independent result into
 an existing Test Execution. Jira with the Xray app is required for the integration.
 No comments or native iteration rows substitute for separate Test issues.
 
-[Beginner quick start](#1-create-a-project) · [Offline plan](#3-preview-the-jiraxray-import)
+[Recommended uv guide](https://matusowskymichael.github.io/pytest-Jira-xray-plus/guides/uv/) · [pip/venv quick start](#1-create-a-project) · [Offline plan](#3-preview-the-jiraxray-import)
 · [Create and upload](#4-authenticate-and-publish-to-jiraxray) · [Troubleshooting](#troubleshooting)
 
-This guide targets **1.0.0**. Check [PyPI release availability](https://pypi.org/project/pytest-jira-xray-plus/#history)
-before installing the pinned version. It does not describe 0.1.13. For an unpublished
-candidate, install its reviewed wheel. Exact-version limitations are recorded in
+This guide covers published **1.0.0**. We recommend **uv for new projects**;
+pip and venv remain fully supported and require no uv installation.
+Exact-version limitations are recorded in
 [the compatibility document](https://github.com/matusowskymichael/pytest-Jira-xray-plus/blob/main/docs/SERVER-COMPATIBILITY.md).
 
 ## Jira/Xray prerequisites
@@ -45,6 +45,25 @@ Existing Jira Test specifications are never edited or deleted by this workflow.
 
 ## 1. Create a project
 
+### Recommended: a uv project
+
+Install uv using [Astral's official instructions](https://docs.astral.sh/uv/getting-started/installation/),
+then start a Python 3.12+ project:
+
+```sh
+uv init --python 3.12 xray-demo
+cd xray-demo
+uv add --dev pytest pytest-jira-xray-plus
+```
+
+Follow the [complete uv guide](https://matusowskymichael.github.io/pytest-Jira-xray-plus/guides/uv/)
+to save the two-case example and run `uv run pytest`. It covers `.venv`, `uv.lock`,
+existing projects and a genuinely offline case plan with stable separate identities.
+No shell activation is needed. For the rest of this guide, use `uv run pytest`
+in place of `python -m pytest` (and `uv run python` for other Python commands).
+
+### Alternative: pip and venv
+
 Create `xray-demo`, open a terminal there, then create a virtual environment:
 
 ```sh
@@ -52,15 +71,14 @@ python -m venv .venv
 ```
 
 Activate it with `source .venv/bin/activate` on Linux/macOS or
-`.venv\Scripts\Activate.ps1` in PowerShell. After 1.0.0 is published:
+`.venv\Scripts\Activate.ps1` in PowerShell. Install the published version:
 
 ```sh
 python -m pip install pytest-jira-xray-plus==1.0.0 pytest-xdist pytest-rerunfailures
 python -m pytest --help
 ```
 
-During candidate validation install the reviewed wheel instead. Never install
-both forks in one environment. If both were installed, create a fresh environment.
+Never install both forks in one environment. If both were installed, create a fresh environment.
 
 ## 2. Run two input cases
 

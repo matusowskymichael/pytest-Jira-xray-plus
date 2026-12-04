@@ -1,0 +1,80 @@
+{
+  "task": "XRAY-UV-001",
+  "revision": "32c11ace95f1f67bb4018bac81e1bf89c3c85e91",
+  "digest": "86f761b7e7c19617a449ecb9ce8882e5a1ed9cb49c03c8857688e4d5ccd12a41",
+  "timestamp": "2026-12-04T10:47:03.984681+00:00",
+  "reviewer": "native-agent:/root/review_weekly1106",
+  "independent": true,
+  "verdict": "pass",
+  "findings": [],
+  "acceptance": [
+    "README recommends uv first while pip/venv remains supported; public guide explains environment/lock and offline independent cases",
+    "Actual clean uv project commands install public 1.0.0 and verify distinct stable case identities with no Jira transport",
+    "Strict generated docs, links, local browser, installed guide and all five profiles pass on current source; independent review and exact-head CI precede PR merge and Pages publication"
+  ],
+  "evidence_reviewed": [
+    "Reviewed README, first-class public uv guide, navigation/generator/browser changes and guide validation code. uv is recommended first; pip/venv remains supported. Environment, lockfile, existing projects, stable identities, offline plan versus online import and optional parallel/retry dependencies are explained. Official Astral project documentation supports the workflow.",
+    "Independently reran python tools/check_uv_usage.py at reviewed source: uv 0.12.23 successfully created a clean project and installed public 1.0.0; six documented commands, plugin entry point, lock/environment, repeat identity equality, selection and mixed PASS/FAIL plans all passed with pytest HTTP blocked.",
+    "Recomputed source digest, all 25 preservation hashes and all five current fixed command contracts/13 log hashes. Fresh evidence supports 680 tests plus 19 subtests, installed package guide, offline checks and strict generated docs/browser checks. Archived previous ledger matches accepted-main ledger content. Runtime, package version, requirement pins and workflows are unchanged.",
+    "Independently verified staged Pages tree 273093c1aa91c7f2ad7fcfa8ef5875f574514635: all 113 manifest/index/export file hashes and bytes match; generated site matches reviewed source; coverage and status tree entries are unchanged. Independently reran link validation: 42 HTML pages and 2978 references passed. This tree is not yet deployed.",
+    "Independently queried PR49 and observed all ten exact-head checks completed SUCCESS. Current docs browser follows the new uv hero and checks command copy plus mobile rendering while retaining prior tutorial/search/theme checks. Earlier failed old-hero receipts are historical, not acceptance proof."
+  ],
+  "ci_checks": [
+    {
+      "name": "build",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/47317950177/job/144989712118"
+    },
+    {
+      "name": "build",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/47317942484/job/144989683962"
+    },
+    {
+      "name": "harness",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/47317949767/job/144989710031"
+    },
+    {
+      "name": "harness",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/47317942502/job/144989684077"
+    },
+    {
+      "name": "test (3.12)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/47317949926/job/144989710829"
+    },
+    {
+      "name": "test (3.12)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/47317942495/job/144989684566"
+    },
+    {
+      "name": "test (3.13)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/47317949926/job/144989711164"
+    },
+    {
+      "name": "test (3.13)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/47317942495/job/144989684359"
+    },
+    {
+      "name": "test (3.14)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/47317949926/job/144989711060"
+    },
+    {
+      "name": "test (3.14)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/47317942495/job/144989683971"
+    }
+  ],
+  "independent_uv_log_sha256": "d02c89fdf77ec6ae742f600113c194a40eac2f2411176b8010bf97e49ef40308",
+  "limits": [
+    "Pre-merge acceptance: acceptance-only successor must retain digest and pass fresh exact-head CI; protected PR merge and integrated main verification remain required. Existing Pages publication must use reviewed generated tree and pass deployment/live-byte verification. No PyPI release is warranted or authorized.",
+    "Independent uv run exercised Linux and available Python 3.12 with uv 0.12.23; uv installation and Windows/macOS shell behavior were not exercised. Public package resolution requires network; pytest requests were blocked. No real Jira/Xray validation.",
+    "Reviewer independently ran actual uv commands and staged link checks, and verified aggregate receipts/logs/hashes rather than rerunning every full profile. No historical forbidden artifact retrieval, security bypass, GitHub approval, merge, publication, settings change or PR42/47 mutation performed."
+  ]
+}

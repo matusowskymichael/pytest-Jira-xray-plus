@@ -1,11 +1,12 @@
 """Exercise the static site at its project prefix in Chromium, desktop and mobile."""
+
 import functools
 import http.server
 import json
 import os
-from pathlib import Path
 import tempfile
 import threading
+from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
@@ -25,7 +26,11 @@ with tempfile.TemporaryDirectory() as directory, sync_playwright() as playwright
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_port}/pytest-Jira-xray-plus/'
     browser = playwright.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'), args=['--no-sandbox'])
-    context = browser.new_context(viewport={'width': 1440, 'height': 1000}, device_scale_factor=1, permissions=['clipboard-read', 'clipboard-write'])
+    context = browser.new_context(
+        viewport={'width': 1440, 'height': 1000},
+        device_scale_factor=1,
+        permissions=['clipboard-read', 'clipboard-write'],
+    )
     page = context.new_page()
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
@@ -34,8 +39,12 @@ with tempfile.TemporaryDirectory() as directory, sync_playwright() as playwright
     assert page.locator('.md-sidebar--primary').is_visible()
     assert page.locator('.md-tabs').is_visible()
     page.screenshot(path=str(OUT / 'desktop-home.png'), full_page=True)
-    page.get_by_role('link', name='Start the integration guide', exact=True).click()
-    assert page.locator('h1').inner_text().startswith('Jira/Xray prerequisites')
+    page.get_by_role('link', name='Start with uv', exact=True).click()
+    assert page.locator('h1').inner_text().startswith('Start a project with uv')
+    assert 'uv add --dev pytest pytest-jira-xray-plus' in page.locator('article').inner_text()
+    page.locator('button[title="Copy to clipboard"]').first.click()
+    assert 'uv init --python 3.12 xray-demo' in page.evaluate('navigator.clipboard.readText()')
+    page.screenshot(path=str(OUT / 'desktop-uv.png'), full_page=True)
     page.goto(base + 'tutorial/cases/', wait_until='networkidle')
     assert page.locator('.highlight .k').count() > 0  # syntax highlighting
     assert page.locator('button[title="Copy to clipboard"]').count() > 0
@@ -60,11 +69,24 @@ with tempfile.TemporaryDirectory() as directory, sync_playwright() as playwright
     m.locator('.md-header label[for="__drawer"]').click()
     assert m.locator('#__drawer').is_checked()
     m.screenshot(path=str(OUT / 'mobile-menu.png'), full_page=True)
+    m.goto(base + 'guides/uv/', wait_until='networkidle')
+    assert m.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+    m.screenshot(path=str(OUT / 'mobile-uv.png'), full_page=True)
     m.goto(base + 'tutorial/cases/', wait_until='networkidle')
     assert m.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
     m.screenshot(path=str(OUT / 'mobile-tutorial.png'), full_page=True)
     assert not errors, errors
-    print(json.dumps({'desktop': 'passed', 'mobile': 'passed', 'search': 'passed',
-                      'syntax_highlighting': 'passed', 'theme_toggle': 'passed', 'screenshots': str(OUT)}))
+    print(
+        json.dumps(
+            {
+                'desktop': 'passed',
+                'mobile': 'passed',
+                'search': 'passed',
+                'syntax_highlighting': 'passed',
+                'theme_toggle': 'passed',
+                'screenshots': str(OUT),
+            }
+        )
+    )
     browser.close()
     server.shutdown()

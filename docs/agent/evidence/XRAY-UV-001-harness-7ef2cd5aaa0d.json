@@ -1,0 +1,22 @@
+{
+  "task": "XRAY-UV-001",
+  "profile": "harness",
+  "digest": "86f761b7e7c19617a449ecb9ce8882e5a1ed9cb49c03c8857688e4d5ccd12a41",
+  "revision": "32c11ace95f1f67bb4018bac81e1bf89c3c85e91",
+  "timestamp": "2026-12-04T10:39:35.714626+00:00",
+  "commands": [
+    [
+      "{python}",
+      "tools/check_harness_tests.py"
+    ]
+  ],
+  "results": [
+    {
+      "exit_code": 0,
+      "duration_seconds": 2.157,
+      "log": "docs/agent/evidence/XRAY-UV-001-harness-7ef2cd5aaa0d-0.log",
+      "log_sha256": "e86ec794fc88846789a8791e2c0704b3d78f0c4baa4634889a27bf5cbc0f8d63"
+    }
+  ],
+  "status": "passed"
+}
