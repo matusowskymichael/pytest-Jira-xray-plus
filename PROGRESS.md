@@ -1,3 +1,19 @@
+# December 4 — separate documentation audit corrections
+
+Addressed the first two parent audit batches: distinguish plans from imports and
+Test issues from Test Runs; specify ordered identity inputs with CLI-verified
+examples; remove stale current-schema caveats; fix the complete manual export
+command and live-upload warning. The installed tutorial now checks 13 offline
+commands, singleton identity-to-key lookup, distinct PASS/FAIL results and a
+use-only repeat with unchanged keys and only two total synthetic creations.
+Three new CLI identity regressions pass. Runtime and version are unchanged.
+
+Previous source receipts below are historical after these documentation/test
+changes. Fresh five-profile evidence and exact-head CI are pending. The existing
+full-tree optional Ruff baseline still has 10 findings outside this correction;
+changed Python files pass Ruff. Separate docs correction recheck and renewed
+technical acceptance remain required. PR48 stays draft; no merge or publication.
+
 # December 4 — verified source awaiting separate documentation review
 
 Draft PR48 source 375f546b72f0105992094c49e92caece3119bc41, digest

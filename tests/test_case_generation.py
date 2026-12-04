@@ -468,3 +468,38 @@ def test_expanded_plan_path_cannot_overwrite_config(case_workspace, monkeypatch)
     result = run_cases(path, '--xray-case-plan', '$SYNTHETIC_CASE_CONFIG_PATH')
     assert result.returncode == 4
     assert (path / 'cases.json').read_bytes() == before
+
+
+@pytest.mark.parametrize('variant', ['stacked', 'names', 'rename'])
+def test_documented_parameter_structure_changes_identity(case_workspace, variant):
+    path, settings = case_workspace
+    sources = {
+        'stacked': [
+            "@pytest.mark.parametrize('x', [1], ids=['ex'])\n@pytest.mark.parametrize('y', [2], ids=['why'])",
+            "@pytest.mark.parametrize('y', [2], ids=['why'])\n@pytest.mark.parametrize('x', [1], ids=['ex'])",
+        ],
+        'names': [
+            "@pytest.mark.parametrize('x,y', [(1,2)], ids=['pair'])",
+            "@pytest.mark.parametrize('y,x', [(2,1)], ids=['pair'])",
+        ],
+        'rename': [
+            "@pytest.mark.parametrize('x,y', [(1,2)], ids=['pair'])",
+            "@pytest.mark.parametrize('renamed,y', [(1,2)], ids=['pair'])",
+        ],
+    }
+    identities = []
+    for index, decorators in enumerate(sources[variant]):
+        arguments = 'renamed,y' if variant == 'rename' and index else 'x,y'
+        (path / 'test_cases.py').write_text(f'import pytest\n{decorators}\ndef test_pair({arguments}): pass\n')
+        result = run_cases(path, '--xray-case-plan=plan.json')
+        assert result.returncode == 0, result.stdout + result.stderr
+        identities.append(json.loads((path / 'plan.json').read_text())['cases'][0]['identity'])
+    assert identities[0] != identities[1]
+    if variant == 'stacked':
+        for actual, parameters, ids in zip(identities, [['y', 'x'], ['x', 'y']], [['why', 'ex'], ['ex', 'why']]):
+            assert actual == case_identity(
+                settings['project'],
+                settings['namespace'],
+                'test_cases.py::test_pair',
+                {'parameters': parameters, 'axes': [['x'], ['y']], 'ids': ids},
+            )

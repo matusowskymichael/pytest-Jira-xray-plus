@@ -22,15 +22,18 @@ credentials with permission to import results. The requested target is on-premis
 Test type; live import behavior on this exact server/version still requires
 validation. Native iteration rows and datasets are not implemented.
 
-The guide takes you through installation, a parametrized test with explicit stable case IDs, an Xray
-payload preview, authentication and import. You then inspect the Test Run in Jira.
+The guide takes you through installation, a parametrized test with explicit stable case IDs, an offline
+creation/result plan, authentication and controller-owned import. The plan has no
+Test keys and cannot be uploaded. The controller resolves separate Test issues,
+then imports their results as Test Runs in the chosen Test Execution.
 
 <div class="grid cards" markdown>
 
 - **Map and publish results**
 
     Create and reuse a separate Jira Test for each case and target an existing Test Execution.
-    Preview the payload, then send it using protected environment variables.
+    Review the offline creation/result plan, then explicitly authorize the controller
+    to resolve Test keys and import results using protected environment variables.
 
     [Follow the integration tutorial →](tutorial/index.md)
 
@@ -45,13 +48,14 @@ payload preview, authentication and import. You then inspect the Test Run in Jir
 
     Inspect offline plans, preserve durable mappings and retain local phase audits. These facilities support the Jira/Xray integration.
 
-    [Inspect the import preview →](tutorial/xray.md)
+    [Inspect the offline plan →](tutorial/xray.md)
 
 </div>
 
 ## What reaches Jira/Xray?
 
-One independent result per case, each on its own Generic Test issue.
+Each case has its own Generic Test issue. Its independent result belongs to that
+Test’s Test Run within the chosen Test Execution.
 **Native Xray iteration rows and datasets are not supported.** The local audit
 report preserves individual pytest cases, but it is not an Xray import format.
 

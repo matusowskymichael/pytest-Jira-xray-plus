@@ -7,7 +7,7 @@ independent result; no native iteration or comment representation replaces it.
 ## Protocol
 
 1. Compute a versioned SHA-256 identity from project, namespace, logical test and
-   explicit stable case ID. Never send raw parameters/IDs by default.
+   structured parameter identity (specified below). Never send raw parameters/IDs by default.
 2. Acquire the authoritative local map lock before online reads/writes. Check Jira
    project, selected execution type, project permissions and paginated create
    metadata for configured Test issue/field IDs and the Generic value.
@@ -21,6 +21,20 @@ independent result; no native iteration or comment representation replaces it.
    chosen `testExecutionKey` and separate `tests[].testKey/status` entries. A partial
    creation failure retains mapping progress but withholds import. An import can
    have side effects before failing; no automatic retry/rollback is provided.
+
+## Identity encoding
+
+The canonical JSON array is `["pytest-xray-case-v1", project, namespace,
+logical_test, parameter_identity]`, serialized with sorted object keys, ASCII
+escaping and compact separators, then SHA-256 hashed. `logical_test` combines
+pytest's parent node ID and original function name. `parameter_identity` is null
+for ordinary tests; otherwise it contains `parameters` (insertion-ordered
+`callspec.params` names), `axes` (sorted groups of sorted parameter names, including
+fixture axes), and `ids` (ordered `callspec._idlist` components). Raw values are
+not inputs. Parameter renames/order and stacked-axis order can change the hash,
+even when the same values are exercised. Row reordering with matching stable IDs
+preserves identity. The README's `test_pair` example demonstrates decorator order;
+keep this structure stable to reuse a Test rather than authorize a new one.
 
 ## Why not create through Xray testInfo?
 

@@ -16,6 +16,9 @@ Unreleased
 
 1.0.0 [2026-12-04]
 ==================
+- Clarify offline plans versus keyed imports and exact structured identity inputs;
+  verify complete manual export and singleton lookup through mixed-result reuse
+  in the installed beginner tutorial, with no live Jira requests.
 - Create and reuse independent Generic Test issues per selected pytest
   case with explicit permission confirmation, offline plans, private identities,
   durable creation intent and controller-owned import into an existing execution.

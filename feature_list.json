@@ -50,17 +50,11 @@
         "tools/agent.py": "66468bee1753996dc0f44ec7162ba7e2593263da731feb69bb35470298bdc1af",
         "tools/check_harness_tests.py": "40facac06aa9508ac66c053528d2cea116d30ca0f491c890dd632d9f70ee4f0e"
       },
-      "state": "review_pending",
-      "evidence": [
-        "docs/agent/evidence/XRAY-CASES-001-harness-335570c16851.json",
-        "docs/agent/evidence/XRAY-CASES-001-tests-ff0325ca6ab9.json",
-        "docs/agent/evidence/XRAY-CASES-001-offline-afd1abde1ae0.json",
-        "docs/agent/evidence/XRAY-CASES-001-package-f92084f2b855.json",
-        "docs/agent/evidence/XRAY-CASES-001-docs-d7bac2dc7271.json"
-      ],
+      "state": "in_progress",
+      "evidence": [],
       "review": null,
       "blocker": "",
-      "next_action": "Obtain parent-coordinated separate docs audit and correction recheck; then full independent acceptance and fresh exact-head CI before any protected PR merge or release"
+      "next_action": "Regenerate current-source evidence for separate docs audit corrections; await parent independent docs recheck before acceptance or merge"
     }
   ]
 }

@@ -43,11 +43,14 @@ with tempfile.TemporaryDirectory() as directory:
         result = subprocess.run([python, *args[1:]], cwd=path, env=env, capture_output=True, text=True, timeout=90)
         assert result.returncode == (1 if name == 'failure' else 0), result.stdout + result.stderr
         seen.append(name)
+        if name == 'manual_export':
+            manual = json.loads((path / 'results.json').read_text())
+            assert [(test['testKey'], test['status']) for test in manual['tests']] == [('DEMO-101', 'PASS')]
         plan = next((arg.split('=', 1)[1] for arg in args if arg.startswith('--xray-case-plan=')), None)
         if plan:
             data = json.loads((path / plan).read_text())
             cases = data['cases']
-            assert len(cases) == (1 if name == 'selection' else 2)
+            assert len(cases) == (1 if name in {'selection', 'singleton'} else 2)
             assert len({case['identity'] for case in cases}) == len(cases)
             assert {case['status'] for case in cases} == (
                 {'PASS', 'FAIL'} if name == 'failure' else {'NOT_RUN'} if name == 'collect_plan' else {'PASS'}
@@ -58,16 +61,23 @@ with tempfile.TemporaryDirectory() as directory:
         'plan',
         'inspect_plan',
         'collect_plan',
+        'singleton',
+        'inspect_singleton',
         'audit',
         'inspect_audit',
         'values',
         'failure',
         'parallel',
         'selection',
+        'manual_export',
     ], seen
     print(f'PASS: all {len(seen)} documented offline commands; HTTP blocked')
     # Separate synthetic online protocol proof through the installed entry point.
     (path / 'conftest.py').write_text('')
+    passing = next(content for kind, name, content in events if kind == 'tutorial' and name == 'passing')
+    failing = next(content for kind, name, content in events if kind == 'tutorial' and name == 'failing')
+    (path / 'test_example.py').write_text(passing)
+    selected_identity = json.loads((path / 'singleton.json').read_text())['cases'][0]['identity']
     with synthetic_server() as (base_url, state):
         online_env = {**env, 'XRAY_API_BASE_URL': base_url, 'XRAY_API_KEY': 'synthetic-only'}
         command = [
@@ -81,15 +91,28 @@ with tempfile.TemporaryDirectory() as directory:
             '--api-key-auth',
             '--execution=DEMO-1',
         ]
-        for extra in [['--xray-create-tests', '--xray-single-writer'], []]:
+        confirmed = None
+        for iteration in range(3):
+            extra = ['--xray-create-tests', '--xray-single-writer'] if iteration == 0 else []
+            if iteration:
+                (path / 'test_example.py').write_text(failing)
             result = subprocess.run(
                 command + extra, cwd=path, env=online_env, capture_output=True, text=True, timeout=90
             )
-            assert result.returncode == 0, result.stdout + result.stderr
-        assert state['creates'] == 2 and len(state['imports']) == 2
-        assert state['imports'][0] == state['imports'][1]
-        assert len({test['testKey'] for test in state['imports'][0]['tests']}) == 2
-        assert {test['status'] for test in state['imports'][0]['tests']} == {'PASS'}
+            assert result.returncode == (1 if iteration else 0), result.stdout + result.stderr
+            records = json.loads((path / 'case-map.json').read_text())['cases']
+            assert len(records) == 2 and all(record['state'] == 'confirmed' for record in records.values())
+            keys = {identity: record['key'] for identity, record in records.items()}
+            assert len(set(keys.values())) == 2
+            if confirmed is None:
+                confirmed = keys
+            assert keys == confirmed
+            selected_key = keys[selected_identity]
+            statuses = {test['testKey']: test['status'] for test in state['imports'][-1]['tests']}
+            assert statuses[selected_key] == 'PASS'
+            assert set(statuses.values()) == ({'PASS', 'FAIL'} if iteration else {'PASS'})
+        assert state['creates'] == 2 and len(state['imports']) == 3
+        assert state['imports'][1] == state['imports'][2]
     print('PASS: installed create, reuse and independent import against loopback synthetic Jira/Xray')
 
 if len(sys.argv) > 2:

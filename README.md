@@ -126,6 +126,22 @@ inputs can be guessed. `extra_fields` is copied as supplied and may be sensitive
 python -m pytest --collect-only -q --xray-case-config=case-config.json --xray-case-plan=collection.json
 ```
 
+To identify just one case before looking up its eventual Jira key:
+
+<!-- run:singleton -->
+```sh
+python -m pytest -q -k one-plus-one --xray-case-config=case-config.json --xray-case-plan=singleton.json
+```
+
+<!-- run:inspect_singleton -->
+```sh
+python -m json.tool singleton.json
+```
+
+Record the sole `cases[0].identity`. After the authorized online run below, find
+that exact identity in `case-map.json` under `cases`; its confirmed `key` is the
+separate Generic Test issue for this case. The plan itself contains no Jira key.
+
 Collect-only records NOT_RUN without executing tests or using the network. Plans
 are local output files; use access controls appropriate to their contents.
 
@@ -157,6 +173,23 @@ by its confirmed key into `DEMO-1`. The execution itself must already exist.
 Keep `case-map.json` durable between runs. To reuse only, omit
 `--xray-create-tests` and `--xray-single-writer`. A missing Test then fails closed.
 The single-writer flag is an explicit operating assertion, not a distributed lock.
+
+Inspect the map locally with `python -m json.tool case-map.json`. For the synthetic
+example, the two identities might resolve to `DEMO-101` and `DEMO-102`; actual keys
+come from Jira and must never be inferred from this example. Temporarily change
+the second expected value to `99` as shown in section 7, then run use-only:
+
+```sh
+python -m pytest -q --xray-case-config=case-config.json --xray-case-map=case-map.json --jira-xray --api-key-auth --execution=DEMO-1
+```
+
+Expect pytest exit 1 and two independent Test Runs: the first case's confirmed key
+has PASS, the second has FAIL. Repeat the same use-only command: both keys remain
+unchanged and no Test is created. This command imports results online; the
+repository's installed tutorial verifies it only against a loopback synthetic
+server. Inspect the selected Test Execution in your authorized environment to
+check its Test Runs; local fixture success is not live Xray validation.
+
 
 A lost creation response leaves a pending record. Subsequent runs may reconcile
 one exact existing Test; zero or multiple matches block further creation. Do not
@@ -264,9 +297,29 @@ with separate map copies. Reruns reuse the case identity; a failed attempt remai
 Automatic case generation assigns exactly one Test per combination and rejects
 manual `xray` markers. Ordinary manual mapping remains available for existing
 one-to-one cases: `@pytest.mark.xray('DEMO-101')` with `--jira-xray --execution=DEMO-1`
-(or `--xraypath=results.json` for offline export). Never share a key between cases.
+(or the complete command `python -m pytest --jira-xray --xraypath=results.json`
+for offline export). Never share a key between cases.
 Multiple distinct manual keys can represent the same ordinary test where intended;
 this does not enable parameter aggregation. Manual mode does not create Tests.
+
+For a complete offline manual example, temporarily replace `test_example.py`:
+
+<!-- tutorial:manual -->
+```python
+import pytest
+
+@pytest.mark.xray('DEMO-101')
+def test_manual():
+    assert True
+```
+
+<!-- run:manual_export -->
+```sh
+python -m pytest --jira-xray --xraypath=results.json
+```
+
+This writes manual Xray JSON without contacting Jira. `--xraypath` alone does
+not enable the publisher. Restore the two-case example for automatic mapping.
 
 ## Advanced: customize the export with hooks
 
@@ -279,23 +332,27 @@ attachments use the existing `report.evidences` list of evidence dictionaries.
 
 ## All package options
 
-| Option | Purpose |
+| Option | Purpose and network behavior |
 | --- | --- |
 | `--xray-case-config=PATH` | Select independent automatic Generic Test mapping |
 | `--xray-case-plan=PATH` | Offline plan, mutually exclusive with upload/creation |
 | `--xray-case-map=PATH` | Authoritative durable mapping for online runs |
 | `--xray-create-tests` | Explicit permission to create missing Tests |
 | `--xray-single-writer` | Assert serialized creation with a shared map |
-| `--jira-xray` | Request upload (manual file preview uses `--xraypath`) |
+| `--jira-xray` | Online upload when configured; manual offline export requires `--xraypath` too |
 | `--execution=KEY` | Existing Test Execution; required in automatic mode |
 | `--api-key-auth` | Existing Jira PAT from the environment |
 | `--xray-case-report=PATH` | Separate offline phase audit |
 | `--xray-case-redact-identities` | Per-run aliases in the audit |
 | `--xray-case-values` | Explicit scalar parameter capture in the audit |
 | `--xray-comment-limit=N` | UTF-8 comment limit, default 32000, minimum 256 |
-| `--xraypath=PATH` | Manual mapping's offline Xray JSON export |
+| `--xraypath=PATH` | Offline manual JSON export, enabled together with `--jira-xray` |
 | `--testplan`, `--add-captures`, `--xray-parameter-details`, `--xray-full-report` | Manual mapping only |
 | `--cloud`, `--client-secret-auth` | Existing manual transport only; unsupported for automatic creation |
+
+**Warning:** `--jira-xray` without an offline output option can publish live
+results when configured. `--xray-case-plan` and standalone `--xray-case-report`
+are offline; neither grants creation permission.
 
 `--allow-duplicate-ids` is not an aggregation compatibility mode in 1.0.0.
 See `python -m pytest --help` for exact syntax. Options from different workflows
@@ -312,8 +369,30 @@ No credentials, response bodies or raw case IDs belong in diagnostics.
 ## Result rules and compatibility
 
 Automatic identity hashes a versioned tuple of project, suite namespace, relative
-logical test path/name and explicit pytest case ID. Renames or changed IDs mean
-new Tests. Keep IDs stable for the same logical case, unique for distinct cases.
+logical test path/name and structured parameter identity. For parametrized tests,
+that structure contains parameter names in pytest insertion order, sorted groups
+of axis names (names within each group are also sorted), and pytest's ordered
+per-axis ID components (`callspec._idlist`). Non-parametrized tests use null.
+It is not just the displayed joined case ID. Renaming parameters, changing their
+order within a parametrization, or reordering stacked axes can create new
+identities and therefore new Tests when creation is authorized. Changing project,
+namespace, logical test path/name or IDs also changes identity. Keep these inputs
+stable for the same logical case, with unique IDs for distinct cases.
+
+For example, this test has ordered parameters `['y', 'x']`, sorted axes
+`[['x'], ['y']]` and ordered ID components `['why', 'ex']`:
+
+```python
+@pytest.mark.parametrize('x', [1], ids=['ex'])
+@pytest.mark.parametrize('y', [2], ids=['why'])
+def test_pair(x, y):
+    assert x < y
+```
+
+Swapping the two decorators changes the ordered parameters to `['x', 'y']` and
+ID components to `['ex', 'why']`, producing a different identity even though the
+values and assertion are unchanged. Likewise, changing `'x,y'` to `'y,x'` in one
+axis changes identity; reordering rows together with their stable IDs does not.
 The initial supported automatic subset is static `pytest.mark.parametrize` with
 explicit unique string IDs on every axis (including `pytest.param(..., id=...)`
 and parametrized fixtures with explicit IDs).
