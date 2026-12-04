@@ -1,0 +1,7 @@
+{
+  "result": {
+    "requirements-docs.txt": "Mismatch rejected by unchanged validation",
+    "requirements-tests.txt": "Mismatch rejected by unchanged validation"
+  },
+  "method": "In-memory negative controls only; no file mutations or gate changes. New task has no accepted receipts."
+}

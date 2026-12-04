@@ -1,3 +1,19 @@
+## December 4 additional dependency maintenance — in progress
+
+Owner-authorized scope: a separate maintainer candidate for coverage 7.18.0 and
+Material 9.8.2. Main baseline is `a49206c`; PyPI 0.1.13 and Pages `96b3e20` are
+already published. PR #42 remains untouched at `0ae59d0`.
+
+Prior COMMENT acceptance was explicitly reopened in commit `1865f8d` before
+changing either pin. Original accepted ledger, provenance and reopened ledger
+are retained under `docs/agent/evidence/XRAY-DEPS-1204-*`. New task acceptance is
+not inherited. Both requirements and all runtime/tests/tools/workflows remain
+protected. Fresh profiles, subprocess coverage, installed guide and independent
+review are pending. No runtime/version, workflow, permission or publishing changes.
+
+Next: verify this candidate, open a draft PR, review exact evidence and require
+fresh green hosted checks before a nonpublishing merge. Stop after this iteration.
+
 ## November 27 bounded source verification complete
 
 Source `094184a2456bbaade09c44804ee868e14079c055`, digest

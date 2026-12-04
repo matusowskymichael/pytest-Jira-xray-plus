@@ -1,4 +1,16 @@
-# Current authorization — bounded PR46 continuation, no publication
+# Current authorization — December 4 development/docs dependencies
+
+The owner authorized one additional scoped maintenance iteration on a separate
+maintainer branch. Follow [the dependency task](task-deps-2026-12-04.md): reopen
+prior acceptance before protected pin changes, retain historical proof, then
+require fresh tests, independent review and exact-head green checks before merge.
+The owner explicitly requested fixing PR #42 and permits this maintainer-owned
+replacement. Keep its branch untouched and package/runtime version 0.1.13 unchanged.
+Main now requires pull requests: never push directly to main or bypass protection. No publishing,
+Pages deployment, settings/permissions changes, production access or bypasses.
+The earlier Pages-only iteration is complete at gh-pages commit `96b3e20`.
+
+# Historical authorization — completed PR46 continuation, no publication
 
 Continue [the comment task](task-comment-buffer.md) with one bounded test-workflow
 visibility repair and matched interleaved controls. Tested independently reviewed
