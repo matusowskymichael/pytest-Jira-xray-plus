@@ -1,0 +1,33 @@
+{
+  "task": "XRAY-CASES-001",
+  "revision": "375f546b72f0105992094c49e92caece3119bc41",
+  "digest": "f37be91f16211d85c3cc196225eb743451deef63b338c1f6c27fece024cf9d05",
+  "timestamp": "2026-12-04T08:51:52.538503+00:00",
+  "reviewer": "native-agent:/root/review_weekly1106",
+  "independent": true,
+  "review_type": "technical-only; not full harness acceptance",
+  "technical_verdict": "pass",
+  "findings": [],
+  "verified_criteria": [
+    "Deterministic private per-case identity creates and reuses distinct Generic Tests and imports independent results; no shared-key fallback",
+    "Offline planning never authenticates or writes Jira; explicit creation validates fields and permissions and fails closed on ambiguity, partial failure and concurrent writers",
+    "Synthetic serial and xdist CLI regressions cover selected cases, phases, reruns, privacy and durable recovery; all five current-source profiles and installed guide pass"
+  ],
+  "pending_criteria": [
+    "Fresh-install 1.0.0 docs and generated site receive separate independent review and correction recheck; exact-head CI and independent harness acceptance precede protected PR merge and gated trusted release"
+  ],
+  "evidence_reviewed": [
+    "Reviewed per-case identity, configuration, controller-owned request flow, journal locking/atomic persistence and recovery, exact key verification and explicit create opt-ins. Reviewed rejection of shared manual keys, default/callable/dynamic identities and malformed/partial import acknowledgements. Earlier findings were corrected with regressions: arbitrary object .id, joined-axis collisions, configuration-output aliases including environment expansion, xfail mapping and import errors.",
+    "Independently reran all 29 generation tests on this exact source: passed. Tests include serial/xdist distinct creation/reuse, selected cases, collection errors, phases/xfail/xpass/reruns, concurrent lock rejection, uncertain/partial creation and pending-key recovery, hook redirection rejection and privacy assertions.",
+    "Recomputed exact source digest, five fixed profile command contracts, all 13 current receipt log hashes and 10 preservation hashes. Receipts support 676 tests plus 19 subtests, offline checks, installed tutorial, build/Twine and local documentation browser checks. Superseded source receipts are historical only.",
+    "Independently verified local wheel/sdist SHA256 values, three additional installed-check log hashes and every runtime module byte across current wheel, sdist and pytest 9.1.1 installations against reviewed source. Minimum-pytest generation regressions: 29 passed. These are candidate artifacts, not published files.",
+    "Independently queried PR48 and observed exact reviewed head with all ten completed SUCCESS checks across six workflows: 47299774803,47299774779,47299774775,47299766747,47299767017,47299766864. Both Python 3.12 jobs including artifact handoff gates are successful."
+  ],
+  "limits": [
+    "Separate parent-coordinated independent documentation review and correction recheck are pending. This record deliberately does not provide all-criteria acceptance, a harness verdict field or authority to merge/publish before that gate. Acceptance-only successor CI and protected PR merge verification also remain required.",
+    "Synthetic loopback fixtures establish client behavior, not validation against installed Jira/Xray 8.5.3-j10, custom Automatic types, production field schemas or distributed writers. Local journal exclusivity requires one authoritative filesystem map and externally serialized creators; separate copies cannot ensure Jira uniqueness.",
+    "Official keyed-import acknowledgement is not assumed to contain a mandatory per-Test success list; malformed acknowledgements and explicit errors are rejected. No transactional import guarantee or automatic rollback/retry is claimed.",
+    "Reviewer reran focused generation tests and checked source/evidence/hashes/CI; full aggregate and installation runs were assessed from verified evidence rather than all repeated independently. No real Jira access, historical Forbidden artifact retrieval, credential/permission changes, GitHub approval, merge, release or Pages action performed.",
+    "Public package/tag/artifact provenance, post-publication install and live Pages checks remain future release gates; candidate evidence does not prove publication."
+  ]
+}

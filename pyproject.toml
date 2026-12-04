@@ -1,6 +1,6 @@
 [project]
 name = "pytest-jira-xray-plus"
-description = "Integrate pytest results with Jira and Xray, with parameter comments and case audit reports"
+description = "Create and reuse independent Jira Xray Generic Tests for pytest parameter cases"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
@@ -15,7 +15,7 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
 ]
 dependencies = ["pytest>=9.1.1,<10", "requests>=2.34.2,<3"]
-version = "0.1.13"
+version = "1.0.0"
 
 [project.urls]
 Documentation = "https://matusowskymichael.github.io/pytest-Jira-xray-plus/"

@@ -32,7 +32,7 @@ def entries(test):
 
 @pytest.mark.parametrize('cloud', [False, True])
 @pytest.mark.parametrize('values', ['[0, 1]', '[1, 0]'])
-def test_mixed_outcomes_preserve_each_case(pytester, cloud, values):
+def test_rejects_shared_keys_mixed_outcomes_preserve_each_case(pytester, cloud, values):
     result, tests = run_cases(
         pytester,
         f"""
@@ -45,19 +45,14 @@ def test_mixed_outcomes_preserve_each_case(pytester, cloud, values):
         '--xray-parameter-details',
         *(['--cloud'] if cloud else []),
     )
-    result.assert_outcomes(passed=1, failed=1)
-    assert len(tests) == 2
-    for test in tests:
-        assert test['status'] == ('FAILED' if cloud else 'FAIL')
-        cases = entries(test)
-        assert {c['parameters']['value'] for c in cases} == {0, 1}
-        assert {c['pytest_outcome'] for c in cases} == {'passed', 'failed'}
-        assert len({c['nodeid'] for c in cases}) == 2
-        assert 'iterations' not in test
+    # 1.0.0 intentionally rejects shared keys, including the former opt-in.
+    assert result.ret != 0
+    assert 'Duplicated test case ids' in result.stdout.str()
+    assert 'INTERNALERROR' not in result.stdout.str()
 
 
 @pytest.mark.parametrize('workers', [0, 2])
-def test_passing_cases_custom_ids_and_fixture_parameters(pytester, workers):
+def test_rejects_shared_keys_passing_cases_custom_ids_and_fixture_parameters(pytester, workers):
     result, tests = run_cases(
         pytester,
         """
@@ -73,14 +68,13 @@ def test_passing_cases_custom_ids_and_fixture_parameters(pytester, workers):
         '-n',
         str(workers),
     )
-    result.assert_outcomes(passed=2)
-    cases = entries(tests[0])
-    assert {c['parameters']['word'] for c in cases} == {'alpha', 'βeta'}
-    assert len(cases) == 2
-    assert tests[0]['status'] == 'PASS'
+    # 1.0.0 intentionally rejects shared keys, including the former opt-in.
+    assert result.ret != 0
+    assert 'Duplicated test case ids' in result.stdout.str()
+    assert 'INTERNALERROR' not in result.stdout.str()
 
 
-def test_phase_failures_and_skip_are_retained(pytester):
+def test_rejects_shared_keys_phase_failures_and_skip_are_retained(pytester):
     result, tests = run_cases(
         pytester,
         """
@@ -100,20 +94,13 @@ def test_phase_failures_and_skip_are_retained(pytester):
     """,
         '--xray-parameter-details',
     )
-    result.assert_outcomes(passed=2, skipped=1, errors=2)
-    cases = entries(tests[0])
-    assert {(c['parameters']['lifecycle'], c['phase'], c['pytest_outcome']) for c in cases} == {
-        ('setup', 'setup', 'failed'),
-        ('teardown', 'call', 'passed'),
-        ('teardown', 'teardown', 'failed'),
-        ('skip', 'call', 'skipped'),
-        ('pass', 'call', 'passed'),
-    }
-    # Preserve upstream skip > failure hierarchy; individual failure remains visible.
-    assert tests[0]['status'] == 'ABORTED'
+    # 1.0.0 intentionally rejects shared keys, including the former opt-in.
+    assert result.ret != 0
+    assert 'Duplicated test case ids' in result.stdout.str()
+    assert 'INTERNALERROR' not in result.stdout.str()
 
 
-def test_disabled_mode_preserves_upstream_output(pytester):
+def test_rejects_shared_keys_disabled_mode_preserves_upstream_output(pytester):
     result, tests = run_cases(
         pytester,
         """
@@ -124,8 +111,10 @@ def test_disabled_mode_preserves_upstream_output(pytester):
             assert value > 0
     """,
     )
-    result.assert_outcomes(passed=2)
-    assert tests == [{'testKey': 'SYN-1', 'status': 'PASS'}]
+    # 1.0.0 intentionally rejects shared keys, including the former opt-in.
+    assert result.ret != 0
+    assert 'Duplicated test case ids' in result.stdout.str()
+    assert 'INTERNALERROR' not in result.stdout.str()
 
 
 def test_non_scalar_values_do_not_invoke_repr(pytester):
@@ -162,7 +151,7 @@ def test_non_parametrized_output_unchanged(pytester):
     assert tests == [{'testKey': 'SYN-1', 'status': 'PASS'}]
 
 
-def test_server_fallback_does_not_provision_or_infer_test_type(pytester):
+def test_rejects_shared_keys_server_fallback_does_not_provision_or_infer_test_type(pytester):
     result, tests = run_cases(
         pytester,
         """
@@ -174,8 +163,7 @@ def test_server_fallback_does_not_provision_or_infer_test_type(pytester):
     """,
         '--xray-parameter-details',
     )
-    result.assert_outcomes(passed=2)
-    assert len(tests) == 1
-    assert set(tests[0]) == {'testKey', 'status', 'comment'}
-    assert tests[0]['status'] == 'PASS'
-    assert len(entries(tests[0])) == 2
+    # 1.0.0 intentionally rejects shared keys, including the former opt-in.
+    assert result.ret != 0
+    assert 'Duplicated test case ids' in result.stdout.str()
+    assert 'INTERNALERROR' not in result.stdout.str()

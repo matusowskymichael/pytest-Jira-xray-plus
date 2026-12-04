@@ -133,10 +133,9 @@ def test_cli_comments_follow_observed_arrival_and_hook_archive_contract(pytester
     ''')
     pytester.makepyfile('''
         import pytest
-        @pytest.mark.xray('SYN-1')
-        @pytest.mark.parametrize('value', range(30))
+        @pytest.mark.parametrize('value', [pytest.param(i, marks=pytest.mark.xray(f'SYN-{i+1}')) for i in range(30)])
         def test_case(value):
-            print(f'fragment-{value:03d}-界')
+            print(f'fragment-{value:03d}-界' + 'x' * 300)
     ''')
     result = pytester.runpytest_subprocess('-q', '-n', str(workers), '--jira-xray', '--xraypath=preview.json',
                                          '--allow-duplicate-ids', '--add-captures', '--xray-comment-limit=256',
@@ -148,17 +147,21 @@ def test_cli_comments_follow_observed_arrival_and_hook_archive_contract(pytester
 
     arrivals = read('arrivals.json')
     assert len(arrivals) == 30
-    assert set(arrivals) == {f'fragment-{i:03d}-界\n' for i in range(30)}
+    assert set(arrivals) == {f'fragment-{i:03d}-界' + 'x' * 300 + '\n' for i in range(30)}
     if not workers:
-        assert arrivals == [f'fragment-{i:03d}-界\n' for i in range(30)]
-    expected = PREFIX + SEPARATOR.join('-' * 29 + ' Captured stdout call ' + '-' * 29 + '\n' + s
-                                       for s in arrivals) + '{noformat}'
+        assert arrivals == [f'fragment-{i:03d}-界' + 'x' * 300 + '\n' for i in range(30)]
     full = read('full.json')
     assert full == read('hook.json')
-    assert full['tests'] == [{'testKey': 'SYN-1', 'status': 'PASS', 'comment': expected, 'defects': ['HOOK-1']}]
+    expected = []
+    for index, fragment in enumerate(arrivals):
+        key = f'SYN-{int(fragment.split("-")[1]) + 1}'
+        comment = PREFIX + '-' * 29 + ' Captured stdout call ' + '-' * 29 + '\n' + fragment + '{noformat}'
+        expected.append({'testKey': key, 'status': 'PASS', 'comment': comment,
+                         **({'defects': ['HOOK-1']} if index == 0 else {})})
+    assert full['tests'] == expected
     reference_path = pytester.path / 'reference.json'
     bounded, count = bound_comments(full, 256, str(reference_path))
-    assert count == 1 and read('preview.json') == bounded
+    assert count == 30 and read('preview.json') == bounded
     assert (pytester.path / 'full.json').read_bytes() == reference_path.read_bytes()
 
 

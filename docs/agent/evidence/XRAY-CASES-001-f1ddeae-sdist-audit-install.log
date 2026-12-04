@@ -1,0 +1,23 @@
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing ./.harness/dist/pytest_jira_xray_plus-1.0.0.tar.gz
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: pytest-jira-xray-plus
+  Building wheel for pytest-jira-xray-plus (pyproject.toml): started
+  Building wheel for pytest-jira-xray-plus (pyproject.toml): finished with status 'done'
+  Created wheel for pytest-jira-xray-plus: filename=pytest_jira_xray_plus-1.0.0-py3-none-any.whl size=41423 sha256=6743c1c37a8d3564170339b0a904ac0132a72a5e190e41f71d8da4fe7338d12d
+  Stored in directory: /tmp/pip-ephem-wheel-cache-od9trbll/wheels/c2/8d/b4/f29b2284d72aef9107fbb67563f034c3faa144b00254e294de
+Successfully built pytest-jira-xray-plus
+Installing collected packages: pytest-jira-xray-plus
+  Attempting uninstall: pytest-jira-xray-plus
+    Found existing installation: pytest-jira-xray-plus 1.0.0
+    Uninstalling pytest-jira-xray-plus-1.0.0:
+      Successfully uninstalled pytest-jira-xray-plus-1.0.0
+Successfully installed pytest-jira-xray-plus-1.0.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip

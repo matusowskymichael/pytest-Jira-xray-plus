@@ -22,8 +22,8 @@ def write(path, title, body):
 tutorial = [
     ('install', '1. Create a project'), ('cases', '2. Run two input cases'),
     ('xray', '3. Preview the Jira/Xray import'), ('upload', '4. Authenticate and publish to Jira/Xray'),
-    ('local-report', '5. Audit cases behind a Jira Test Run'), ('values', '6. Choose audit report contents'),
-    ('failure', '7. Diagnose a failing case'), ('archive', '8. Archive complete Xray comments'),
+    ('local-report', '5. Audit independent cases locally'), ('values', '6. Choose audit report contents'),
+    ('failure', '7. Diagnose a failing case'), ('archive', '8. Preserve mapping and recovery evidence'),
 ]
 for index, (slug, heading) in enumerate(tutorial):
     context = ''
@@ -34,15 +34,15 @@ for index, (slug, heading) in enumerate(tutorial):
     write(f'tutorial/{slug}.md', heading, context + sections[heading].replace('Jira/Xray prerequisites above', '[Jira/Xray prerequisites](../reference/prerequisites.md)'))
 write('tutorial/index.md', 'Integrate pytest with Jira and Xray', """
 Begin with the [Jira/Xray prerequisites](../reference/prerequisites.md): your server,
-existing Generic Test and Test Execution issues, and existing credentials.
-Install the plugin, map your test, preview the payload, then authenticate and import
+configured Generic Test fields, an existing Test Execution, and existing credentials.
+Install the plugin, plan independent cases offline, then explicitly create/reuse Tests and import
 results. Debugging and audit recipes follow the core integration workflow.
 
 """ + '\n'.join(f'- [{heading}]({slug}.md)' for slug, heading in tutorial) + """
 
 Preview commands do not contact Jira. CI executes these commands against an installed
-package with HTTP blocked; live imports require your authorized Jira/Xray environment.
-Generic is the confirmed Test type. Live import behavior on Xray 8.5.3-j10 remains
+package with blocked transport or a loopback synthetic server; live imports require your authorized Jira/Xray environment.
+Generic is the required Test type. Live import behavior on Xray 8.5.3-j10 remains
 unverified; native iteration rows and datasets are not implemented.
 """)
 write('reference/prerequisites.md', 'Jira/Xray prerequisites', sections['Jira/Xray prerequisites'])
@@ -50,7 +50,7 @@ for path, heading in [
     ('reference/options.md', 'All package options'),
     ('reference/settings.md', 'Authentication and execution settings'),
     ('reference/compatibility.md', 'Result rules and compatibility'),
-    ('reference/troubleshooting.md', 'Troubleshooting and migration'),
+    ('reference/troubleshooting.md', 'Troubleshooting'),
     ('guides/hooks.md', 'Advanced: customize the export with hooks'),
     ('project/development.md', 'Project and development'),
 ]:
@@ -67,7 +67,7 @@ write('reference/schema.md', 'Local JSON report schema', re.sub(r'^# .*\n', '', 
 changelog = (ROOT / 'CHANGELOG.rst').read_text()
 releases = re.findall(r'^(0\.1\.\S+ \(2026[^\n]*\))\n-+\n(.*?)(?=^0\.1\.|\Z)', changelog, re.M | re.S)
 recent = re.findall(
-    r'^(Unreleased|0\.1\.\S+ \[2026[^\n]*\])\n=+\n(.*?)(?=^\S[^\n]*\n[=-]+\n|\Z)',
+    r'^(Unreleased|(?:0\.1|[1-9]\.\d+)\.\S+ \[2026[^\n]*\])\n=+\n(.*?)(?=^\S[^\n]*\n[=-]+\n|\Z)',
     changelog, re.M | re.S,
 )
 write('project/changelog.md', 'Changelog', '\n\n'.join(f'## {version}\n\n{body.strip()}'

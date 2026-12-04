@@ -247,8 +247,7 @@ def test_case_report_can_coexist_with_legacy_xray_file(pytester):
         pytester,
         """
         import pytest
-        @pytest.mark.xray('SYN-1')
-        @pytest.mark.parametrize('value', [0, 1])
+        @pytest.mark.parametrize('value', [pytest.param(0, marks=pytest.mark.xray('SYN-1')), pytest.param(1, marks=pytest.mark.xray('SYN-2'))])
         def test_case(value):
             assert value == 1
     """,
@@ -259,7 +258,7 @@ def test_case_report_can_coexist_with_legacy_xray_file(pytester):
     result.assert_outcomes(passed=1, failed=1)
     assert len(data['cases']) == 2
     xray = json.loads(xray_path.read_text())
-    assert len(xray['tests']) == 1
+    assert len(xray['tests']) == 2
     assert xray['tests'][0]['status'] == 'FAIL'
     assert 'iterations' not in xray['tests'][0]
 

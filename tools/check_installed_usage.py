@@ -1,4 +1,4 @@
-"""Execute the actual README tutorial in order against an installed package."""
+"""Run README commands against an installed distribution, with synthetic online checks."""
 
 import email.parser
 import json
@@ -11,32 +11,20 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+from synthetic_case_server import synthetic_server
+
 root = Path(__file__).resolve().parents[1]
 readme = (root / 'README.md').read_text()
 python = str(Path(sys.argv[1]).absolute())
 env = {k: v for k, v in os.environ.items() if not k.startswith(('PYTEST', 'XRAY_', 'PYTHONPATH'))}
-events = re.findall(r'<!-- (tutorial|run|json):(\w+) -->\s*```\w+\n(.*?)```', readme, re.S)
-assert events, 'No tutorial steps found'
+events = re.findall(r'<!-- (tutorial|run|config):(\w+) -->\s*```\w+\n(.*?)```', readme, re.S)
+assert events
 blocked = """import requests
 
 def blocked(*args, **kwargs):
-    raise AssertionError("README offline examples must never make HTTP requests")
+    raise AssertionError('Offline tutorial must never use HTTP')
 requests.sessions.Session.request = blocked
 """
-
-
-def subset(expected, actual):
-    """Check a documented JSON excerpt, allowing explicitly omitted fields."""
-    if isinstance(expected, dict):
-        for key, value in expected.items():
-            subset(value, actual[key])
-    elif isinstance(expected, list):
-        assert len(expected) == len(actual)
-        for left, right in zip(expected, actual):
-            subset(left, right)
-    else:
-        assert expected == actual
-
 
 with tempfile.TemporaryDirectory() as directory:
     path = Path(directory)
@@ -44,99 +32,105 @@ with tempfile.TemporaryDirectory() as directory:
     seen = []
     for kind, name, content in events:
         if kind == 'tutorial':
-            if name == 'hooks':
-                (path / 'conftest.py').write_text(blocked + '\n' + content)
-            else:
-                (path / 'test_example.py').write_text(content)
+            (path / 'test_example.py').write_text(content)
             continue
-        if kind == 'json':
-            subset(json.loads(content), json.loads((path / 'cases.json').read_text()))
+        if kind == 'config':
+            json.loads(content)
+            (path / 'case-config.json').write_text(content)
             continue
         args = shlex.split(content)
-        assert args[0] == 'python' and args[1:3] == ['-m', 'pytest'] or args[:3] == ['python', '-m', 'json.tool']
-        if name == 'nested':
-            assert not (path / 'artifacts').exists()
-        result = subprocess.run([python, *args[1:]], cwd=path, env=env, capture_output=True, text=True)
+        assert args[:3] in (['python', '-m', 'pytest'], ['python', '-m', 'json.tool'])
+        result = subprocess.run([python, *args[1:]], cwd=path, env=env, capture_output=True, text=True, timeout=90)
         assert result.returncode == (1 if name == 'failure' else 0), result.stdout + result.stderr
         seen.append(name)
-        if name in ('selection', 'selection_parallel'):
-            selected = 'selected.json' if name == 'selection' else 'selected-workers.json'
-            assert '1 passed' in result.stdout
-            assert json.loads((path / selected).read_text())['tests'] == [
-                {'testKey': 'DEMO-1', 'status': 'PASS'}
-            ]
-        if name == 'basic':
-            assert '2 passed' in result.stdout
-            assert not (path / 'cases.json').exists()
-        case_path = next((arg.split('=', 1)[1] for arg in args if arg.startswith('--xray-case-report=')), None)
-        if case_path is not None:
-            report = json.loads((path / case_path).read_text())
-            assert report['schema_version'] == 1
-            assert report['pytest_exit_status'] == (1 if name == 'failure' else 0)
-            assert len(report['cases']) == 2
-            cases = report['cases']
-            assert [c['status'] for c in cases] == (['passed', 'failed'] if name == 'failure' else ['passed', 'passed'])
-            for case in cases:
-                attempt = case['attempts'][0]
-                assert attempt['complete'] is True
-                assert [phase['phase'] for phase in attempt['phases']] == ['setup', 'call', 'teardown']
-                assert ('parameter_values' in attempt) == (name == 'values')
-            if name == 'values':
-                assert cases[0]['attempts'][0]['parameter_values'] == {'value': 1, 'expected': 2}
-            elif name == 'redact':
-                assert {c['nodeid'] for c in cases} == {'case-1', 'case-2'}
-                assert 'test_add_one' not in json.dumps(report)
-            else:
-                assert cases[0]['nodeid'].endswith('[one-plus-one]')
-                assert cases[1]['nodeid'].endswith('[two-plus-one]')
-        if '--xraypath=xray.json' in args:
-            payload = json.loads((path / 'xray.json').read_text())
-            assert len(payload['tests']) == 1
-            test = payload['tests'][0]
-            assert test['testKey'] == 'DEMO-1' and test['status'] == 'PASS'
-            assert 'iterations' not in test
-            if name == 'preupload':
-                assert payload['testExecutionKey'] == 'DEMO-100'
-            if name == 'xray':
-                assert 'comment' not in test
-            elif name == 'archive':
-                assert 'truncated 1 comment(s)' in result.stdout
-                full = json.loads((path / 'full-xray.json').read_text())['tests'][0]['comment']
-                assert len(full.encode('utf-8')) > 256 >= len(test['comment'].encode('utf-8'))
-                assert 'TRUNCATED' in test['comment']
-                assert all(key in full for key in ('one-plus-one', 'two-plus-one'))
-            else:
-                assert all(key in test['comment'] for key in ('one-plus-one', 'two-plus-one'))
-            if name == 'hooks':
-                assert payload['info']['revision'] == 'tutorial-revision'
-                assert len(test['evidences']) == 2
+        if name == 'manual_export':
+            manual = json.loads((path / 'results.json').read_text())
+            assert [(test['testKey'], test['status']) for test in manual['tests']] == [('DEMO-101', 'PASS')]
+        plan = next((arg.split('=', 1)[1] for arg in args if arg.startswith('--xray-case-plan=')), None)
+        if plan:
+            data = json.loads((path / plan).read_text())
+            cases = data['cases']
+            assert len(cases) == (1 if name in {'selection', 'singleton'} else 2)
+            assert len({case['identity'] for case in cases}) == len(cases)
+            assert {case['status'] for case in cases} == (
+                {'PASS', 'FAIL'} if name == 'failure' else {'NOT_RUN'} if name == 'collect_plan' else {'PASS'}
+            )
+            assert all(secret not in json.dumps(data) for secret in ['one-plus-one', 'two-plus-one', 'test_add_one'])
     assert seen == [
-        'basic', 'selection', 'selection_parallel', 'xray', 'comments', 'preupload', 'inspect_xray',
-        'local', 'inspect', 'nested', 'values', 'redact', 'failure', 'archive',
-        'parallel', 'retries', 'hooks',
+        'basic',
+        'plan',
+        'inspect_plan',
+        'collect_plan',
+        'singleton',
+        'inspect_singleton',
+        'audit',
+        'inspect_audit',
+        'values',
+        'failure',
+        'parallel',
+        'selection',
+        'manual_export',
     ], seen
-    print(
-        'PASS: all 17 README commands, selected serial/parallel cases, nested output folders, JSON excerpt, '
-        'intentional failure, restored passing cases, '
-        'values/redaction, Xray comments/archive, parallel/retries and hooks; HTTP blocked'
-    )
+    print(f'PASS: all {len(seen)} documented offline commands; HTTP blocked')
+    # Separate synthetic online protocol proof through the installed entry point.
+    (path / 'conftest.py').write_text('')
+    passing = next(content for kind, name, content in events if kind == 'tutorial' and name == 'passing')
+    failing = next(content for kind, name, content in events if kind == 'tutorial' and name == 'failing')
+    (path / 'test_example.py').write_text(passing)
+    selected_identity = json.loads((path / 'singleton.json').read_text())['cases'][0]['identity']
+    with synthetic_server() as (base_url, state):
+        online_env = {**env, 'XRAY_API_BASE_URL': base_url, 'XRAY_API_KEY': 'synthetic-only'}
+        command = [
+            python,
+            '-m',
+            'pytest',
+            '-q',
+            '--xray-case-config=case-config.json',
+            '--xray-case-map=case-map.json',
+            '--jira-xray',
+            '--api-key-auth',
+            '--execution=DEMO-1',
+        ]
+        confirmed = None
+        for iteration in range(3):
+            extra = ['--xray-create-tests', '--xray-single-writer'] if iteration == 0 else []
+            if iteration:
+                (path / 'test_example.py').write_text(failing)
+            result = subprocess.run(
+                command + extra, cwd=path, env=online_env, capture_output=True, text=True, timeout=90
+            )
+            assert result.returncode == (1 if iteration else 0), result.stdout + result.stderr
+            records = json.loads((path / 'case-map.json').read_text())['cases']
+            assert len(records) == 2 and all(record['state'] == 'confirmed' for record in records.values())
+            keys = {identity: record['key'] for identity, record in records.items()}
+            assert len(set(keys.values())) == 2
+            if confirmed is None:
+                confirmed = keys
+            assert keys == confirmed
+            selected_key = keys[selected_identity]
+            statuses = {test['testKey']: test['status'] for test in state['imports'][-1]['tests']}
+            assert statuses[selected_key] == 'PASS'
+            assert set(statuses.values()) == ({'PASS', 'FAIL'} if iteration else {'PASS'})
+        assert state['creates'] == 2 and len(state['imports']) == 3
+        assert state['imports'][1] == state['imports'][2]
+    print('PASS: installed create, reuse and independent import against loopback synthetic Jira/Xray')
 
 if len(sys.argv) > 2:
     wheel = Path(sys.argv[2])
     with zipfile.ZipFile(wheel) as archive:
         metadata_path = next(n for n in archive.namelist() if n.endswith('.dist-info/METADATA'))
         metadata = email.parser.BytesParser().parsebytes(archive.read(metadata_path))
+        assert metadata['Version'] == '1.0.0'
         assert metadata['Description-Content-Type'] == 'text/markdown'
         assert metadata.get_payload(decode=True).decode('utf-8').strip() == readme.strip()
     from readme_renderer.markdown import render
 
     html = render(readme)
     assert html and '<table>' in html and 'test_add_one' in html
-    assert 'Troubleshooting and migration' in html and 'All package options' in html
-    assert '2. Run two input cases' in html and 'pytest_exit_status' in html
+    assert 'Troubleshooting' in html and 'All package options' in html
     assert '<script' not in html
     anchors = set(re.findall(r'id="([^"]+)"', html))
     assert all(link in anchors for link in re.findall(r'href="#([^"]+)"', html))
     assert all(link.startswith(('https://', '#')) for link in re.findall(r'href="([^"]+)"', html))
     (wheel.parent / 'README-preview.html').write_text(html)
-    print('PASS: complete tutorial in wheel metadata and PyPI Markdown rendering')
+    print('PASS: candidate version, complete tutorial metadata and PyPI Markdown rendering')

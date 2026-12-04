@@ -1,0 +1,2 @@
+PASS: all 13 documented offline commands; HTTP blocked
+PASS: installed create, reuse and independent import against loopback synthetic Jira/Xray

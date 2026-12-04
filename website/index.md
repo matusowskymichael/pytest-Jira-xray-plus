@@ -4,9 +4,8 @@
 
 # Publish pytest results to Jira and Xray.
 
-Map pytest tests to Jira Test issues. Run your parametrized suite and import
-aggregate results into an Xray Test Execution, with case details in comments
-when you enable them.
+Create or reuse one Generic Test per pytest parameter case and import independent
+results into an existing Test Execution. Plan offline before explicitly creating Tests.
 
 [Start the integration guide](reference/prerequisites.md){ .md-button .md-button--primary }
 [Configure authentication](reference/settings.md){ .md-button }
@@ -17,21 +16,24 @@ Jira with Xray required · Python 3.12+ · pytest 9.1.1–9.x
 
 ## Connect your tests to your Jira workflow
 
-You need Jira with the Xray app, existing Test and Test Execution issues, and
+You need Jira with the Xray app, configured Generic Test fields and an existing Test Execution, and
 credentials with permission to import results. The requested target is on-premises
-**Xray 8.5.3-j10**, targeting existing **Generic Tests**. Generic is the confirmed
+**Xray 8.5.3-j10**, targeting independent **Generic Tests**. Generic is the required
 Test type; live import behavior on this exact server/version still requires
 validation. Native iteration rows and datasets are not implemented.
 
-The guide takes you through installation, a marked parametrized test, an Xray
-payload preview, authentication and import. You then inspect the Test Run in Jira.
+The guide takes you through installation, a parametrized test with explicit stable case IDs, an offline
+creation/result plan, authentication and controller-owned import. The plan has no
+Test keys and cannot be uploaded. The controller resolves separate Test issues,
+then imports their results as Test Runs in the chosen Test Execution.
 
 <div class="grid cards" markdown>
 
 - **Map and publish results**
 
-    Associate cases with an existing Jira Test and target an existing Test Execution.
-    Preview the payload, then send it using protected environment variables.
+    Create and reuse a separate Jira Test for each case and target an existing Test Execution.
+    Review the offline creation/result plan, then explicitly authorize the controller
+    to resolve Test keys and import results using protected environment variables.
 
     [Follow the integration tutorial →](tutorial/index.md)
 
@@ -44,16 +46,16 @@ payload preview, authentication and import. You then inspect the Test Run in Jir
 
 - **Debug and audit an import**
 
-    Inspect Xray JSON before sending, retain structured pytest cases and archive
-    full comments. These facilities support the Jira/Xray integration.
+    Inspect offline plans, preserve durable mappings and retain local phase audits. These facilities support the Jira/Xray integration.
 
-    [Inspect the import preview →](tutorial/xray.md)
+    [Inspect the offline plan →](tutorial/xray.md)
 
 </div>
 
 ## What reaches Jira/Xray?
 
-One aggregate Test Run per Jira Test key, with opt-in case details in its comment.
+Each case has its own Generic Test issue. Its independent result belongs to that
+Test’s Test Run within the chosen Test Execution.
 **Native Xray iteration rows and datasets are not supported.** The local audit
 report preserves individual pytest cases, but it is not an Xray import format.
 

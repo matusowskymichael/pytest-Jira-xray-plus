@@ -1,10 +1,10 @@
 # pytest-Jira-xray-plus
 
-Python pytest integration with **Jira plus Xray**, targeting existing **Generic
+Python pytest integration with **Jira plus Xray**, targeting separate **Generic
 Tests** on on-premises Xray **8.5.3-j10**. Current task state and scope are recorded in
 [the ledger](feature_list.json); observed release and CI results are recorded in
 [progress](PROGRESS.md). Check public PyPI and remote main before new work.
-The plugin imports aggregate Test Runs; native iterations/datasets are not implemented.
+The 1.0.0 task creates/reuses one Generic Test per selected case; native iterations/datasets are not implemented.
 
 ## Start here
 
@@ -43,7 +43,7 @@ scope, **not** application correctness. Read [progress](PROGRESS.md) and the
   `--xraypath`; `--jira-xray` alone selects upload.
 - Keep credentials and private payloads out of logs. Log concise decisions and results,
   not hidden reasoning transcripts. Inspect evidence before sharing.
-- Preserve Generic targeting, documented aggregation/failure semantics and privacy opt-ins.
+- Preserve Generic targeting, independent case identity, failure semantics and privacy opt-ins.
   A local pass does not prove live Xray compatibility or native iteration support.
 - Do not weaken tests, scope, or evidence validation to mark a task passing. Changed
   relevant content invalidates old evidence; reopen work explicitly.

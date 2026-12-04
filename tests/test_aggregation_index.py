@@ -129,7 +129,7 @@ def test_grouped_reruns_and_final_payload_hook(pytester, workers, cloud):
         seen = set()
         @pytest.mark.parametrize('value', [
             pytest.param('retry', marks=pytest.mark.xray('SYN-2', 'SYN-1', defects=['BUG-1'])),
-            pytest.param('pass', marks=pytest.mark.xray('SYN-1', defects=['BUG-2'])),
+            pytest.param('pass', marks=pytest.mark.xray('SYN-3', defects=['BUG-2'])),
         ])
         def test_case(value):
             if value == 'retry' and value not in seen:
@@ -148,12 +148,12 @@ def test_grouped_reruns_and_final_payload_hook(pytester, workers, cloud):
     assert payload['info']['revision'] == 'synthetic-hook'
     assert payload['tests'][0]['comment'].endswith('final-hook')
     tests = {t['testKey']: t for t in payload['tests']}
-    assert set(tests) == {'SYN-1', 'SYN-2'}
+    assert set(tests) == {'SYN-1', 'SYN-2', 'SYN-3'}
     for key, test in tests.items():
-        assert test['status'] == ('FAILED' if cloud else 'FAIL')
-        assert len(test['evidences']) == (3 if key == 'SYN-1' else 2)
-        assert set(test['defects']) == ({'BUG-1', 'BUG-2'} if key == 'SYN-1' else {'BUG-1'})
-        assert test['comment'].count('pytest parameter case:') == (3 if key == 'SYN-1' else 2)
+        assert test['status'] == (('PASSED' if cloud else 'PASS') if key == 'SYN-3' else ('FAILED' if cloud else 'FAIL'))
+        assert len(test['evidences']) == (1 if key == 'SYN-3' else 2)
+        assert set(test['defects']) == ({'BUG-2'} if key == 'SYN-3' else {'BUG-1'})
+        assert test['comment'].count('pytest parameter case:') == (1 if key == 'SYN-3' else 2)
         assert 'iterations' not in test
     cases = json.loads((pytester.path / 'cases.json').read_text())['cases']
     assert sorted(c['status'] for c in cases) == ['failed', 'passed']

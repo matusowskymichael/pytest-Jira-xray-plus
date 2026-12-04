@@ -1,0 +1,8 @@
+{
+  "project": "SYN",
+  "namespace": "synthetic-example",
+  "test_issue_type": "100",
+  "execution_issue_type": "101",
+  "test_type_field": "customfield_10",
+  "definition_field": "customfield_11"
+}

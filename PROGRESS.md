@@ -1,3 +1,127 @@
+# December 4 — independent acceptance recorded
+
+Independent reviewer /root/review_weekly1106 accepted exact 24dde76d85f5858ed94f956db85974558ad9e7a9,
+digest 3cf4993d4e8b367b9387f823c1a0b9117069b2bdcd223d2e87f4672d99a8c50e,
+with no findings. Parent confirmed separate documentation review and correction
+recheck PASS on the same revision, including rendered routes and installed logs.
+All ten hosted checks passed. PR tests run 47303997920 attempt 1 hit a bounded
+artifact metadata visibility timeout; its one failed-job rerun passed on unchanged
+source. No authorization/TLS failure or gate weakening occurred.
+
+Harness acceptance is recorded with all five fresh receipts. This commit changes
+only evidence, ledger execution state and progress. Fresh acceptance-head CI,
+protected PR merge, integrated-main checks and trusted 1.0.0 publication/verification
+remain pending. No merge or publication yet; no live Jira/Xray validation claimed.
+
+# December 4 — separate documentation audit corrections
+
+Addressed the first two parent audit batches: distinguish plans from imports and
+Test issues from Test Runs; specify ordered identity inputs with CLI-verified
+examples; remove stale current-schema caveats; fix the complete manual export
+command and live-upload warning. The installed tutorial now checks 13 offline
+commands, singleton identity-to-key lookup, distinct PASS/FAIL results and a
+use-only repeat with unchanged keys and only two total synthetic creations.
+Three new CLI identity regressions pass. Runtime and version are unchanged.
+
+Previous source receipts below are historical after these documentation/test
+changes. Fresh five-profile evidence passes on source f1ddeaeab490c8e916c676f70005564db7f94164;
+679 tests plus 19 subtests. Exact-head hosted Python matrices remain pending. The existing
+full-tree optional Ruff baseline still has 10 findings outside this correction;
+changed Python files pass Ruff. Independent reviewer /root/review_weekly1106 found no technical findings and
+independently passed the three new regressions; full acceptance still requires
+separate docs correction recheck and exact-head CI. PR48 stays draft; no merge or publication.
+
+# December 4 — verified source awaiting separate documentation review
+
+Draft PR48 source 375f546b72f0105992094c49e92caece3119bc41, digest
+f37be91f16211d85c3cc196225eb743451deef63b338c1f6c27fece024cf9d05:
+all five profiles pass; 676 tests plus 19 subtests. All ten exact-head hosted
+checks pass, including both artifact metadata/download/hash/installed-guide gates.
+Current wheel and sdist installs pass all 10 offline tutorial commands and
+synthetic create/reuse/import. Minimum pytest 9.1.1 also passes the guide and
+29 generation regressions. Candidate artifacts are not published PyPI files.
+
+Independent native reviewer /root/review_weekly1106 recorded technical PASS with
+no findings, independently verifying source, receipts/logs/artifact/module bytes
+and hosted CI. The technical-only record explicitly leaves separate docs review
+and correction recheck pending. No all-criteria acceptance has been invented.
+
+The source at b395fe1 had one stale PR-event artifact visibility failure, while
+its push run passed. Current 375f546 passes both events; no retry of the obsolete
+run or security/artifact gate weakening was performed. The earlier forbidden
+artifact remains untouched.
+
+This checkpoint changes evidence/progress/execution state only. The PR remains
+draft. Await parent confirmation of the separate docs audit/recheck, then obtain
+full independent harness acceptance and fresh exact-head CI before authorized
+protected PR merge and existing trusted 1.0.0 release/Pages gates. No merge, tag,
+publisher dispatch, release or new Pages publication has happened. PR47 is paused;
+PR42 and all unrelated work are untouched. Live Jira/Xray validation remains absent.
+
+# December 4 — second independent review corrections
+
+Reviewer /root/review_weekly1106 reproduced arbitrary value .id attributes being
+mistaken for pytest IDs and environment-expanded plan paths bypassing alias checks.
+Only actual pytest ParameterSet IDs now qualify; validation normalizes plan paths
+exactly like the writer. New negative regressions pass (29 generation tests).
+
+Prior source b395fe1 had passing harness/offline/package/docs profiles and its
+wheel and sdist both passed the installed tutorial and synthetic create/reuse/import.
+The full test command passed 673 tests and 19 subtests, but its receipt correctly
+became stale when these review fixes changed source. Those receipts are historical,
+not acceptance of this correction. Fresh five-profile verification follows.
+No merge or publication; both independent review gates remain pending.
+
+# December 4 — independent-case contract completed for verification
+
+The shared-key manual opt-in no longer permits aggregation. Regressions now test
+controlled rejection or distinct manual keys while preserving attachment ownership,
+large-integer privacy, phase/rerun behavior and hook/archive bytes. Targeted manual
+checks: 181 passed; comment checks: 17 passed. The new automatic workflow has
+26 focused passes covering explicit static/fixture ID combinations, serial/xdist,
+recovery, phase outcomes, pending partial creation and hook redirection rejection.
+Dynamic metafunc and callable/default IDs still fail closed; no live server claim.
+
+The source guide targets 1.0.0 without asserting publication. Historical API,
+readiness and sandbox research are preserved under evidence. No migration guide
+or shared-key fallback is included. Draft PR48 and the new source URL now bind
+this task. Next: all five fresh profiles, installed wheel/sdist, exact-head CI,
+independent code acceptance and parent-coordinated documentation review/recheck.
+No merge or release is authorized by these intermediate passes alone.
+
+# December 4 — initial 1.0.0 implementation checkpoint
+
+The independent-case workflow now passes synthetic serial and two-worker CLI
+creation/reuse/import checks. The latest focused run has 21 tests; the earlier
+broad run passed 664 tests and 19 subtests before subsequent review fixes.
+The README checker passes 10 offline commands with HTTP blocked plus separate
+loopback create/reuse/import. This used the editable candidate, not a fresh wheel.
+Strict site generation/build passed. Current-source aggregate receipts, wheel/
+sdist validation, hosted checks and final independent reviews remain pending.
+
+Early code review found joined parameter-ID collisions, config/output aliases,
+malformed acknowledgement handling, expected-failure classification and partial
+import errors. Fixes have focused regressions; final independent recheck is still
+required. Automatic mapping currently accepts static explicit IDs only; dynamic
+and fixture parametrization coverage remains an implementation limitation.
+Legacy manual duplicate-key aggregation still needs removal/reconciliation before
+release. Do not treat this checkpoint as complete or accepted.
+
+The separate docs reviewer must review the immutable candidate and recheck all
+corrections before merge/publication. PR47 stays paused; PR42 is untouched. No
+real Jira data, credential changes, release dispatch or publication occurred.
+
+# December 4 — authorized per-case 1.0.0 implementation
+
+Main is a49206c06a50b9bd83b94bf4928180ab3f6f3439. Public PyPI is 0.1.13;
+1.0.0 is unused as checked December 4. PR47 remains draft and paused at
+96b23fc1e160d8aef7cf1171663e94ae04966411, preserving its verified dependency
+candidate. PR42 is untouched. Completed comment acceptance is archived with
+main provenance; new feature acceptance has no passing evidence yet.
+
+Next: synthetic two-case create/reuse/import fixture. No implementation or live
+compatibility claim yet. Independent code and separate docs reviews remain gates.
+
 ## November 27 bounded source verification complete
 
 Source `094184a2456bbaade09c44804ee868e14079c055`, digest

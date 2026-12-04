@@ -1,6 +1,21 @@
-# Case audit report for Jira/Xray integration (schema version 1)
+# Automatic case plan and map
 
-This report helps investigate the individual pytest cases behind aggregate Jira
+`--xray-case-plan` writes schema version 1 with project and a cases array. Each case
+has an opaque deterministic identity, a status (PASS, FAIL, ABORTED or NOT_RUN) and
+proposed create_fields. It contains no Test key and is not an Xray import payload.
+No authentication, mapping writes or network requests occur. User-supplied extra
+fields may contain sensitive information; hashing identities is not encryption.
+
+The online map is schema version 1 with a server/configuration binding digest and
+a cases object keyed by identity. Each record has state pending or confirmed and
+an optional key (required for confirmed). Pending creation is durable before POST.
+Do not edit, delete or copy uncertain records to force retries. One Test key cannot
+belong to multiple case identities. See the README recovery instructions.
+
+## Separate phase audit
+
+
+This separate offline report records pytest phases and retries independently of Jira
 Test Run results. It is an audit/debugging facility within the integration.
 
 `pytest --xray-case-report=cases.json` writes a local JSON report without
@@ -25,17 +40,17 @@ with `pytest_outcome: rerun`, rather than replacing it with the eventual pass.
 Parameter values are **absent by default**. `--xray-case-values` separately opts
 into scalar values: string, boolean, integer, finite float and null. Other
 values get a placeholder; objects are not repr'd and containers are not traversed.
-Version 0.1.9 also uses that placeholder for exact builtin integers
+The same placeholder is used for exact builtin integers
 whose decimal conversion raises `ValueError` under Python's active digit limit
 at capture time. Representable integers stay integers; the plugin never changes
-the limit. Version 0.1.8 can instead fail to write the report. Use descriptive
+the limit. Use descriptive
 explicit pytest IDs to avoid formatting huge values during collection. Later
 interpreter-policy changes or custom-hook data are outside this capture guard.
 No assertion text, traceback, capture, skip reason or xfail reason is stored.
 However, pytest node IDs/parameter IDs may themselves contain values; choose
-safe explicit IDs. This report is not a redaction guarantee. The older
-`--xray-parameter-details` comment fallback is a separate opt-in that includes
-scalar values; enabling a case report does not enable that fallback.
+safe explicit IDs. This report is not a redaction guarantee.
+For ordinary manual one-to-one mappings, `--xray-parameter-details` is a separate opt-in that includes
+scalar values; enabling a case report does not enable that separate option.
 
 ## Optional redacted identities
 
@@ -50,7 +65,7 @@ console output, other reporters and any separately enabled Xray comment output.
 This option redacts only the offline case report, not the entire test process.
 Two-worker and local failed-then-passed reruns exercise this mode in tests.
 
-## Aggregation rules
+## Phase audit summary rules
 
 - Every received phase is appended. A setup phase starts an attempt; teardown
   closes it. A phase without a current attempt starts an incomplete observation.
@@ -73,8 +88,7 @@ Two-worker and local failed-then-passed reruns exercise this mode in tests.
 
 Cases are sorted by node ID. Attempts/phases retain arrival order. With xdist,
 arrival order across workers may vary. Output uses a temporary file and atomic
-replacement; an unwritable destination is reported and exits nonzero. Version
-0.1.8 requires parent directories to exist. Version 0.1.9 creates
+replacement; an unwritable destination is reported and exits nonzero. It creates
 missing parents after successful serialization, on the controller at write time.
 Normal permissions still apply; a file blocking a parent path is not replaced.
 New directories may remain after a later write failure. Collect-only and workers
@@ -89,7 +103,7 @@ pytest-rerunfailures 16.7: ordinary execution, two-worker load scheduling,
 `--dist=each` with the same node on both workers, failed-call reruns locally and
 with two workers, and a setup-failure rerun locally. Tests cover phase errors,
 skip/XFAIL/XPASS, duplicate parameter IDs, sensitive-value exclusion, write
-errors and simultaneous legacy Xray JSON output.
+errors and simultaneous manual Xray JSON output.
 
 This is not a claim of compatibility with every plugin/version or scheduler.
 Worker crashes/restarts, teardown-failure reruns, pytest-repeat, subtests,
@@ -97,5 +111,5 @@ arbitrary third-party retry plugins, and hard process kills are not exercised.
 Only received test reports are represented: deselected/unexecuted cases,
 collection errors and worker crashes do not gain fabricated case results.
 Session exit status remains essential when interpreting partial output.
-The adapter does not change the inherited legacy Xray publisher's rerun or
+The adapter does not change the manual Xray publisher's rerun or
 status semantics. No native Xray reporting is implied by these offline tests.

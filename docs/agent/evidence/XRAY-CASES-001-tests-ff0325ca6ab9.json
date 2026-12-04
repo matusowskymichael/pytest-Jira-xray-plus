@@ -1,0 +1,24 @@
+{
+  "task": "XRAY-CASES-001",
+  "profile": "tests",
+  "digest": "f37be91f16211d85c3cc196225eb743451deef63b338c1f6c27fece024cf9d05",
+  "revision": "375f546b72f0105992094c49e92caece3119bc41",
+  "timestamp": "2026-12-04T08:44:00.080680+00:00",
+  "commands": [
+    [
+      "{python}",
+      "-m",
+      "pytest",
+      "-q"
+    ]
+  ],
+  "results": [
+    {
+      "exit_code": 0,
+      "duration_seconds": 137.66,
+      "log": "docs/agent/evidence/XRAY-CASES-001-tests-ff0325ca6ab9-0.log",
+      "log_sha256": "f82854abcb1ccb6c7c8f429655713eb4804910335fa83c2b743d587c7f6c7e7f"
+    }
+  ],
+  "status": "passed"
+}
