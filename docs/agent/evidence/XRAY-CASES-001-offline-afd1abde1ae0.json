@@ -1,0 +1,34 @@
+{
+  "task": "XRAY-CASES-001",
+  "profile": "offline",
+  "digest": "f37be91f16211d85c3cc196225eb743451deef63b338c1f6c27fece024cf9d05",
+  "revision": "375f546b72f0105992094c49e92caece3119bc41",
+  "timestamp": "2026-12-04T08:41:44.103193+00:00",
+  "commands": [
+    [
+      "{python}",
+      "tools/reproduce.py",
+      "src",
+      "--details"
+    ],
+    [
+      "{python}",
+      "tools/validate_offline.py"
+    ]
+  ],
+  "results": [
+    {
+      "exit_code": 0,
+      "duration_seconds": 0.844,
+      "log": "docs/agent/evidence/XRAY-CASES-001-offline-afd1abde1ae0-0.log",
+      "log_sha256": "4d76a281d27646864b8fc508162d9f9510ada28a336cfa8055b4102efba6de95"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 0.805,
+      "log": "docs/agent/evidence/XRAY-CASES-001-offline-afd1abde1ae0-1.log",
+      "log_sha256": "4d76a281d27646864b8fc508162d9f9510ada28a336cfa8055b4102efba6de95"
+    }
+  ],
+  "status": "passed"
+}

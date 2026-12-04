@@ -1,0 +1,77 @@
+{
+  "task": "XRAY-CASES-001",
+  "profile": "package",
+  "digest": "f37be91f16211d85c3cc196225eb743451deef63b338c1f6c27fece024cf9d05",
+  "revision": "375f546b72f0105992094c49e92caece3119bc41",
+  "timestamp": "2026-12-04T08:41:54.143380+00:00",
+  "commands": [
+    [
+      "{python}",
+      "tools/build_release.py",
+      ".harness/dist"
+    ],
+    [
+      "{python}",
+      "-m",
+      "twine",
+      "check",
+      ".harness/dist/pytest_jira_xray_plus-1.0.0-py3-none-any.whl",
+      ".harness/dist/pytest_jira_xray_plus-1.0.0.tar.gz"
+    ],
+    [
+      "{python}",
+      "-m",
+      "venv",
+      "--clear",
+      ".harness/installed"
+    ],
+    [
+      "{root}/.harness/installed/bin/python",
+      "-m",
+      "pip",
+      "install",
+      ".harness/dist/pytest_jira_xray_plus-1.0.0-py3-none-any.whl",
+      "pytest-xdist==3.8.0",
+      "pytest-rerunfailures==16.7"
+    ],
+    [
+      "{python}",
+      "tools/check_installed_usage.py",
+      "{root}/.harness/installed/bin/python",
+      ".harness/dist/pytest_jira_xray_plus-1.0.0-py3-none-any.whl"
+    ]
+  ],
+  "results": [
+    {
+      "exit_code": 0,
+      "duration_seconds": 1.627,
+      "log": "docs/agent/evidence/XRAY-CASES-001-package-f92084f2b855-0.log",
+      "log_sha256": "b659516536b661a39c123264f770b7977f7cdcfbf8f0862f920dfca6042c87a3"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 0.275,
+      "log": "docs/agent/evidence/XRAY-CASES-001-package-f92084f2b855-1.log",
+      "log_sha256": "f50f0104408577c804340dccf7ca66c1f488e1de76c6fa84b462037ed9b1ac5f"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 2.16,
+      "log": "docs/agent/evidence/XRAY-CASES-001-package-f92084f2b855-2.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 3.565,
+      "log": "docs/agent/evidence/XRAY-CASES-001-package-f92084f2b855-3.log",
+      "log_sha256": "f9d07e260b9ff29aa69a7dcb18b1ee95aa160556ade174c31d6bfbd20387fe7e"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 4.136,
+      "log": "docs/agent/evidence/XRAY-CASES-001-package-f92084f2b855-4.log",
+      "log_sha256": "43095f2f3bf61b7aa0c242509dbd2c41ff1c953bec8b1effa5f9ebe2b7da9b17"
+    }
+  ],
+  "status": "passed"
+}

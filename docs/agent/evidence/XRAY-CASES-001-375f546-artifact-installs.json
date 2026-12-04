@@ -1,0 +1,56 @@
+{
+  "source": "375f546b72f0105992094c49e92caece3119bc41",
+  "digest": "f37be91f16211d85c3cc196225eb743451deef63b338c1f6c27fece024cf9d05",
+  "local_artifacts": {
+    "pytest_jira_xray_plus-1.0.0-py3-none-any.whl": "de69da5d979fc1293c61776d0491a2e8488980f7a02b38178b20e828fddb0328",
+    "pytest_jira_xray_plus-1.0.0.tar.gz": "8704d2996c9c7e34ea3bdce3524b36506fe51bfffe98753b59507f62aa1d94d0"
+  },
+  "installed": {
+    "minimum-pytest": {
+      "python": "3.12.14",
+      "pytest": "9.1.1",
+      "version": "1.0.0",
+      "module": "/tmp/xray-cases-pytest-min/lib/python3.12/site-packages/pytest_xray/__init__.py",
+      "entry_points": [
+        "EntryPoint(name='xray', value='pytest_xray.plugin', group='pytest11')"
+      ]
+    },
+    "sdist": {
+      "python": "3.12.14",
+      "pytest": "9.2.0",
+      "version": "1.0.0",
+      "module": "/tmp/xray-cases-sdist-installed/lib/python3.12/site-packages/pytest_xray/__init__.py",
+      "entry_points": [
+        "EntryPoint(name='xray', value='pytest_xray.plugin', group='pytest11')"
+      ]
+    },
+    "wheel": {
+      "python": "3.12.14",
+      "pytest": "9.2.0",
+      "version": "1.0.0",
+      "module": "/workspace/pytest-xray-case-tests-1.0/.harness/installed/lib/python3.12/site-packages/pytest_xray/__init__.py",
+      "entry_points": [
+        "EntryPoint(name='xray', value='pytest_xray.plugin', group='pytest11')"
+      ]
+    }
+  },
+  "logs": [
+    {
+      "path": "docs/agent/evidence/XRAY-CASES-001-375f546-minimum-pytest-guide.log",
+      "sha256": "1d0220755d4a3e9d39de1b9da68be2a1b933760f717b90b6086d716fb48f9aae"
+    },
+    {
+      "path": "docs/agent/evidence/XRAY-CASES-001-375f546-minimum-pytest-regressions.log",
+      "sha256": "651593fb5807b6390a1975d4835c86090937fafd6eaf456ed32b380dc36ec69b"
+    },
+    {
+      "path": "docs/agent/evidence/XRAY-CASES-001-375f546-sdist-guide.log",
+      "sha256": "1d0220755d4a3e9d39de1b9da68be2a1b933760f717b90b6086d716fb48f9aae"
+    }
+  ],
+  "limitations": [
+    "Local candidate artifacts, not published PyPI files or trusted publisher artifacts",
+    "Synthetic loopback only; no live Jira/Xray validation",
+    "Separate documentation review and exact-head CI remain gates"
+  ]
+}

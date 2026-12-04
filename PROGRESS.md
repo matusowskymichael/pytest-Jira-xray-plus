@@ -1,3 +1,30 @@
+# December 4 — verified source awaiting separate documentation review
+
+Draft PR48 source 375f546b72f0105992094c49e92caece3119bc41, digest
+f37be91f16211d85c3cc196225eb743451deef63b338c1f6c27fece024cf9d05:
+all five profiles pass; 676 tests plus 19 subtests. All ten exact-head hosted
+checks pass, including both artifact metadata/download/hash/installed-guide gates.
+Current wheel and sdist installs pass all 10 offline tutorial commands and
+synthetic create/reuse/import. Minimum pytest 9.1.1 also passes the guide and
+29 generation regressions. Candidate artifacts are not published PyPI files.
+
+Independent native reviewer /root/review_weekly1106 recorded technical PASS with
+no findings, independently verifying source, receipts/logs/artifact/module bytes
+and hosted CI. The technical-only record explicitly leaves separate docs review
+and correction recheck pending. No all-criteria acceptance has been invented.
+
+The source at b395fe1 had one stale PR-event artifact visibility failure, while
+its push run passed. Current 375f546 passes both events; no retry of the obsolete
+run or security/artifact gate weakening was performed. The earlier forbidden
+artifact remains untouched.
+
+This checkpoint changes evidence/progress/execution state only. The PR remains
+draft. Await parent confirmation of the separate docs audit/recheck, then obtain
+full independent harness acceptance and fresh exact-head CI before authorized
+protected PR merge and existing trusted 1.0.0 release/Pages gates. No merge, tag,
+publisher dispatch, release or new Pages publication has happened. PR47 is paused;
+PR42 and all unrelated work are untouched. Live Jira/Xray validation remains absent.
+
 # December 4 — second independent review corrections
 
 Reviewer /root/review_weekly1106 reproduced arbitrary value .id attributes being

@@ -1,0 +1,3 @@
+PASS: all 10 documented offline commands; HTTP blocked
+PASS: installed create, reuse and independent import against loopback synthetic Jira/Xray
+PASS: candidate version, complete tutorial metadata and PyPI Markdown rendering

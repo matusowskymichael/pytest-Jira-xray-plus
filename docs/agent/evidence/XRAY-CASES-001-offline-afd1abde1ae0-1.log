@@ -1,0 +1,2 @@
+PASS: separate PASS/FAIL cases; exact stable private plan under reorder; HTTP/socket blocked
+No live Jira/Xray compatibility or native iteration validation.
