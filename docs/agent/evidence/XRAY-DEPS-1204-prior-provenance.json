@@ -1,0 +1,7 @@
+{
+  "accepted_main": "a49206c06a50b9bd83b94bf4928180ab3f6f3439",
+  "accepted_ledger_sha256": "32305500c497321b824b8a19a6baa18aaed26af141ca0f7498d6eeee17bdbea4",
+  "old_task": "XRAY-COMMENT-001",
+  "reason": "New owner-authorized development/docs dependency maintenance. Archive before explicit reopen and before changing either protected pin. Historical proofs certify only original content.",
+  "unchanged_pr42_head": "0ae59d066eb33ca047ad5e07bad5cf138a59c9fd"
+}
