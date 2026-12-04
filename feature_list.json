@@ -6,7 +6,7 @@
       "title": "Recommend and verify uv project guide",
       "source": "docs/agent/task-uv-guide.md",
       "source_sha256": "4758ab5f661277e89f26500efdcbfbd4d2e2f23dee5bde51d2e75d45f17cafa0",
-      "source_url": null,
+      "source_url": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/pull/49",
       "owner": "Michael",
       "implementer": "codex-builder",
       "scope": [
