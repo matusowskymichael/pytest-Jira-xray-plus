@@ -6,7 +6,7 @@
       "title": "Revalidate development and documentation dependency pins",
       "source": "docs/agent/task-deps-2026-12-04.md",
       "source_sha256": "4add71c3d43486ced5f095bef66cb42a672a282f2b0ef59b387d039c307c84da",
-      "source_url": null,
+      "source_url": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/pull/47",
       "owner": "Michael",
       "implementer": "codex-builder",
       "scope": [
