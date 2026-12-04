@@ -1,3 +1,17 @@
+## December 4 dependency maintenance paused by owner
+
+Draft PR #47 remains unmerged. Source `77982fc84b3fdb370632faaf04827a8502f10490`
+passed all five fresh profiles, 647 tests plus 19 subtests, 17 installed guide
+commands and both exact-head hosted test/docs/harness workflows. Actual coverage
+7.18.0 measured 799/817 lines and 244/268 branches (97.8% / 91.0%). Its dirty flag
+truthfully records only untracked verification evidence, not modified source.
+Initial independent source/receipt review had no findings; final acceptance was
+not recorded before the owner changed priority. PR #42 remains untouched.
+
+The owner now requests the breaking 1.0.0 per-case Generic Test integration.
+This dependency candidate and all historical receipts are preserved on its own
+branch; do not merge or resume it without a new instruction. Main is unchanged.
+
 ## December 4 additional dependency maintenance — in progress
 
 Owner-authorized scope: a separate maintainer candidate for coverage 7.18.0 and

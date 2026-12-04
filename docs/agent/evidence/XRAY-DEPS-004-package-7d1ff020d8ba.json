@@ -1,0 +1,77 @@
+{
+  "task": "XRAY-DEPS-004",
+  "profile": "package",
+  "digest": "7e4b5bf604a3ead023d0b36cd4a7bb1ec634c6bacdb895ef7f3475c79fcb4f0b",
+  "revision": "77982fc84b3fdb370632faaf04827a8502f10490",
+  "timestamp": "2026-12-04T07:59:50.533599+00:00",
+  "commands": [
+    [
+      "{python}",
+      "tools/build_release.py",
+      ".harness/dist"
+    ],
+    [
+      "{python}",
+      "-m",
+      "twine",
+      "check",
+      ".harness/dist/pytest_jira_xray_plus-0.1.13-py3-none-any.whl",
+      ".harness/dist/pytest_jira_xray_plus-0.1.13.tar.gz"
+    ],
+    [
+      "{python}",
+      "-m",
+      "venv",
+      "--clear",
+      ".harness/installed"
+    ],
+    [
+      "{root}/.harness/installed/bin/python",
+      "-m",
+      "pip",
+      "install",
+      ".harness/dist/pytest_jira_xray_plus-0.1.13-py3-none-any.whl",
+      "pytest-xdist==3.8.0",
+      "pytest-rerunfailures==16.7"
+    ],
+    [
+      "{python}",
+      "tools/check_installed_usage.py",
+      "{root}/.harness/installed/bin/python",
+      ".harness/dist/pytest_jira_xray_plus-0.1.13-py3-none-any.whl"
+    ]
+  ],
+  "results": [
+    {
+      "exit_code": 0,
+      "duration_seconds": 1.071,
+      "log": "docs/agent/evidence/XRAY-DEPS-004-package-7d1ff020d8ba-0.log",
+      "log_sha256": "d3026f84eaa51ec8b217c8306436b86a5b7701e045402e84db382a10f8e23ec7"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 0.226,
+      "log": "docs/agent/evidence/XRAY-DEPS-004-package-7d1ff020d8ba-1.log",
+      "log_sha256": "340683a8efe208e0178a465d4be6e217461e9baf5566642deb66a7ffd08b0950"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 1.631,
+      "log": "docs/agent/evidence/XRAY-DEPS-004-package-7d1ff020d8ba-2.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 3.336,
+      "log": "docs/agent/evidence/XRAY-DEPS-004-package-7d1ff020d8ba-3.log",
+      "log_sha256": "4e029cef77eeb465a0d729d7b884f2a4a66bcc1112c52895b6f4b9b4683c8e57"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 4.849,
+      "log": "docs/agent/evidence/XRAY-DEPS-004-package-7d1ff020d8ba-4.log",
+      "log_sha256": "0643e661f500a42410b10cd941516e30f20f352ec2a6fd2cf40d52634823f317"
+    }
+  ],
+  "status": "passed"
+}
