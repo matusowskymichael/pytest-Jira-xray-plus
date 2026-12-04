@@ -1,3 +1,34 @@
+# December 4 — uv guide independently accepted
+
+Reviewer /root/review_weekly1106 accepted exact 32c11ace95f1f67bb4018bac81e1bf89c3c85e91,
+digest 86f761b7e7c19617a449ecb9ce8882e5a1ed9cb49c03c8857688e4d5ccd12a41,
+with no findings. All ten exact-source hosted checks passed. The reviewer
+independently ran the actual clean uv project guide and verified all five profile
+receipts, log hashes, preservation entries and the staged Pages tree. Harness
+acceptance is recorded. This commit changes evidence/progress/execution state only.
+
+Fresh acceptance-head CI, protected PR49 merge, integrated-main checks and existing
+Pages deployment/live-byte verification remain required. No package version change,
+PyPI publication, permission change or live Jira work is included.
+
+# December 4 — uv guide verification
+
+Draft PR49 source 32c11ace95f1f67bb4018bac81e1bf89c3c85e91, digest
+86f761b7e7c19617a449ecb9ce8882e5a1ed9cb49c03c8857688e4d5ccd12a41:
+all five profiles pass, including 680 tests plus 19 subtests. Actual clean uv
+0.12.23 project commands install public 1.0.0 and verify the entry point,
+lock/environment, distinct stable offline identities, selection and mixed results.
+The independent reviewer repeated that uv run successfully. Linux/Python 3.12 was
+exercised; uv installation and Windows/macOS shells were not. No Jira access.
+
+The first docs check exposed the old homepage selector after the uv-first button
+change. The corrected browser check passes desktop/mobile uv and existing tutorial
+paths. Earlier stale/failed receipts remain history; only fresh receipts are
+selected in the ledger. Staged Pages checks pass 42 pages and 2,978 references,
+preserving prior status/coverage. Exact-head CI and final independent acceptance
+remain pending before protected PR merge and gated Pages publication. Runtime,
+version, dependencies and workflows are unchanged. No PyPI release is planned.
+
 # December 4 — uv guide task started
 
 New owner-requested documentation-only iteration from main a9c8ba6. The 1.0.0

@@ -1,0 +1,24 @@
+{
+  "task": "XRAY-UV-001",
+  "profile": "tests",
+  "digest": "86f761b7e7c19617a449ecb9ce8882e5a1ed9cb49c03c8857688e4d5ccd12a41",
+  "revision": "32c11ace95f1f67bb4018bac81e1bf89c3c85e91",
+  "timestamp": "2026-12-04T10:42:23.083007+00:00",
+  "commands": [
+    [
+      "{python}",
+      "-m",
+      "pytest",
+      "-q"
+    ]
+  ],
+  "results": [
+    {
+      "exit_code": 0,
+      "duration_seconds": 136.655,
+      "log": "docs/agent/evidence/XRAY-UV-001-tests-f3d51c57fc32-0.log",
+      "log_sha256": "13c4d867fa4f949ddab727e02ee1da99b3eecd1053e51350c6f3fb9031f3cee0"
+    }
+  ],
+  "status": "passed"
+}

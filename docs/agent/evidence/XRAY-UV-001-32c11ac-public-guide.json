@@ -1,0 +1,14 @@
+{
+  "task": "XRAY-UV-001",
+  "revision": "32c11ace95f1f67bb4018bac81e1bf89c3c85e91",
+  "digest": "86f761b7e7c19617a449ecb9ce8882e5a1ed9cb49c03c8857688e4d5ccd12a41",
+  "timestamp": "2026-12-04T10:40:07.426240+00:00",
+  "command": "python tools/check_uv_usage.py",
+  "uv_version": "0.12.23",
+  "python": "3.12",
+  "public_package": "1.0.0",
+  "status": "passed",
+  "log": "docs/agent/evidence/XRAY-UV-001-32c11ac-public-guide.log",
+  "log_sha256": "d02c89fdf77ec6ae742f600113c194a40eac2f2411176b8010bf97e49ef40308",
+  "limits": "Linux project workflow only; uv installation itself and Windows/macOS shells not exercised. Package resolution uses public PyPI; pytest HTTP is blocked. No real Jira."
+}

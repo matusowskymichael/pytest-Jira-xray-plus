@@ -1,0 +1,77 @@
+{
+  "task": "XRAY-UV-001",
+  "profile": "package",
+  "digest": "86f761b7e7c19617a449ecb9ce8882e5a1ed9cb49c03c8857688e4d5ccd12a41",
+  "revision": "32c11ace95f1f67bb4018bac81e1bf89c3c85e91",
+  "timestamp": "2026-12-04T10:39:46.242417+00:00",
+  "commands": [
+    [
+      "{python}",
+      "tools/build_release.py",
+      ".harness/dist"
+    ],
+    [
+      "{python}",
+      "-m",
+      "twine",
+      "check",
+      ".harness/dist/pytest_jira_xray_plus-1.0.0-py3-none-any.whl",
+      ".harness/dist/pytest_jira_xray_plus-1.0.0.tar.gz"
+    ],
+    [
+      "{python}",
+      "-m",
+      "venv",
+      "--clear",
+      ".harness/installed"
+    ],
+    [
+      "{root}/.harness/installed/bin/python",
+      "-m",
+      "pip",
+      "install",
+      ".harness/dist/pytest_jira_xray_plus-1.0.0-py3-none-any.whl",
+      "pytest-xdist==3.8.0",
+      "pytest-rerunfailures==16.7"
+    ],
+    [
+      "{python}",
+      "tools/check_installed_usage.py",
+      "{root}/.harness/installed/bin/python",
+      ".harness/dist/pytest_jira_xray_plus-1.0.0-py3-none-any.whl"
+    ]
+  ],
+  "results": [
+    {
+      "exit_code": 0,
+      "duration_seconds": 1.623,
+      "log": "docs/agent/evidence/XRAY-UV-001-package-af887dd8deaa-0.log",
+      "log_sha256": "b66a6fb697b98a18d986f2a454dea30f5dad71d9d8f3e211195372474069b221"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 0.28,
+      "log": "docs/agent/evidence/XRAY-UV-001-package-af887dd8deaa-1.log",
+      "log_sha256": "f50f0104408577c804340dccf7ca66c1f488e1de76c6fa84b462037ed9b1ac5f"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 2.396,
+      "log": "docs/agent/evidence/XRAY-UV-001-package-af887dd8deaa-2.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 3.273,
+      "log": "docs/agent/evidence/XRAY-UV-001-package-af887dd8deaa-3.log",
+      "log_sha256": "40eac3effe79aa3b88ceebbc90965f9ab0dc499f533ef1a43fe72fa981c2b53d"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 5.117,
+      "log": "docs/agent/evidence/XRAY-UV-001-package-af887dd8deaa-4.log",
+      "log_sha256": "b29accc060bff184b5adcc63a4e1bb4e1578dc06f20e5e1ea20426723ea66b33"
+    }
+  ],
+  "status": "passed"
+}

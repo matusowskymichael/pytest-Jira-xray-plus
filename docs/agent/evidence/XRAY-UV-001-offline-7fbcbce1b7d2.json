@@ -1,0 +1,34 @@
+{
+  "task": "XRAY-UV-001",
+  "profile": "offline",
+  "digest": "86f761b7e7c19617a449ecb9ce8882e5a1ed9cb49c03c8857688e4d5ccd12a41",
+  "revision": "32c11ace95f1f67bb4018bac81e1bf89c3c85e91",
+  "timestamp": "2026-12-04T10:39:35.259201+00:00",
+  "commands": [
+    [
+      "{python}",
+      "tools/reproduce.py",
+      "src",
+      "--details"
+    ],
+    [
+      "{python}",
+      "tools/validate_offline.py"
+    ]
+  ],
+  "results": [
+    {
+      "exit_code": 0,
+      "duration_seconds": 0.81,
+      "log": "docs/agent/evidence/XRAY-UV-001-offline-7fbcbce1b7d2-0.log",
+      "log_sha256": "4d76a281d27646864b8fc508162d9f9510ada28a336cfa8055b4102efba6de95"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 0.871,
+      "log": "docs/agent/evidence/XRAY-UV-001-offline-7fbcbce1b7d2-1.log",
+      "log_sha256": "4d76a281d27646864b8fc508162d9f9510ada28a336cfa8055b4102efba6de95"
+    }
+  ],
+  "status": "passed"
+}
