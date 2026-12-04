@@ -18,7 +18,8 @@
         "mkdocs.yml",
         "tools/check_uv_usage.py",
         "tools/prepare_docs_site.py",
-        "tests/test_release_docs.py"
+        "tests/test_release_docs.py",
+        "tools/check_docs_browser.py"
       ],
       "prerequisites": [],
       "acceptance": [
