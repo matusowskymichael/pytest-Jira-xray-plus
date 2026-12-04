@@ -1354,6 +1354,20 @@ case identity across worker crashes/restarts, cross-session aggregation and
 per-iteration evidence are outside this release. Crashed-worker reports can lack
 parameter metadata or Jira keys. Native rows and datasets are unsupported
 for the confirmed Generic target.</p>
+<p><strong>Comment aggregation (0.1.13):</strong> when many pytest cases share one
+Generic Test key, comment fragments are buffered and joined when the final comment
+is read. Existing preview/upload commands need no changes. <code>--add-captures</code> and
+<code>--xray-parameter-details</code> remain opt-in; the comment limit and full-report archive
+policy are unchanged. Fragment separators and observed arrival order are preserved;
+xdist arrival order can differ between runs. Reading <code>TestCase.comment</code> returns the
+complete string, and assigning it replaces the prior comment. Subclass overrides
+retain the existing merge behavior. Repeated reads between merges can still incur
+repeated materialization; the optimization benefits aggregation before reading.
+This does not stream JSON or reduce the final payload size. Small/no-capture
+workloads are checked separately with warmed interleaved controls; the isolated
+large-comment result is not a promise of improvement for every suite. The isolated benchmark
+is not an end-to-end pytest or Jira speed claim; see
+<a href="https://github.com/matusowskymichael/pytest-Jira-xray-plus/blob/main/docs/COMMENT-PERFORMANCE.md">measurement and compatibility evidence</a>.</p>
 <p><strong>Aggregation performance (0.1.9):</strong> large suites with many distinct Jira Test
 keys avoid repeated scans of earlier keys while results are grouped. The plugin
 keeps an extra lookup entry per unique key. First-observed output order, status

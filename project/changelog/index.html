@@ -1208,6 +1208,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#0113-2026-11-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.13 [2026-11-27]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#0112-2026-11-20" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1482,6 +1493,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#0113-2026-11-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.13 [2026-11-27]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#0112-2026-11-20" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1669,6 +1691,10 @@
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
 <ul>
+<li>Bound CI artifact metadata visibility checks without retrying authorization or
+  other errors; keep exact uploaded ID, run/provenance and digest verification.
+  Use attempt-specific distribution names for rerun isolation. Test workflow only;
+  no publisher, permissions or runtime contract change.</li>
 <li>Correct the main-branch guide and Pages documentation to identify 0.1.12 as
   published and distinguish its offline file-export error from 0.1.11 wording.
   Documentation only; published artifacts and the release tag are unchanged.</li>
@@ -1678,6 +1704,13 @@
   Restore a verified generated coverage JavaScript asset omitted from Pages by
   its generated ignore rule; check staged deployment links before publishing.
   Repository documentation only; no package release.</li>
+</ul>
+<h2 id="0113-2026-11-27">0.1.13 [2026-11-27]<a class="headerlink" href="#0113-2026-11-27" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Buffer aggregated Xray comment fragments and join when read or serialized,
+  avoiding repeated copies of a growing comment. Preserve public assignments,
+  separators, observed report order, subclass behavior, status, defects, evidence,
+  result hooks and full-archive/truncation content. No new options or server calls.</li>
 </ul>
 <h2 id="0112-2026-11-20">0.1.12 [2026-11-20]<a class="headerlink" href="#0112-2026-11-20" title="Permanent link">&para;</a></h2>
 <ul>
