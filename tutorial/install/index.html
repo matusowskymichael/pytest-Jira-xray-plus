@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://matusowskymichael.github.io/pytest-Jira-xray-plus/tutorial/install/">
       
       
-        <link rel="prev" href="../../reference/prerequisites/">
+        <link rel="prev" href="../../guides/uv/">
       
       
         <link rel="next" href="../cases/">
@@ -27,7 +27,7 @@
     
     
       
-        <title>Install - pytest Xray Plus</title>
+        <title>Install with pip/venv - pytest Xray Plus</title>
       
     
     
@@ -107,7 +107,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Install
+              Install with pip/venv
             
           </span>
         </div>
@@ -503,6 +503,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/uv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start with uv (recommended)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -515,6 +543,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install with pip/venv
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -522,7 +568,7 @@
   <span class="md-ellipsis">
     
   
-    Install
+    Install with pip/venv
   
 
     
@@ -531,6 +577,47 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-a-uv-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended: a uv project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alternative-pip-and-venv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternative: pip and venv
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1251,6 +1338,36 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-a-uv-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended: a uv project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alternative-pip-and-venv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternative: pip and venv
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1270,16 +1387,28 @@
 
 
 <h1 id="1-create-a-project">1. Create a project<a class="headerlink" href="#1-create-a-project" title="Permanent link">&para;</a></h1>
+<h3 id="recommended-a-uv-project">Recommended: a uv project<a class="headerlink" href="#recommended-a-uv-project" title="Permanent link">&para;</a></h3>
+<p>Install uv using <a href="https://docs.astral.sh/uv/getting-started/installation/">Astral's official instructions</a>,
+then start a Python 3.12+ project:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>init<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span>xray-demo
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>xray-demo
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>uv<span class="w"> </span>add<span class="w"> </span>--dev<span class="w"> </span>pytest<span class="w"> </span>pytest-jira-xray-plus
+</code></pre></div>
+<p>Follow the <a href="https://matusowskymichael.github.io/pytest-Jira-xray-plus/guides/uv/">complete uv guide</a>
+to save the two-case example and run <code>uv run pytest</code>. It covers <code>.venv</code>, <code>uv.lock</code>,
+existing projects and a genuinely offline case plan with stable separate identities.
+No shell activation is needed. For the rest of this guide, use <code>uv run pytest</code>
+in place of <code>python -m pytest</code> (and <code>uv run python</code> for other Python commands).</p>
+<h3 id="alternative-pip-and-venv">Alternative: pip and venv<a class="headerlink" href="#alternative-pip-and-venv" title="Permanent link">&para;</a></h3>
 <p>Create <code>xray-demo</code>, open a terminal there, then create a virtual environment:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 </code></pre></div>
 <p>Activate it with <code>source .venv/bin/activate</code> on Linux/macOS or
-<code>.venv\Scripts\Activate.ps1</code> in PowerShell. After 1.0.0 is published:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pytest-jira-xray-plus<span class="o">==</span><span class="m">1</span>.0.0<span class="w"> </span>pytest-xdist<span class="w"> </span>pytest-rerunfailures
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>--help
+<code>.venv\Scripts\Activate.ps1</code> in PowerShell. Install the published version:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pytest-jira-xray-plus<span class="o">==</span><span class="m">1</span>.0.0<span class="w"> </span>pytest-xdist<span class="w"> </span>pytest-rerunfailures
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>--help
 </code></pre></div>
-<p>During candidate validation install the reviewed wheel instead. Never install
-both forks in one environment. If both were installed, create a fresh environment.</p>
+<p>Never install both forks in one environment. If both were installed, create a fresh environment.</p>
 
 
 
@@ -1315,7 +1444,7 @@ both forks in one environment. If both were installed, create a fresh environmen
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../../reference/prerequisites/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Jira/Xray prerequisites">
+          <a href="../../guides/uv/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Start with uv (recommended)">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1325,7 +1454,7 @@ both forks in one environment. If both were installed, create a fresh environmen
                 Previous
               </span>
               <div class="md-ellipsis">
-                Jira/Xray prerequisites
+                Start with uv (recommended)
               </div>
             </div>
           </a>
