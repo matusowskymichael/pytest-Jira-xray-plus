@@ -1,3 +1,18 @@
+# December 4 — independent acceptance recorded
+
+Independent reviewer /root/review_weekly1106 accepted exact 24dde76d85f5858ed94f956db85974558ad9e7a9,
+digest 3cf4993d4e8b367b9387f823c1a0b9117069b2bdcd223d2e87f4672d99a8c50e,
+with no findings. Parent confirmed separate documentation review and correction
+recheck PASS on the same revision, including rendered routes and installed logs.
+All ten hosted checks passed. PR tests run 47303997920 attempt 1 hit a bounded
+artifact metadata visibility timeout; its one failed-job rerun passed on unchanged
+source. No authorization/TLS failure or gate weakening occurred.
+
+Harness acceptance is recorded with all five fresh receipts. This commit changes
+only evidence, ledger execution state and progress. Fresh acceptance-head CI,
+protected PR merge, integrated-main checks and trusted 1.0.0 publication/verification
+remain pending. No merge or publication yet; no live Jira/Xray validation claimed.
+
 # December 4 — separate documentation audit corrections
 
 Addressed the first two parent audit batches: distinguish plans from imports and

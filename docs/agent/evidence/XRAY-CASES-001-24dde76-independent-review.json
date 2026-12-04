@@ -1,0 +1,31 @@
+{
+  "task": "XRAY-CASES-001",
+  "revision": "24dde76d85f5858ed94f956db85974558ad9e7a9",
+  "digest": "3cf4993d4e8b367b9387f823c1a0b9117069b2bdcd223d2e87f4672d99a8c50e",
+  "timestamp": "2026-12-04T09:26:34.004772+00:00",
+  "reviewer": "native-agent:/root/review_weekly1106",
+  "independent": true,
+  "verdict": "pass",
+  "findings": [],
+  "acceptance": [
+    "Deterministic private per-case identity creates and reuses distinct Generic Tests and imports independent results; no shared-key fallback",
+    "Offline planning never authenticates or writes Jira; explicit creation validates fields and permissions and fails closed on ambiguity, partial failure and concurrent writers",
+    "Synthetic serial and xdist CLI regressions cover selected cases, phases, reruns, privacy and durable recovery; all five current-source profiles and installed guide pass",
+    "Fresh-install 1.0.0 docs and generated site receive separate independent review and correction recheck; exact-head CI and independent harness acceptance precede protected PR merge and gated trusted release"
+  ],
+  "evidence_reviewed": [
+    "Independently reviewed creation/reuse/import flow, opaque structured identity, static explicit ID handling, journal locking/atomic persistence, pending recovery, permission/field checks, request failure handling and controller-only xdist behavior. Earlier concrete findings have regression coverage and fixes: default-ID aliasing, arbitrary object .id access, joined-axis collisions, configuration/output aliases including environment expansion, xfail status and malformed/failed import acknowledgements. Shared manual keys are rejected even with the obsolete allow flag.",
+    "Independently ran 29 generation regressions on runtime-equivalent source 375f546 and three additional identity-structure regressions on f1ddeae: all passed. Runtime has no changes between those reviewed revisions and final 24dde76. Reviewed serial/xdist selected cases, phases/retries, partial creation, pending-key recovery, privacy and result-hook redirection tests.",
+    "Recomputed final digest; verified all five fixed command contracts, 13 current log hashes and all ten preservation hashes. Fresh receipts bind tested source f1ddeaeab490c8e916c676f70005564db7f94164; final 24dde76 differs only in excluded progress/evidence/execution state. Results support 679 tests plus 19 subtests, offline checks, candidate build/Twine, strict docs/local browser and 13 documented offline commands plus synthetic online singleton lookup/mixed PASS-FAIL/use-only reuse.",
+    "Independently checked final local wheel/sdist hashes and four extra minimum-pytest/sdist install/guide log hashes. Reviewed strengthened installed checker assertions for exact singleton identity-to-key mapping, distinct keys, mixed independent statuses and no further creates on reuse. Earlier runtime module equality checks across wheel/sdist/pytest9.1.1 installs remain applicable to unchanged runtime; final artifacts are candidate builds, not public release proof.",
+    "Independently queried PR48 after rerun and observed all ten checks completed SUCCESS at exact 24dde76 across workflows 47303997920,47303997713,47303997752,47303984634,47303984553,47303984531. PR tests attempt 1 failed only after four empty artifact metadata listings; reviewer read that log. Parent confirmed later matching metadata and one failed-job rerun; attempt 2 now passes without source/workflow changes.",
+    "Separate documentation correction recheck PASS was explicitly relayed by parent from thread 6afc680d-9f34-8191-89b6-e288bba8f00f for exact 24dde76. Parent reports independent docs ZIP 15826260060 hash 4909ea0cd3a4af3cdf6aab4db0b3bdf3223adb67f9d8367549a2dfe3ce0894ec verification, nine rendered routes and installed logs reviewed, all findings closed and docs hold cleared. This is attributed external review evidence, not this reviewer claiming those browser/ZIP actions. Original individual docs reviewer identity/timestamp was not supplied."
+  ],
+  "limits": [
+    "Pre-merge acceptance. Any acceptance-only successor must preserve digest and pass fresh exact-head CI before protected PR merge; integrated main must be verified. Public artifact/tag/hash/install and deployed Pages checks remain future trusted-release gates, not already completed criteria.",
+    "No installed Jira/Xray 8.5.3-j10 or workplace validation. Synthetic fixtures prove the client contract only; custom Automatic type, production field configuration and server-specific behavior remain unverified. One authoritative durable map and externally serialized creators are required; separate map copies do not establish global uniqueness.",
+    "Keyed import does not have an invented mandatory per-Test success-list requirement. Explicit errors and malformed acknowledgements fail closed; no transactional import, rollback or automatic write retry is promised. Reconciliation may require an authorized operator.",
+    "Reviewer ran focused regressions and verified source, evidence hashes, artifact hashes and hosted results; aggregate suites and final installed guide were assessed through verified receipts/logs rather than all rerun independently. Separate docs PASS is parent-attributed, not self-review.",
+    "No real Jira access, forbidden historical artifact 44710901682 retrieval, security-warning bypass, GitHub approval, merge, publisher dispatch, release/tag or Pages deployment performed by reviewer. No permission or settings expansion is authorized by this record."
+  ]
+}
