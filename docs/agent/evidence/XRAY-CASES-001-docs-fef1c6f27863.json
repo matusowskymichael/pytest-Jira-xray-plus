@@ -1,0 +1,55 @@
+{
+  "task": "XRAY-CASES-001",
+  "profile": "docs",
+  "digest": "3cf4993d4e8b367b9387f823c1a0b9117069b2bdcd223d2e87f4672d99a8c50e",
+  "revision": "f1ddeaeab490c8e916c676f70005564db7f94164",
+  "timestamp": "2026-12-04T09:07:28.831864+00:00",
+  "commands": [
+    [
+      "{python}",
+      "tools/prepare_docs_site.py"
+    ],
+    [
+      "{python}",
+      "-m",
+      "mkdocs",
+      "build",
+      "--strict"
+    ],
+    [
+      "{python}",
+      "tools/check_docs_links.py"
+    ],
+    [
+      "{python}",
+      "tools/check_docs_browser.py"
+    ]
+  ],
+  "results": [
+    {
+      "exit_code": 0,
+      "duration_seconds": 0.062,
+      "log": "docs/agent/evidence/XRAY-CASES-001-docs-fef1c6f27863-0.log",
+      "log_sha256": "bd5b1923a0ed1d6c10e40c62bb69c1d224b4201056a4dfc2a8db1fa37e8573fb"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 0.697,
+      "log": "docs/agent/evidence/XRAY-CASES-001-docs-fef1c6f27863-1.log",
+      "log_sha256": "4b36cb99353e0107efd360d4f9283b93265ae663ee7cf904728fee3bf6acd0a8"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 0.118,
+      "log": "docs/agent/evidence/XRAY-CASES-001-docs-fef1c6f27863-2.log",
+      "log_sha256": "2379dcd965a281363849ab7f9d629ed6eef51598831343f36ae0baab5eb0e7bd"
+    },
+    {
+      "exit_code": 0,
+      "duration_seconds": 6.74,
+      "log": "docs/agent/evidence/XRAY-CASES-001-docs-fef1c6f27863-3.log",
+      "log_sha256": "cc7458dd474597154772382393a4438e323fc9ea1e287a5e687403045eb456b3"
+    }
+  ],
+  "status": "passed"
+}

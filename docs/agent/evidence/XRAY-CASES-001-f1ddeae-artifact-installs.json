@@ -1,0 +1,16 @@
+{
+  "revision": "f1ddeaeab490c8e916c676f70005564db7f94164",
+  "digest": "3cf4993d4e8b367b9387f823c1a0b9117069b2bdcd223d2e87f4672d99a8c50e",
+  "artifacts": {
+    "pytest_jira_xray_plus-1.0.0-py3-none-any.whl": "0ebfac594902310c3f24139fc55b7f6bc160e28621c0d12534a5e2673c91ac0c",
+    "pytest_jira_xray_plus-1.0.0.tar.gz": "c0d9cb3ab4158f5aa7438b3f58f30a252419831b02588db79c540f3f7265afcc"
+  },
+  "logs": {
+    "docs/agent/evidence/XRAY-CASES-001-f1ddeae-sdist-audit-install.log": "4d819560176bb8c79ba2658486933c3b99d45085ccdcccac4f8e47d0af03c4e2",
+    "docs/agent/evidence/XRAY-CASES-001-f1ddeae-sdist-audit-guide.log": "c5b769c40abd24d229055147b6b78a6818c701e46f199357a534c9564709638a",
+    "docs/agent/evidence/XRAY-CASES-001-f1ddeae-min-audit-install.log": "5061b4561a34daeefd603767ee174a511549fdee91d51e9571ffee265fede09b",
+    "docs/agent/evidence/XRAY-CASES-001-f1ddeae-min-audit-guide.log": "c5b769c40abd24d229055147b6b78a6818c701e46f199357a534c9564709638a"
+  },
+  "verification": "Clean sdist reinstall and minimum pytest 9.1.1 wheel reinstall: 13 offline commands with blocked HTTP, loopback singleton lookup and distinct mixed results with stable use-only reuse. Package profile separately verifies fresh wheel and README metadata.",
+  "limits": "Synthetic only; no public 1.0.0 or live Jira validation."
+}

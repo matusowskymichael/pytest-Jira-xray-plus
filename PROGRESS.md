@@ -9,10 +9,12 @@ use-only repeat with unchanged keys and only two total synthetic creations.
 Three new CLI identity regressions pass. Runtime and version are unchanged.
 
 Previous source receipts below are historical after these documentation/test
-changes. Fresh five-profile evidence and exact-head CI are pending. The existing
+changes. Fresh five-profile evidence passes on source f1ddeaeab490c8e916c676f70005564db7f94164;
+679 tests plus 19 subtests. Exact-head hosted Python matrices remain pending. The existing
 full-tree optional Ruff baseline still has 10 findings outside this correction;
-changed Python files pass Ruff. Separate docs correction recheck and renewed
-technical acceptance remain required. PR48 stays draft; no merge or publication.
+changed Python files pass Ruff. Independent reviewer /root/review_weekly1106 found no technical findings and
+independently passed the three new regressions; full acceptance still requires
+separate docs correction recheck and exact-head CI. PR48 stays draft; no merge or publication.
 
 # December 4 — verified source awaiting separate documentation review
 

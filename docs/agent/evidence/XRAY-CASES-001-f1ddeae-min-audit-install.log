@@ -1,0 +1,11 @@
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing ./.harness/dist/pytest_jira_xray_plus-1.0.0-py3-none-any.whl
+Installing collected packages: pytest-jira-xray-plus
+  Attempting uninstall: pytest-jira-xray-plus
+    Found existing installation: pytest-jira-xray-plus 1.0.0
+    Uninstalling pytest-jira-xray-plus-1.0.0:
+      Successfully uninstalled pytest-jira-xray-plus-1.0.0
+Successfully installed pytest-jira-xray-plus-1.0.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
