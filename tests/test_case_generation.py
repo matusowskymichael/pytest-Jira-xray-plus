@@ -435,3 +435,36 @@ def test_result_hook_cannot_redirect_case_import(case_workspace, jira_fixture):
     assert result.returncode == 3
     assert 'Result hook changed' in result.stdout
     assert jira_fixture['imports'] == []
+
+
+@pytest.mark.parametrize('fixture', [False, True])
+def test_arbitrary_value_id_attribute_is_not_an_explicit_pytest_id(case_workspace, fixture):
+    path, _ = case_workspace
+    declaration = (
+        '@pytest.fixture(params=[Value()])\ndef value(request): return request.param\n'
+        if fixture
+        else "@pytest.mark.parametrize('value', [Value()])\n"
+    )
+    (path / 'test_cases.py').write_text(
+        """import pytest
+class Value:
+    @property
+    def id(self): raise AssertionError('must not read arbitrary data attribute')
+"""
+        + declaration
+        + 'def test_example(value): pass\n'
+    )
+    result = run_cases(path, '--xray-case-plan', 'plan.json')
+    assert result.returncode != 0
+    assert 'explicit unique string IDs' in result.stdout
+    assert 'must not read arbitrary' not in result.stdout
+    assert not (path / 'plan.json').exists()
+
+
+def test_expanded_plan_path_cannot_overwrite_config(case_workspace, monkeypatch):
+    path, _ = case_workspace
+    monkeypatch.setenv('SYNTHETIC_CASE_CONFIG_PATH', str(path / 'cases.json'))
+    before = (path / 'cases.json').read_bytes()
+    result = run_cases(path, '--xray-case-plan', '$SYNTHETIC_CASE_CONFIG_PATH')
+    assert result.returncode == 4
+    assert (path / 'cases.json').read_bytes() == before

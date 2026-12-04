@@ -1,0 +1,22 @@
+{
+  "task": "XRAY-CASES-001",
+  "profile": "harness",
+  "digest": "84ab9e4de7764c1781da26316ef5a8e2212bce4ea80ea10c3a6d618e157701bf",
+  "revision": "b395fe1be5cb9baa2bfa390ba43148b195dee734",
+  "timestamp": "2026-12-04T08:38:20.734907+00:00",
+  "commands": [
+    [
+      "{python}",
+      "tools/check_harness_tests.py"
+    ]
+  ],
+  "results": [
+    {
+      "exit_code": 0,
+      "duration_seconds": 2.163,
+      "log": "docs/agent/evidence/XRAY-CASES-001-harness-ac70a6cde364-0.log",
+      "log_sha256": "2cc95abfc3e5963a278373aba5167e51c42993d17b9a4d6aabb6eca91b4c5561"
+    }
+  ],
+  "status": "passed"
+}

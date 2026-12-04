@@ -1,3 +1,17 @@
+# December 4 — second independent review corrections
+
+Reviewer /root/review_weekly1106 reproduced arbitrary value .id attributes being
+mistaken for pytest IDs and environment-expanded plan paths bypassing alias checks.
+Only actual pytest ParameterSet IDs now qualify; validation normalizes plan paths
+exactly like the writer. New negative regressions pass (29 generation tests).
+
+Prior source b395fe1 had passing harness/offline/package/docs profiles and its
+wheel and sdist both passed the installed tutorial and synthetic create/reuse/import.
+The full test command passed 673 tests and 19 subtests, but its receipt correctly
+became stale when these review fixes changed source. Those receipts are historical,
+not acceptance of this correction. Fresh five-profile verification follows.
+No merge or publication; both independent review gates remain pending.
+
 # December 4 — independent-case contract completed for verification
 
 The shared-key manual opt-in no longer permits aggregation. Regressions now test

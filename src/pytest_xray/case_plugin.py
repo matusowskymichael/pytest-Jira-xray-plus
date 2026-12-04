@@ -1,8 +1,10 @@
 """Selected per-case model: offline plan or controller-owned create/reuse/import."""
 
+import os
 from pathlib import Path
 
 import pytest
+from _pytest.mark.structures import ParameterSet
 
 from pytest_xray.case_mapping import MappingJournal, case_identity, creation_fields, load_case_config
 from pytest_xray.case_server import CaseServer
@@ -35,7 +37,7 @@ def explicit_case_ids(item):
             return False
         resolved = []
         for index, value in enumerate(values):
-            explicit = getattr(value, 'id', None)
+            explicit = value.id if isinstance(value, ParameterSet) else None
             explicit = explicit if explicit is not None else (ids[index] if ids is not None else None)
             if not isinstance(explicit, str) or not explicit:
                 return False
@@ -55,7 +57,13 @@ def explicit_case_ids(item):
         ):
             return False
         resolved = [
-            getattr(value, 'id', None) or (ids[index] if ids is not None else None)
+            (
+                value.id
+                if isinstance(value, ParameterSet) and value.id is not None
+                else ids[index]
+                if ids is not None
+                else None
+            )
             for index, value in enumerate(values)
         ]
         if any(not isinstance(value, str) or not value for value in resolved) or len(set(resolved)) != len(resolved):
@@ -238,7 +246,9 @@ def configure_cases(config):
         return False
     try:
         paths = [
-            Path(config.getoption(flag)).expanduser().resolve()
+            Path(os.path.expandvars(config.getoption(flag)) if flag == '--xray-case-plan' else config.getoption(flag))
+            .expanduser()
+            .resolve()
             for flag in ('--xray-case-config', '--xray-case-map', '--xray-case-plan')
             if config.getoption(flag)
         ]
