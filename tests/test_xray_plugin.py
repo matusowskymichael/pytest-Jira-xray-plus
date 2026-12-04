@@ -76,7 +76,7 @@ def test_help_message(xray_tests):
             '*--xraypath=path*Do not upload to a server but create JSON report file at*',
             '*given path*',
             '*--allow-duplicate-ids*',
-            '*Allow test ids to be present on multiple pytest tests*',
+            '*Obsolete: duplicate Test keys are rejected in 1.0.0*',
             '*--add-captures*Add captures from log, stdout or/and stderr, to the*',
             '*report comment field*',
         ]
@@ -401,18 +401,8 @@ def test_duplicated_ids(testdir):
         '-v',
     )
 
-    assert result.ret == 1
-    assert 'Duplicated test case ids' not in str(result.stdout)
-
-    result.assert_outcomes(passed=1, failed=1)
-    assert report_file.exists()
-    with open(report_file) as file:
-        data = json.load(file)
-
-    xray_statuses = set((t['testKey'], t['status']) for t in data['tests'])
-    assert xray_statuses == {
-        ('JIRA-1', 'FAIL'),
-    }
+    assert result.ret == pytest.ExitCode.INTERRUPTED
+    assert 'Duplicated test case ids' in str(result.stdout)
 
 
 def test_add_captures(testdir):

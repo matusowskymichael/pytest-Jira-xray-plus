@@ -15,10 +15,10 @@ No comments or native iteration rows substitute for separate Test issues.
 [Beginner quick start](#1-create-a-project) · [Offline plan](#3-preview-the-jiraxray-import)
 · [Create and upload](#4-authenticate-and-publish-to-jiraxray) · [Troubleshooting](#troubleshooting)
 
-This is the **1.0.0 candidate guide**. Public PyPI currently provides 0.1.13;
-1.0.0 is not published or independently accepted yet. The commands below target
-the candidate. Do not use them with 0.1.13. Release readiness and exact-version
-limitations are recorded in [the compatibility document](https://github.com/matusowskymichael/pytest-Jira-xray-plus/blob/main/docs/SERVER-COMPATIBILITY.md).
+This guide targets **1.0.0**. Check [PyPI release availability](https://pypi.org/project/pytest-jira-xray-plus/#history)
+before installing the pinned version. It does not describe 0.1.13. For an unpublished
+candidate, install its reviewed wheel. Exact-version limitations are recorded in
+[the compatibility document](https://github.com/matusowskymichael/pytest-Jira-xray-plus/blob/main/docs/SERVER-COMPATIBILITY.md).
 
 ## Jira/Xray prerequisites
 
@@ -315,9 +315,10 @@ Automatic identity hashes a versioned tuple of project, suite namespace, relativ
 logical test path/name and explicit pytest case ID. Renames or changed IDs mean
 new Tests. Keep IDs stable for the same logical case, unique for distinct cases.
 The initial supported automatic subset is static `pytest.mark.parametrize` with
-explicit unique string IDs on every axis (including `pytest.param(..., id=...)`).
+explicit unique string IDs on every axis (including `pytest.param(..., id=...)`
+and parametrized fixtures with explicit IDs).
 Default positional IDs, callable ID generators, dynamic `metafunc.parametrize`
-and parametrized fixtures are currently rejected rather than guessed.
+are currently rejected rather than guessed.
 
 Search requires exactly one matching identity label and verifies project, issue
 type, Generic type and full definition. Missing/moved/modified mapped issues fail;

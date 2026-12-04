@@ -6,7 +6,7 @@
       "title": "Independent Generic Test issues per pytest case",
       "source": "docs/agent/task-case-tests.md",
       "source_sha256": "aa2c832fdecb0fd35f66b31ca5d10f674a67370990cd34a41286c58965af7f62",
-      "source_url": null,
+      "source_url": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/pull/48",
       "owner": "Michael",
       "implementer": "codex-builder",
       "scope": [

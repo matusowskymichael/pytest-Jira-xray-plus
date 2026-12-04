@@ -16,8 +16,8 @@ from pytest_xray.xray_publisher import ApiKeyAuth
 def explicit_case_ids(item):
     """Accept auditable static IDs; positional/default IDs can silently alias new data.
 
-    Dynamic metafunc parametrization and parametrized fixtures need a future
-    explicit identity contract; do not guess whether their generated IDs are stable.
+    Dynamic metafunc parametrization needs an explicit identity contract;
+    do not guess whether its generated IDs are stable.
     """
     covered = set()
     axes = []
@@ -42,12 +42,30 @@ def explicit_case_ids(item):
             resolved.append(explicit)
         if len(set(resolved)) != len(resolved):
             return False
-        indexes = {item.callspec.indices[name] for name in names}
-        if len(indexes) != 1:
-            return False
-        axes.append([sorted(names), resolved[indexes.pop()]])
+        axes.append(sorted(names))
         covered.update(names)
-    return sorted(axes) if covered == set(item.callspec.params) else False
+    for name in set(item.callspec.params) - covered:
+        fixtures = item._fixtureinfo.name2fixturedefs.get(name, ())
+        if not fixtures:
+            return False
+        fixture = fixtures[-1]
+        values, ids = fixture.params, fixture.ids
+        if not isinstance(values, (list, tuple)) or (
+            ids is not None and (not isinstance(ids, (list, tuple)) or len(ids) != len(values))
+        ):
+            return False
+        resolved = [
+            getattr(value, 'id', None) or (ids[index] if ids is not None else None)
+            for index, value in enumerate(values)
+        ]
+        if any(not isinstance(value, str) or not value for value in resolved) or len(set(resolved)) != len(resolved):
+            return False
+        axes.append([name])
+        covered.add(name)
+    ids = list(item.callspec._idlist)
+    if covered != set(item.callspec.params) or len(ids) != len(axes):
+        return False
+    return {'parameters': list(item.callspec.params), 'axes': sorted(axes), 'ids': ids}
 
 
 class CasePlugin:

@@ -80,8 +80,7 @@ def isolated(pytester, monkeypatch):
 def test_many_passing_cases_export_without_header_only_comments(isolated, workers, limit):
     isolated.makepyfile('''
         import pytest
-        @pytest.mark.xray('SYN-1')
-        @pytest.mark.parametrize('value', range(250))
+        @pytest.mark.parametrize('value', [pytest.param(i, marks=pytest.mark.xray(f'SYN-{i+1}')) for i in range(250)])
         def test_case(value):
             print('capture remains private')
             assert value >= 0
@@ -92,7 +91,10 @@ def test_many_passing_cases_export_without_header_only_comments(isolated, worker
     )
     result.assert_outcomes(passed=250)
     assert result.ret == 0
-    assert json.loads((isolated.path / 'preview.json').read_text())['tests'] == [{'testKey': 'SYN-1', 'status': 'PASS'}]
+    tests = json.loads((isolated.path / 'preview.json').read_text())['tests']
+    assert len(tests) == 250
+    assert {test['testKey'] for test in tests} == {f'SYN-{i+1}' for i in range(250)}
+    assert all(set(test) == {'testKey','status'} and test['status'] == 'PASS' for test in tests)
     cases = json.loads((isolated.path / 'cases.json').read_text())['cases']
     assert len(cases) == 250 and all(case['status'] == 'passed' for case in cases)
     assert all('parameter_values' not in attempt for case in cases for attempt in case['attempts'])

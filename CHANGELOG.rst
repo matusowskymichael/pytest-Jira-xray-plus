@@ -16,7 +16,7 @@ Unreleased
 
 1.0.0 [2026-12-04]
 ==================
-- Candidate: create and reuse independent Generic Test issues per selected pytest
+- Create and reuse independent Generic Test issues per selected pytest
   case with explicit permission confirmation, offline plans, private identities,
   durable creation intent and controller-owned import into an existing execution.
   Reject ambiguous identity and uncertain creation rather than duplicate issues.

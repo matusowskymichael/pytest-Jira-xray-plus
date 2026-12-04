@@ -41,7 +41,7 @@ def test_multi_key_reports_keep_case_attachments_and_defects_isolated(
     for key in list(os.environ):
         if key.startswith(('XRAY_', 'PYTEST_')):
             monkeypatch.delenv(key)
-    second_keys = ['SYN-1', 'SYN-2'] if both_keys else ['SYN-1']
+    second_keys = ['SYN-3', 'SYN-4'] if both_keys else ['SYN-3']
     params = [
         "pytest.param('first', marks=pytest.mark.xray(['SYN-1', 'SYN-2'], defects=['BUG-1']))",
         f"pytest.param('second', marks=pytest.mark.xray({second_keys!r}, defects=['BUG-2']))",
@@ -80,15 +80,15 @@ def test_multi_key_reports_keep_case_attachments_and_defects_isolated(
     )
     result.assert_outcomes(passed=1, failed=1)
     tests = {t['testKey']: t for t in json.loads((pytester.path / 'xray.json').read_text())['tests']}
-    assert set(tests) == {'SYN-1', 'SYN-2'}
+    assert set(tests) == ({'SYN-1','SYN-2','SYN-3','SYN-4'} if both_keys else {'SYN-1','SYN-2','SYN-3'})
     for key, test in tests.items():
-        values = ['first', 'second'] if key == 'SYN-1' or both_keys else ['first']
+        values = ['first'] if key in {'SYN-1','SYN-2'} else ['second']
         expected = [evidence.text('identical' if both_keys else value, 'case.txt') for value in values]
         assert sorted(test['evidences'], key=lambda item: item['data']) == sorted(
             expected, key=lambda item: item['data']
         )
-        assert set(test['defects']) == ({'BUG-1', 'BUG-2'} if len(values) == 2 else {'BUG-1'})
-        assert test['status'] == ('FAIL' if len(values) == 2 else 'PASS')
+        assert set(test['defects']) == ({'BUG-1'} if values == ['first'] else {'BUG-2'})
+        assert test['status'] == ('PASS' if values == ['first'] else 'FAIL')
         entries = [
             json.loads(line.split('pytest parameter case: ', 1)[1])
             for line in test['comment'].splitlines()

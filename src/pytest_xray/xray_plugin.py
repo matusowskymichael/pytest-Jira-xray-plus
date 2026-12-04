@@ -127,7 +127,7 @@ class XrayPlugin:
                 else:
                     jira_ids.add(test_key)
 
-            if duplicated_jira_ids and not self.allow_duplicate_ids:
+            if duplicated_jira_ids:
                 raise XrayError(f'Duplicated test case ids: {duplicated_jira_ids}')
 
     @staticmethod
@@ -268,7 +268,8 @@ class XrayPlugin:
             return
         self.test_execution.finish_date = dt.datetime.now(tz=dt.timezone.utc)
         results = self.test_execution.as_dict()
-        session.config.pluginmanager.hook.pytest_xray_results(results=results, session=session)
+        if not self.collection_failed and not self.worker_failed:
+            session.config.pluginmanager.hook.pytest_xray_results(results=results, session=session)
         try:
             results, self.truncated_comments = bound_comments(
                 results, self.config.getoption('--xray-comment-limit'), self.config.getoption('--xray-full-report')

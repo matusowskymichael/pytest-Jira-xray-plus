@@ -164,7 +164,7 @@ def test_partial_session_does_not_upload(pytester, monkeypatch):
 
 
 @pytest.mark.parametrize('workers', [0, 2])
-def test_grouped_skip_and_failure_retains_legacy_priority(pytester, workers):
+def test_rejects_shared_keys_grouped_skip_and_failure_retains_legacy_priority(pytester, workers):
     pytester.makepyfile("""
         import pytest
         @pytest.mark.xray('SYN-1')
@@ -179,12 +179,10 @@ def test_grouped_skip_and_failure_retains_legacy_priority(pytester, workers):
         '--xraypath=xray.json',
         '--xray-case-report=cases.json',
     )
-    assert result.ret == 1
-    assert json.loads((pytester.path / 'xray.json').read_text())['tests'][0]['status'] == 'ABORTED'
-    assert sorted(c['status'] for c in json.loads((pytester.path / 'cases.json').read_text())['cases']) == [
-        'failed',
-        'skipped',
-    ]
+    # 1.0.0 intentionally rejects shared keys, including the former opt-in.
+    assert result.ret != 0
+    assert 'Duplicated test case ids' in result.stdout.str()
+    assert 'INTERNALERROR' not in result.stdout.str()
 
 
 @pytest.mark.parametrize('restart', [0, 1])

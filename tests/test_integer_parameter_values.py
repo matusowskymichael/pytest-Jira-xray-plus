@@ -88,8 +88,7 @@ def test_large_integer_preserves_all_cases_and_opt_in_reports(pytester, monkeypa
     ''')
     pytester.makepyfile(f'''
         import pytest
-        @pytest.mark.xray('SYN-1')
-        @pytest.mark.parametrize('value', [{sign} * 10**640, 17], ids=['huge', 'ordinary'])
+        @pytest.mark.parametrize('value', [pytest.param({sign} * 10**640, marks=pytest.mark.xray('SYN-1')), pytest.param(17, marks=pytest.mark.xray('SYN-2'))], ids=['huge', 'ordinary'])
         def test_case(value):
             assert value != 0
     ''')
@@ -122,7 +121,7 @@ def test_large_integer_preserves_all_cases_and_opt_in_reports(pytester, monkeypa
                 assert attempt['parameter_values'] == {'value': expected[attempt['parameter_id']]}
     if xray:
         tests = json.loads((pytester.path / 'preview.json').read_text())['tests']
-        assert len(tests) == 1 and tests[0]['status'] == 'PASS'
+        assert len(tests) == 2 and all(test['status'] == 'PASS' for test in tests)
         assert 'iterations' not in tests[0]
         if mode == 'default':
             comment = tests[0].get('comment', '')
@@ -132,7 +131,7 @@ def test_large_integer_preserves_all_cases_and_opt_in_reports(pytester, monkeypa
             assert ('-' if sign < 0 else '') + '1' + '0' * 640 not in comment
         else:
             entries = [json.loads(line.split('pytest parameter case: ', 1)[1])
-                       for line in tests[0]['comment'].splitlines() if 'pytest parameter case:' in line]
+                       for test in tests for line in test['comment'].splitlines() if 'pytest parameter case:' in line]
             assert len(entries) == 2
             assert {entry['nodeid'].split('[')[-1].rstrip(']'): entry['parameters']['value']
                     for entry in entries} == expected

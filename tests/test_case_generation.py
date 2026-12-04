@@ -52,6 +52,8 @@ def run_cases(path, *args):
             'pytest_xray.plugin',
             '-p',
             'xdist.plugin',
+            '-p',
+            'pytest_rerunfailures',
             '-q',
             '--xray-case-config',
             'cases.json',
@@ -150,13 +152,17 @@ def test_pending_create_is_not_repeated_after_uncertain_response(case_workspace,
         return original(method, endpoint, **kwargs)
 
     monkeypatch.setattr(server, 'request', request)
-    with MappingJournal(path / 'map.json', [server.base_url, config]) as journal:
-        with pytest.raises(XrayError, match='lost connection'):
-            server.resolve(journal, 'b' * 64, True)
+    with (
+        MappingJournal(path / 'map.json', [server.base_url, config]) as journal,
+        pytest.raises(XrayError, match='lost connection'),
+    ):
+        server.resolve(journal, 'b' * 64, True)
     monkeypatch.setattr(server, 'request', original)
-    with MappingJournal(path / 'map.json', [server.base_url, config]) as journal:
-        with pytest.raises(XrayError, match='Uncertain prior'):
-            server.resolve(journal, 'b' * 64, True)
+    with (
+        MappingJournal(path / 'map.json', [server.base_url, config]) as journal,
+        pytest.raises(XrayError, match='Uncertain prior'),
+    ):
+        server.resolve(journal, 'b' * 64, True)
     assert jira_fixture['creates'] == 0
 
 
@@ -174,9 +180,11 @@ def test_pending_acknowledged_create_recovers_without_second_post(case_workspace
         return result
 
     monkeypatch.setattr(server, 'request', request)
-    with MappingJournal(path / 'map.json', [server.base_url, config]) as journal:
-        with pytest.raises(XrayError, match='lost acknowledgement'):
-            server.resolve(journal, 'c' * 64, True)
+    with (
+        MappingJournal(path / 'map.json', [server.base_url, config]) as journal,
+        pytest.raises(XrayError, match='lost acknowledgement'),
+    ):
+        server.resolve(journal, 'c' * 64, True)
     assert jira_fixture['creates'] == 1
     monkeypatch.setattr(server, 'request', original)
     with MappingJournal(path / 'map.json', [server.base_url, config]) as journal:
@@ -194,9 +202,11 @@ def test_conflicting_existing_definition_is_not_adopted(case_workspace, jira_fix
     fields[config['definition_field']] = 'different identity'
     jira_fixture['issues']['DEMO-200'] = fields
     server = CaseServer(run_cases.server, ('synthetic', 'synthetic'), config)
-    with MappingJournal(path / 'map.json', [server.base_url, config]) as journal:
-        with pytest.raises(XrayError, match='mismatch'):
-            server.resolve(journal, identity, True)
+    with (
+        MappingJournal(path / 'map.json', [server.base_url, config]) as journal,
+        pytest.raises(XrayError, match='mismatch'),
+    ):
+        server.resolve(journal, identity, True)
     assert jira_fixture['creates'] == 0
 
 
@@ -334,3 +344,94 @@ def test_malformed_import_acknowledgement_is_controlled(case_workspace, monkeypa
     monkeypatch.setattr(server, 'request', lambda *a, **k: response)
     with pytest.raises(XrayError, match='Malformed Xray'):
         server.publish('DEMO-1', [{'testKey': 'DEMO-101', 'status': 'PASS'}])
+
+
+def test_explicit_fixture_ids_map_each_combination(case_workspace):
+    path, _ = case_workspace
+    (path / 'test_cases.py').write_text("""import pytest
+@pytest.fixture(params=[1,2], ids=['first','second'])
+def value(request): return request.param
+@pytest.mark.parametrize('other', [3,4], ids=['third','fourth'])
+def test_example(value,other): assert value < other
+""")
+    result = run_cases(path, '--xray-case-plan', 'plan.json', '-n', '2')
+    assert result.returncode == 0, result.stdout + result.stderr
+    cases = json.loads((path / 'plan.json').read_text())['cases']
+    assert len({case['identity'] for case in cases}) == 4
+    assert {case['status'] for case in cases} == {'PASS'}
+
+
+@pytest.mark.parametrize('workers', [[], ['-n', '2']])
+def test_phases_xpasses_and_reruns_preserve_independent_statuses(case_workspace, workers):
+    path, _ = case_workspace
+    (path / 'test_cases.py').write_text("""import pytest
+@pytest.fixture
+def setup_error(): pytest.fail('synthetic setup')
+@pytest.fixture
+def teardown_error():
+    yield
+    pytest.fail('synthetic teardown')
+def test_setup(setup_error): pass
+def test_teardown(teardown_error): pass
+@pytest.mark.xfail(strict=True)
+def test_strict_xpass(): pass
+@pytest.mark.xfail
+def test_xpass(): pass
+@pytest.mark.skip
+def test_skip(): pass
+attempt = 0
+@pytest.mark.flaky(reruns=1)
+def test_retry():
+    global attempt
+    attempt += 1
+    assert attempt > 1
+""")
+    result = run_cases(path, '--xray-case-plan', 'plan.json', '-p', 'pytest_rerunfailures', *workers)
+    assert result.returncode == 1, result.stdout + result.stderr
+    cases = json.loads((path / 'plan.json').read_text())['cases']
+    assert len(cases) == 6
+    assert sorted(case['status'] for case in cases) == ['ABORTED', 'FAIL', 'FAIL', 'FAIL', 'FAIL', 'PASS']
+
+
+def test_partial_creation_retains_map_without_import_or_automatic_retry(case_workspace, jira_fixture):
+    path, _ = case_workspace
+    jira_fixture['fail_second_create'] = True
+    args = [
+        '--jira-xray',
+        '--execution',
+        'DEMO-1',
+        '--xray-case-map',
+        'map.json',
+        '--xray-create-tests',
+        '--xray-single-writer',
+    ]
+    result = run_cases(path, *args)
+    assert result.returncode == 3, result.stdout + result.stderr
+    assert jira_fixture['imports'] == []
+    records = json.loads((path / 'map.json').read_text())['cases']
+    assert sorted(record['state'] for record in records.values()) == ['confirmed', 'pending']
+    jira_fixture['fail_second_create'] = False
+    result = run_cases(path, *args)
+    assert result.returncode == 3
+    assert 'Uncertain prior' in result.stdout
+    assert jira_fixture['creates'] == 2 and jira_fixture['imports'] == []
+
+
+def test_result_hook_cannot_redirect_case_import(case_workspace, jira_fixture):
+    path, _ = case_workspace
+    (path / 'conftest.py').write_text("""def pytest_xray_results(results, session):
+    results['testExecutionKey'] = 'DEMO-999'
+""")
+    result = run_cases(
+        path,
+        '--jira-xray',
+        '--execution',
+        'DEMO-1',
+        '--xray-case-map',
+        'map.json',
+        '--xray-create-tests',
+        '--xray-single-writer',
+    )
+    assert result.returncode == 3
+    assert 'Result hook changed' in result.stdout
+    assert jira_fixture['imports'] == []

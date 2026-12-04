@@ -15,6 +15,9 @@ def test_generated_changelog_contains_current_and_unreleased_notes(tmp_path):
     shutil.copytree(root / 'website', tmp_path / 'website')
     subprocess.run([sys.executable, str(tmp_path / 'tools/prepare_docs_site.py')], check=True, capture_output=True)
     rendered = (tmp_path / '.docs-source/project/changelog.md').read_text()
+    assert '## 1.0.0 [2026-12-04]' in rendered
+    assert 'independent Generic Test' in rendered
+    assert rendered.index('## Unreleased') < rendered.index('## 1.0.0') < rendered.index('## 0.1.13')
     assert '## Unreleased' in rendered and 'explicit permission confirmation' in rendered
     assert '## 0.1.9 [2026-10-17]' in rendered and 'Omit xdist worker-header-only comments' in rendered
     assert 'Preserve opt-in reports when integer parameters' in rendered

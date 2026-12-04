@@ -102,7 +102,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         XRAY_ALLOW_DUPLICATE_IDS,
         action='store_true',
         default=False,
-        help='Allow test ids to be present on multiple pytest tests',
+        help='Obsolete: duplicate Test keys are rejected in 1.0.0',
     )
     xray.addoption(
         XRAY_ADD_CAPTURES,

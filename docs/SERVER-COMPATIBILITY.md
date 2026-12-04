@@ -12,7 +12,7 @@ Automatic type is not assumed to be Generic. Cloud, native iterations/datasets,
 distributed uniqueness and silent fallback to shared-key comments are unsupported.
 
 Current automatic collection supports static pytest parametrization with explicit
-unique string IDs on every axis. Dynamic metafunc/fixture parametrization and
+unique string IDs on every axis. Dynamic metafunc parametrization and
 callable/default IDs are rejected pending a reliable explicit identity contract.
 Ordinary manual key mapping remains separate and does not create issues.
 

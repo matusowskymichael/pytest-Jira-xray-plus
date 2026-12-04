@@ -1,4 +1,5 @@
 """Run README commands against an installed distribution, with synthetic online checks."""
+
 import email.parser
 import json
 import os
@@ -18,12 +19,12 @@ python = str(Path(sys.argv[1]).absolute())
 env = {k: v for k, v in os.environ.items() if not k.startswith(('PYTEST', 'XRAY_', 'PYTHONPATH'))}
 events = re.findall(r'<!-- (tutorial|run|config):(\w+) -->\s*```\w+\n(.*?)```', readme, re.S)
 assert events
-blocked = '''import requests
+blocked = """import requests
 
 def blocked(*args, **kwargs):
     raise AssertionError('Offline tutorial must never use HTTP')
 requests.sessions.Session.request = blocked
-'''
+"""
 
 with tempfile.TemporaryDirectory() as directory:
     path = Path(directory)
@@ -49,19 +50,41 @@ with tempfile.TemporaryDirectory() as directory:
             assert len(cases) == (1 if name == 'selection' else 2)
             assert len({case['identity'] for case in cases}) == len(cases)
             assert {case['status'] for case in cases} == (
-                {'PASS', 'FAIL'} if name == 'failure' else {'NOT_RUN'} if name == 'collect_plan' else {'PASS'})
+                {'PASS', 'FAIL'} if name == 'failure' else {'NOT_RUN'} if name == 'collect_plan' else {'PASS'}
+            )
             assert all(secret not in json.dumps(data) for secret in ['one-plus-one', 'two-plus-one', 'test_add_one'])
-    assert seen == ['basic', 'plan', 'inspect_plan', 'collect_plan', 'audit', 'inspect_audit', 'values',
-                    'failure', 'parallel', 'selection'], seen
+    assert seen == [
+        'basic',
+        'plan',
+        'inspect_plan',
+        'collect_plan',
+        'audit',
+        'inspect_audit',
+        'values',
+        'failure',
+        'parallel',
+        'selection',
+    ], seen
     print(f'PASS: all {len(seen)} documented offline commands; HTTP blocked')
     # Separate synthetic online protocol proof through the installed entry point.
     (path / 'conftest.py').write_text('')
     with synthetic_server() as (base_url, state):
         online_env = {**env, 'XRAY_API_BASE_URL': base_url, 'XRAY_API_KEY': 'synthetic-only'}
-        command = [python, '-m', 'pytest', '-q', '--xray-case-config=case-config.json',
-                   '--xray-case-map=case-map.json', '--jira-xray', '--api-key-auth', '--execution=DEMO-1']
+        command = [
+            python,
+            '-m',
+            'pytest',
+            '-q',
+            '--xray-case-config=case-config.json',
+            '--xray-case-map=case-map.json',
+            '--jira-xray',
+            '--api-key-auth',
+            '--execution=DEMO-1',
+        ]
         for extra in [['--xray-create-tests', '--xray-single-writer'], []]:
-            result = subprocess.run(command + extra, cwd=path, env=online_env, capture_output=True, text=True, timeout=90)
+            result = subprocess.run(
+                command + extra, cwd=path, env=online_env, capture_output=True, text=True, timeout=90
+            )
             assert result.returncode == 0, result.stdout + result.stderr
         assert state['creates'] == 2 and len(state['imports']) == 2
         assert state['imports'][0] == state['imports'][1]
@@ -78,6 +101,7 @@ if len(sys.argv) > 2:
         assert metadata['Description-Content-Type'] == 'text/markdown'
         assert metadata.get_payload(decode=True).decode('utf-8').strip() == readme.strip()
     from readme_renderer.markdown import render
+
     html = render(readme)
     assert html and '<table>' in html and 'test_add_one' in html
     assert 'Troubleshooting' in html and 'All package options' in html

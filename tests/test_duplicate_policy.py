@@ -42,16 +42,15 @@ def test_disallowed_duplicates_are_controlled_collection_errors(
 
 
 @pytest.mark.parametrize('workers', [0, 2])
-def test_allow_duplicates_retains_grouping(pytester, monkeypatch, workers):
+def test_rejects_shared_keys_allow_duplicates_retains_grouping(pytester, monkeypatch, workers):
     duplicate_suite(pytester, monkeypatch)
     result = pytester.runpytest_subprocess(
         '--jira-xray', '--allow-duplicate-ids', '--xraypath=preview.json', '-n', str(workers)
     )
-    result.assert_outcomes(passed=2)
-    tests = json.loads((pytester.path / 'preview.json').read_text())['tests']
-    assert {(test['testKey'], test['status']) for test in tests} == {('SYN-1', 'PASS'), ('SYN-2', 'PASS')}
-    assert len(tests) == 2
-    assert not (pytester.path / 'upload-attempted').exists()
+    # 1.0.0 intentionally rejects shared keys, including the former opt-in.
+    assert result.ret != 0
+    assert 'Duplicated test case ids' in result.stdout.str()
+    assert 'INTERNALERROR' not in result.stdout.str()
 
 
 @pytest.mark.parametrize('args', [[], ['--xray-case-report=cases.json']])

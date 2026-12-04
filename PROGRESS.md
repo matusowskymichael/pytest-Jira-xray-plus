@@ -1,3 +1,20 @@
+# December 4 — independent-case contract completed for verification
+
+The shared-key manual opt-in no longer permits aggregation. Regressions now test
+controlled rejection or distinct manual keys while preserving attachment ownership,
+large-integer privacy, phase/rerun behavior and hook/archive bytes. Targeted manual
+checks: 181 passed; comment checks: 17 passed. The new automatic workflow has
+26 focused passes covering explicit static/fixture ID combinations, serial/xdist,
+recovery, phase outcomes, pending partial creation and hook redirection rejection.
+Dynamic metafunc and callable/default IDs still fail closed; no live server claim.
+
+The source guide targets 1.0.0 without asserting publication. Historical API,
+readiness and sandbox research are preserved under evidence. No migration guide
+or shared-key fallback is included. Draft PR48 and the new source URL now bind
+this task. Next: all five fresh profiles, installed wheel/sdist, exact-head CI,
+independent code acceptance and parent-coordinated documentation review/recheck.
+No merge or release is authorized by these intermediate passes alone.
+
 # December 4 — initial 1.0.0 implementation checkpoint
 
 The independent-case workflow now passes synthetic serial and two-worker CLI

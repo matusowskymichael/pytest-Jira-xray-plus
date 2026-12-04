@@ -64,7 +64,7 @@ def test_attach_evidence_for_tests(pytester: pytest.Pytester):
 
 
 @pytest.mark.usefixtures('mock_datetime')
-def test_attach_evidence_for_tests_with_duplicated_ids(pytester: pytest.Pytester):
+def test_rejects_shared_keys_attach_evidence_for_tests_with_duplicated_ids(pytester: pytest.Pytester):
     expected_xray_report = {
         'info': {
             'finishDate': '2021-04-23T16:30:02+0000',
@@ -115,10 +115,7 @@ def test_attach_evidence_for_tests_with_duplicated_ids(pytester: pytest.Pytester
         '--allow-duplicate-ids',
         f'--xraypath={report_file}',
     )
-
-    result.assert_outcomes(passed=3)
-    assert report_file.exists()
-    with open(report_file) as file:
-        xray_report = json.load(file)
-
-    assert xray_report == expected_xray_report
+    # 1.0.0 intentionally rejects shared keys, including the former opt-in.
+    assert result.ret != 0
+    assert 'Duplicated test case ids' in result.stdout.str()
+    assert 'INTERNALERROR' not in result.stdout.str()

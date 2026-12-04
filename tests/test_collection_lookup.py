@@ -57,12 +57,12 @@ def test_repeated_key_in_single_marker_is_not_a_duplicate(allow):
 
 
 def test_allow_duplicates_still_validates_later_markers():
-    with pytest.raises(XrayError, match='nonempty string test keys'):
+    with pytest.raises(XrayError, match='Duplicated test case ids'):
         plugin(True)._verify_jira_ids_for_items([item('DEMO-1'), item('DEMO-1'), item('')])
 
 
 @pytest.mark.parametrize('workers', [[], ['-n', '2']])
-def test_allowed_duplicate_cases_keep_grouping_and_key_order(pytester, workers):
+def test_rejects_shared_keys_allowed_duplicate_cases_keep_grouping_and_key_order(pytester, workers):
     pytester.makepyfile('''
 import pytest
 @pytest.mark.xray('DEMO-2', 'DEMO-1', 'DEMO-2')
@@ -71,7 +71,7 @@ def test_case(value):
     assert value > 0
 ''')
     result = pytester.runpytest('--jira-xray', '--allow-duplicate-ids', '--xraypath=preview.json', *workers)
-    result.assert_outcomes(passed=2)
-    data = json.loads((pytester.path / 'preview.json').read_text())
-    assert [test['testKey'] for test in data['tests']] == ['DEMO-2', 'DEMO-1']
-    assert [test['status'] for test in data['tests']] == ['PASS', 'PASS']
+    # 1.0.0 intentionally rejects shared keys, including the former opt-in.
+    assert result.ret != 0
+    assert 'Duplicated test case ids' in result.stdout.str()
+    assert 'INTERNALERROR' not in result.stdout.str()

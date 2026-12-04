@@ -49,7 +49,7 @@ interpreter-policy changes or custom-hook data are outside this capture guard.
 No assertion text, traceback, capture, skip reason or xfail reason is stored.
 However, pytest node IDs/parameter IDs may themselves contain values; choose
 safe explicit IDs. This report is not a redaction guarantee. The older
-`--xray-parameter-details` comment fallback is a separate opt-in that includes
+For ordinary manual one-to-one mappings, `--xray-parameter-details` is a separate opt-in that includes
 scalar values; enabling a case report does not enable that fallback.
 
 ## Optional redacted identities

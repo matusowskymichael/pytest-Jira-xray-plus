@@ -62,6 +62,9 @@ def synthetic_server():
             state['requests'].append(('POST', self.path))
             if self.path == '/rest/api/2/issue':
                 state['creates'] += 1
+                if state.get('fail_second_create') and state['creates'] == 2:
+                    self.reply({'error': 'synthetic failure'}, 500)
+                    return
                 key = f'DEMO-{100 + state["creates"]}'
                 state['issues'][key] = data['fields']
                 self.reply({'key': key}, 201)
