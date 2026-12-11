@@ -61,9 +61,15 @@
         "src/pytest_xray/case_mapping.py": "0e24211ab774ee609d5259fc958324b82e2a0b8d9effa4eb0476d1b9c8c5ce7a",
         "src/pytest_xray/case_server.py": "62fb386fcaaad250e188b239c2b5c3398aea08032d9069475e22c6a669ba1451"
       },
-      "state": "in_progress",
-      "evidence": [],
-      "review": null,
+      "state": "passing",
+      "evidence": [
+        "docs/agent/evidence/XRAY-DOCS-001-harness-5813e5d26695.json",
+        "docs/agent/evidence/XRAY-DOCS-001-tests-d64eaf80817a.json",
+        "docs/agent/evidence/XRAY-DOCS-001-offline-3ba43a4a4c31.json",
+        "docs/agent/evidence/XRAY-DOCS-001-package-be250a8f87d0.json",
+        "docs/agent/evidence/XRAY-DOCS-001-docs-9bb754fdef0e.json"
+      ],
+      "review": "docs/agent/evidence/XRAY-DOCS-001-independent-review.json",
       "blocker": "",
       "next_action": "Verify documentation correction, then independent review and exact-head CI"
     }
