@@ -711,6 +711,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnose a failure
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -727,6 +745,36 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ci-plan-handoff-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI plan handoff safety
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1279,6 +1327,25 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ci-plan-handoff-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI plan handoff safety
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1325,6 +1392,17 @@ Restore the passing example before continuing.</p>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_add_one</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">assert</span> <span class="n">value</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">==</span> <span class="n">expected</span>
 </code></pre></div>
+<h3 id="ci-plan-handoff-safety">CI plan handoff safety<a class="headerlink" href="#ci-plan-handoff-safety" title="Permanent link">&para;</a></h3>
+<p>Pytest <code>-x</code> (stop after the first failure) can leave selected automatic cases
+unfinished, so no complete <code>--xray-case-plan</code> file is written. A previous file at
+a reused path can remain unchanged; its existence is not proof of this run.
+Use a unique, initially absent destination for each workflow run, retry attempt
+and job/matrix combination, and hand off only a plan actually created by that
+invocation. For example, include all three identifiers in the output directory.
+Avoid <code>-x</code> when you need results for every selected case. Do not require exit 0
+as the only handoff condition: a completed PASS/FAIL run can write a valid plan
+and return exit 1. Preserve pytest's failure status while checking the fresh plan;
+missing output or an incomplete-session diagnostic must block handoff.</p>
 
 
 

@@ -588,6 +588,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ci-output-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI output safety
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#continue-with-the-shared-integration-guide" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1378,6 +1389,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ci-output-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI output safety
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#continue-with-the-shared-integration-guide" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1485,6 +1507,13 @@ and user-supplied extra fields may contain sensitive information.</p>
 <p>Expect <code>1 passed, 1 deselected</code> and one identity from the full plan. Changing the
 second expected value to <code>99</code> yields exit 1 and separate PASS/FAIL plan entries;
 keep the explicit IDs unchanged for the same logical cases.</p>
+<h2 id="ci-output-safety">CI output safety<a class="headerlink" href="#ci-output-safety" title="Permanent link">&para;</a></h2>
+<p>The same rule applies to <code>uv run pytest -x</code>: early stopping can prevent a complete
+automatic plan, while an old file at a reused path remains. Give each workflow run,
+retry attempt and job/matrix combination a unique, initially absent plan path.
+Only hand off output created by that invocation. A completed PASS/FAIL plan can
+legitimately accompany exit 1; preserve the test failure rather than requiring
+exit 0 or hiding it. See <a href="../../tutorial/failure/#ci-plan-handoff-safety">CI plan handoff safety</a>.</p>
 <h2 id="continue-with-the-shared-integration-guide">Continue with the shared integration guide<a class="headerlink" href="#continue-with-the-shared-integration-guide" title="Permanent link">&para;</a></h2>
 <p>Read <a href="../../reference/prerequisites/">prerequisites</a>,
 <a href="../../tutorial/xray/">configuration and planning</a>, and
