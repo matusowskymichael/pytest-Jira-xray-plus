@@ -6,7 +6,7 @@
       "title": "Published 1.0.0 status and safe CI plan handoff",
       "source": "docs/agent/task-docs-2026-12-11.md",
       "source_sha256": "538c2969b81d7279745de153244b89ca44d33b32e23d3d0aae1f6292e9e2cbcd",
-      "source_url": null,
+      "source_url": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/pull/50",
       "owner": "Michael",
       "implementer": "codex-builder",
       "scope": [
