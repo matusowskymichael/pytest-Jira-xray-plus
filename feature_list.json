@@ -69,7 +69,7 @@
         "docs/agent/evidence/XRAY-DOCS-001-package-be250a8f87d0.json",
         "docs/agent/evidence/XRAY-DOCS-001-docs-9bb754fdef0e.json"
       ],
-      "review": "docs/agent/evidence/XRAY-DOCS-001-independent-review.json",
+      "review": "docs/agent/evidence/XRAY-DOCS-001-2026-12-11-independent-review.json",
       "blocker": "",
       "next_action": "Verify documentation correction, then independent review and exact-head CI"
     }
