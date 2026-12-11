@@ -1,0 +1,82 @@
+{
+  "task": "XRAY-DOCS-001",
+  "revision": "a772585dd41c8312cb96b0cbef9f7598cc93c3a2",
+  "digest": "1bdaf805953f5d0a18fd749090a53a5baf1ccc8abd244b43c7417f16808f39ac",
+  "timestamp": "2026-12-11T08:11:10.086733+00:00",
+  "reviewer": "native-agent:/root/review_weekly1106",
+  "independent": true,
+  "verdict": "pass",
+  "findings": [],
+  "acceptance": [
+    "Maintained release wording reflects published 1.0.0 and distinguishes synthetic checks from unverified live Xray 8.5.3-j10",
+    "Installed public 1.0.0 reproduces fail-fast stale/no-output cases and completed mixed-result exit 1; beginner guidance uses unique clean invocation paths without requiring exit 0",
+    "All five current-source profiles, public installed/uv guides, independent documentation review and exact-head CI pass before protected PR merge and gated Pages verification"
+  ],
+  "evidence_reviewed": [
+    "Independently reviewed maintained release-status, compatibility and beginner pip/uv CI-plan guidance. Published status is separated from synthetic-only verification and unverified live Xray 8.5.3-j10. Independently checked version-specific public PyPI December 4 upload timestamps and GitHub v1.0.0 release target a9c8ba6b23551650bc4552f6a31e07034e2a3914. Historical unverified publisher-ZIP comparison remains explicit.",
+    "Independently executed corrected check_plan_handoff.py with /tmp/xray-public1211/bin/python outside the source checkout. Public 1.0.0 passes: an initial complete plan is preserved byte-for-byte after fail-fast exit 3; initially absent output stays absent; completed mixed PASS/FAIL writes a two-case plan with exit 1. Pytest HTTP was blocked. Documentation correctly recommends initially absent per-run/attempt/job paths and preserves failure exit status rather than requiring exit 0.",
+    "Recomputed exact source digest and 29 preservation hashes; runtime, package version, pins and workflows are unchanged. Verified five fresh fixed profile command contracts and all 13 log hashes, including current tests-d64eaf80817a: 681 tests plus 19 subtests. Historical tests296f5579c310 and earlier pre-correction receipts were not used as acceptance proof.",
+    "Verified additional public handoff/pip-guide/uv log SHA256 values. Logs support 13 documented offline commands plus loopback integration, and six uv commands with public 1.0.0, stable identities, selection and mixed results. Current docs profile includes strict build/link/local-browser checks.",
+    "Independently checked staged Pages tree 49615ed3696b9d2fe49c4b8757d2696c147962aa: six expected changed files; all 113 index/export files match; generated docs match current source; coverage/status remain unchanged. Independently reran staged links: 42 HTML pages and 2985 references pass. No deployment claimed.",
+    "Independently queried PR 50 and observed all ten exact-head checks completed SUCCESS. Scope and prior evidence were preserved; this is documentation/verification maintenance only."
+  ],
+  "ci_checks": [
+    {
+      "name": "build",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/48741671559/job/149835175572"
+    },
+    {
+      "name": "build",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/48741664652/job/149835150212"
+    },
+    {
+      "name": "harness",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/48741671569/job/149835174382"
+    },
+    {
+      "name": "harness",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/48741664504/job/149835150196"
+    },
+    {
+      "name": "test (3.12)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/48741671525/job/149835173889"
+    },
+    {
+      "name": "test (3.12)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/48741664405/job/149835149818"
+    },
+    {
+      "name": "test (3.13)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/48741671525/job/149835174197"
+    },
+    {
+      "name": "test (3.13)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/48741664405/job/149835149510"
+    },
+    {
+      "name": "test (3.14)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/48741671525/job/149835174369"
+    },
+    {
+      "name": "test (3.14)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/matusowskymichael/pytest-Jira-xray-plus/actions/runs/48741664405/job/149835149756"
+    }
+  ],
+  "independent_handoff_log_sha256": "643718f0315fb2296cef5ea232df8ddb5ac7d843f92717b61837b03e69049c53",
+  "limits": [
+    "Pre-merge acceptance only: any acceptance-only successor must retain digest and pass fresh exact-head CI; protected PR merge and integrated main checks remain required. Existing Pages deployment must publish reviewed tree and pass live-byte verification. No package/version/tag/PyPI change is included.",
+    "Reviewer independently ran the public handoff reproduction and staged link check; aggregate suites, installed guide and uv execution were assessed from source and verified receipts/logs rather than all repeated. Linux CPython 3.12 and uv 0.12.23 evidence does not establish Windows/macOS or installer behavior.",
+    "No live Jira/Xray 8.5.3-j10 compatibility, custom Automatic mapping, native iterations or distributed uniqueness proof. Synthetic loopback checks remain distinct from production validation.",
+    "Forbidden PR 42 job log 149760219314 and historical refused artifacts were not accessed, retried or retrieved via another route. No actual runner image/Python claim is made from refused logs. No GitHub approval, settings/permissions changes, merge, deployment or publication action performed by reviewer."
+  ]
+}

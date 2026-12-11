@@ -203,3 +203,12 @@ pytest HTTP transport is blocked. It verifies the lock/environment, entry point,
 repeat identities, selection and mixed PASS/FAIL results. It does not install uv
 or require it for pip users. Regular tests check generated guide/nav contracts;
 the strict docs/browser profile checks the public site. No live Jira proof.
+
+## Published-package CI plan safety reproduction
+
+Run `python tools/check_plan_handoff.py /absolute/path/to/clean-venv/bin/python`
+with public pytest-jira-xray-plus 1.0.0 installed in that environment. The script
+uses temporary synthetic cases with HTTP blocked: a complete passing plan, two
+fail-fast runs (reused and absent paths), and a complete mixed PASS/FAIL plan.
+It requires exit 3/no fresh output for incomplete execution and exit 1/fresh output
+for complete mixed results. It never changes Jira or reuses repository outputs.

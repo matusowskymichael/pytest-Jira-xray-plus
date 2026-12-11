@@ -1,4 +1,11 @@
-# Current authorization — uv documentation guide
+# Current authorization — December 11 documentation maintenance
+
+Follow [the bounded docs task](task-docs-2026-12-11.md). Independently reviewed,
+tested protected PR merge and existing Pages publication are authorized. No
+runtime/package changes, PyPI release, tag update or GitHub approval action.
+Preserve PR42/47 and all prior artifact/log refusals.
+
+# Completed authorization — uv documentation guide
 
 Follow [the uv task](task-uv-guide.md). Tested independently reviewed protected PR
 merge and existing Pages publication are authorized. No package release, version

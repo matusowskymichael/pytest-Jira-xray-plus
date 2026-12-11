@@ -1,0 +1,24 @@
+{
+  "task": "XRAY-DOCS-001",
+  "profile": "tests",
+  "digest": "1bdaf805953f5d0a18fd749090a53a5baf1ccc8abd244b43c7417f16808f39ac",
+  "revision": "a772585dd41c8312cb96b0cbef9f7598cc93c3a2",
+  "timestamp": "2026-12-11T08:10:22.012558+00:00",
+  "commands": [
+    [
+      "{python}",
+      "-m",
+      "pytest",
+      "-q"
+    ]
+  ],
+  "results": [
+    {
+      "exit_code": 0,
+      "duration_seconds": 143.027,
+      "log": "docs/agent/evidence/XRAY-DOCS-001-tests-d64eaf80817a-0.log",
+      "log_sha256": "d844b32c59cfea1116a3738f0956894c4dbf1839e6a86f3ea47211425571dbed"
+    }
+  ],
+  "status": "passed"
+}

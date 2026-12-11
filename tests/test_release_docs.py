@@ -64,3 +64,17 @@ def test_uv_guide_is_generated_and_links_both_install_paths(tmp_path):
     install = (tmp_path / '.docs-source/tutorial/install.md').read_text()
     assert 'python -m venv .venv' in install and 'uv init' in install
     assert 'guides/uv.md' in (root / 'mkdocs.yml').read_text()
+
+
+def test_published_status_and_ci_plan_safety_are_current():
+    root = Path(__file__).parents[1]
+    compatibility = (root / 'docs/SERVER-COMPATIBILITY.md').read_text()
+    readiness = (root / 'docs/RELEASE-READINESS.md').read_text()
+    assert 'published 1.0.0' in compatibility
+    assert 'Full release gates remain pending' not in compatibility
+    assert 'not yet accepted' not in readiness and 'version 1.0.0 is unused' not in readiness
+    assert 'Loopback fixtures simulate Jira/Xray responses' in readiness
+    assert 'Live Xray 8.5.3-j10 Generic Test creation/import remains unverified' in readiness
+    for path in ['README.md', 'website/guides/uv.md']:
+        guide = (root / path).read_text()
+        assert 'initially absent' in guide and 'exit 1' in guide and 'invocation' in guide

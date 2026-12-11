@@ -1,3 +1,40 @@
+## December 11 independent acceptance
+
+Source `a772585dd41c8312cb96b0cbef9f7598cc93c3a2`, digest
+`1bdaf805953f5d0a18fd749090a53a5baf1ccc8abd244b43c7417f16808f39ac`:
+all five profiles passed, including 681 tests and 19 subtests. Public 1.0.0
+verification passed 13 pip/venv guide commands, six uv commands, and the fail-fast
+old/fresh/complete-plan reproduction. Synthetic HTTP was blocked or loopback only.
+Independent reviewer `/root/review_weekly1106` accepted all criteria with no findings;
+the review and all 13 profile log hashes are recorded in evidence. All ten source
+CI checks passed. The staged Pages index passed 42-page / 2,985-reference checks,
+with coverage/status files preserved. Acceptance-head CI, protected PR50 merge,
+main CI and live Pages byte verification remain pending. No PyPI release or tag.
+
+Earlier source receipts and the initial helper failure are retained as history;
+only the five receipts selected by the ledger are current acceptance evidence.
+PR42 source hashes establish protected-pin drift; its job log retrieval returned
+Forbidden and was stopped. Actual runner image/Python and log diagnosis remain
+unverified. PR42/47 and all previously denied artifacts remain untouched.
+
+# December 11 — bounded documentation maintenance
+
+Recovered current main 34cff7a into a fresh isolated checkout; prior local
+worktrees/environments were absent. PR49 and its Pages deployment are completed,
+public PyPI is 1.0.0, and only PR42/47 remain open. Prior uv acceptance is archived
+with main provenance. No competing implementation/release is running.
+
+Installed public 1.0.0 reproduced: fail-fast leaves a reused plan unchanged,
+fresh fail-fast output is absent (exit 3), and a complete PASS/FAIL plan is written
+with exit 1. Requests transport was blocked. The source checks selected/completed
+case sets before writing the plan. This task changes documentation/verification only.
+
+PR42 read-only triage: head 4bc4f54e92f6641583164ff007931ee738d42c94 changes the
+protected requirements-docs/tests pins. Harness run 48718919677 is failed. Ordinary
+job-log download for job 149760219314 returned Forbidden; retrieval stopped without
+retry or alternate route. Actual runner image/Python and exact log cause remain
+unverified. PR42/47 were not modified. No old forbidden artifact was accessed.
+
 # December 4 — uv guide independently accepted
 
 Reviewer /root/review_weekly1106 accepted exact 32c11ace95f1f67bb4018bac81e1bf89c3c85e91,

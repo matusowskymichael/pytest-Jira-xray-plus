@@ -1,0 +1,6 @@
+Installed package: 1.0.0
+reused.json () exit 0 exists True
+reused.json ('-x',) exit 3 exists True
+fresh.json ('-x',) exit 3 exists False
+completed.json () exit 1 exists True
+PASS: published 1.0.0 fail-fast leaves old plan unchanged, creates no fresh plan; completed mixed results produce plan with exit 1. HTTP blocked.
