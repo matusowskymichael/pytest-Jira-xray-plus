@@ -1,4 +1,4 @@
-# Server compatibility — 1.0.0 candidate
+# Server compatibility — published 1.0.0
 
 Jira plus Xray are required. The intended target is Generic Tests on on-premises
 Xray **8.5.3-j10**, but this exact installed server/version has not been tested.
@@ -30,4 +30,11 @@ matches or a modified/moved mapped issue require operator reconciliation.
 TLS verification and redirects are strict. HTTP is allowed only on loopback for
 synthetic fixtures. No automatic write retries, cleanup of server issues, settings
 changes or credential creation occur. Import failure may be partial; inspect the
-execution before deciding to rerun. Full release gates remain pending.
+execution before deciding to rerun.
+
+Version [1.0.0 was published](https://pypi.org/project/pytest-jira-xray-plus/1.0.0/)
+on December 4, 2026. Offline tests and loopback simulated Jira/Xray fixtures verify
+client behavior, including distinct per-case keys and results; they do not prove
+compatibility with a deployed server. Package publication is complete, while
+live Xray 8.5.3-j10 validation remains unverified. See
+[release verification and its limits](RELEASE-READINESS.md).

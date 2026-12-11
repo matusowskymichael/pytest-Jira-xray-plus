@@ -1,5 +1,9 @@
 Unreleased
 ==========
+- Correct maintained 1.0.0 release status while retaining synthetic-only Xray
+  validation limits. Explain fail-fast incomplete plans, stale reused outputs
+  and fresh per-invocation CI handoff without suppressing valid exit-1 plans.
+  Documentation only; published package artifacts are unchanged.
 - Recommend uv for fresh projects with a tested standalone project guide and
   offline independent-case examples; retain pip/venv instructions. Documentation
   only: runtime and public 1.0.0 distributions are unchanged.

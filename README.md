@@ -282,6 +282,20 @@ def test_add_one(value, expected):
     assert value + 1 == expected
 ```
 
+
+### CI plan handoff safety
+
+Pytest `-x` (stop after the first failure) can leave selected automatic cases
+unfinished, so no complete `--xray-case-plan` file is written. A previous file at
+a reused path can remain unchanged; its existence is not proof of this run.
+Use a unique, initially absent destination for each workflow run, retry attempt
+and job/matrix combination, and hand off only a plan actually created by that
+invocation. For example, include all three identifiers in the output directory.
+Avoid `-x` when you need results for every selected case. Do not require exit 0
+as the only handoff condition: a completed PASS/FAIL run can write a valid plan
+and return exit 1. Preserve pytest's failure status while checking the fresh plan;
+missing output or an incomplete-session diagnostic must block handoff.
+
 ## 8. Preserve mapping and recovery evidence
 
 Back up the authoritative case map securely. Each record is `pending` or

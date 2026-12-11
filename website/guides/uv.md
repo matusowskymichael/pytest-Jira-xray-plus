@@ -106,6 +106,15 @@ Expect `1 passed, 1 deselected` and one identity from the full plan. Changing th
 second expected value to `99` yields exit 1 and separate PASS/FAIL plan entries;
 keep the explicit IDs unchanged for the same logical cases.
 
+## CI output safety
+
+The same rule applies to `uv run pytest -x`: early stopping can prevent a complete
+automatic plan, while an old file at a reused path remains. Give each workflow run,
+retry attempt and job/matrix combination a unique, initially absent plan path.
+Only hand off output created by that invocation. A completed PASS/FAIL plan can
+legitimately accompany exit 1; preserve the test failure rather than requiring
+exit 0 or hiding it. See [CI plan handoff safety](../tutorial/failure.md#ci-plan-handoff-safety).
+
 ## Continue with the shared integration guide
 
 Read [prerequisites](../reference/prerequisites.md),
