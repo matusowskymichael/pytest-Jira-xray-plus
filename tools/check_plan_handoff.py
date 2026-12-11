@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-python = str(Path(sys.argv[1]).resolve())
+python = str(Path(sys.argv[1]).absolute())
 env = {k: v for k, v in os.environ.items() if not k.startswith(('PYTEST', 'PYTHONPATH', 'XRAY_', 'JIRA_'))}
 version = subprocess.check_output(
     [python, '-c', "from importlib.metadata import version; print(version('pytest-jira-xray-plus'))"],
